@@ -1,0 +1,8 @@
+APIO Commando	Split units into groups	Maximize quadratic scores
+Prefix DP	P i is total size	j is the last cut
+Slow transition	Try every earlier j	O(N squared)
+Expand the square	Separate i-only terms	Group j-only terms
+Create one line	Slope negative 2 A P j	Intercept from dp j
+Use monotonicity	Prefixes increase	Slopes increase because A is negative
+Exact deque hull	Cross multiply intersections	Pop lines that cannot win
+Final result	Query then insert each state	O(N) time

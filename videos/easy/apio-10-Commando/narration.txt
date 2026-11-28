@@ -1,0 +1,15 @@
+We have an ordered list of army units. We must split it into consecutive groups. If a group has total size s, its effectiveness is A times s squared, plus B times s, plus C. Since A is negative, very large groups eventually receive a penalty. We want the best total score.
+
+Let P i be the prefix sum through unit i. Let dp i be the best score for that whole prefix. If the final group starts after position j, its size is P i minus P j. A direct dynamic program tries every j for every i, which is quadratic.
+
+The key is to expand the square. After expanding, the terms using only P i can sit outside the maximum. The remaining terms look like negative two A P j times P i, plus dp j, plus A P j squared, minus B P j.
+
+For each earlier j, that expression is a line. Its slope is negative two A P j. Its intercept is dp j plus A P j squared minus B P j. We query the line at x equals P i.
+
+Now notice the order. Unit sizes are positive, so prefix sums increase. A is negative, so the line slopes also increase. Both updates are monotone, letting us use a deque instead of a slower general data structure.
+
+When inserting a new line, check the last three. If the middle line's intersection order is wrong, it never gives the maximum and can be removed. We compare intersections by cross multiplication with 128-bit integers.
+
+When querying, if the second line is at least as good as the first at the current prefix sum, pop the first. Future query points are even larger, so that first line will never return.
+
+Seed the hull with the empty prefix, whose line is zero. For each unit, extend the prefix, query the best earlier cut, compute dp, and insert its line. Every line is added and removed at most once, so the entire solution runs in linear time.

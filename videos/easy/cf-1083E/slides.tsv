@@ -1,0 +1,8 @@
+Fair Nut and Rectangles	Codeforces 1083E	Maximize area profit
+Sort the offers	x increases	y decreases by non-containment
+Define the DP	End a chain at rectangle i	Try predecessor j
+Rearrange the transition	dp j minus x j times y i	This is a line query
+Transform coordinates	Slope equals x j	Query at negative y i
+Maintain the hull	Remove lines with no winning interval	Use exact cross products
+Answer queries	Pop a front loser	Compute and insert dp i
+Complexity	O(N log N) sorting	O(N) hull work

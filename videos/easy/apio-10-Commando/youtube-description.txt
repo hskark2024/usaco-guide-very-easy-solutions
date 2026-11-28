@@ -1,0 +1,6 @@
+Expand a partition DP into line queries and build a linear-time monotone convex hull trick with exact integer comparisons.
+
+Official problem: https://dmoj.ca/problem/apio10p1
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/apio-10-Commando.cpp
+
+Topics: dynamic programming, prefix sums, convex hull trick, C++17.

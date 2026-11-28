@@ -1,0 +1,15 @@
+Trees stand along a road from the top of a hill to the bottom. Each tree has a weight, and wood can move only downhill. There is already a sawmill at the bottom. We may build two more at tree positions, and we want the smallest total weight times travel distance.
+
+Start with the cost when every tree goes all the way to the bottom. Let W i be the total weight of trees one through i. Every kilogram in that prefix crosses road segment i, so the base cost T is the sum of W i times that segment's length.
+
+Now place the first new sawmill at tree a and the second at tree b, with a above b. The first sawmill saves W a kilograms from traveling between a and b. The second saves W b kilograms from traveling between b and the bottom.
+
+Subtract those two savings from T. After expanding the distances, hold b fixed. Everything that depends on a becomes T plus W a times D a, minus W a times D b. That is a line evaluated at x equals D b.
+
+We need the minimum line value, but our reusable hull finds maximums. Negate each line. Its new slope is W a and its intercept is negative T minus W a times D a. After querying, negate the result and add the terms that depend only on b.
+
+Weights are positive, so slopes increase. Road lengths are positive, so the query positions D b also increase. A deque hull can remove useless lines at the back and expired winners at the front. Cross multiplication keeps intersection decisions exact.
+
+For each b, query before inserting b. That detail guarantees the first sawmill is strictly above the second. Keep the smallest cost from every query, then insert b for future positions.
+
+The prefix calculations and hull operations are all linear. Every possible sawmill pair is represented by one line query, even though we never enumerate the pairs directly.

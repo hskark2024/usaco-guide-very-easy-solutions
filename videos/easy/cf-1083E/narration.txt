@@ -1,0 +1,15 @@
+We have rectangles, each with a width, a height, and a cost. We can choose a chain of rectangles and earn the area that becomes newly covered. The goal is the largest profit.
+
+First, sort by increasing width. The problem promises that no rectangle contains another. That means, as widths increase, heights decrease. This opposite movement is exactly what makes a fast convex hull trick possible.
+
+Let dp i be the best profit of a chain ending at rectangle i. Suppose rectangle j comes before i. Rectangle i contributes its full area, x i times y i, minus its cost. But the portion up to width x j was already covered, so subtract x j times y i. Then add dp j.
+
+The slow transition tries every j. Rearrange the j-dependent part as dp j minus x j times y i. Think of it as a line. Give the line slope x j and intercept dp j, then evaluate it at negative y i.
+
+Now the slopes increase because widths increase. The query points also increase because heights decrease, so negative heights increase. We can store only the useful lines in a deque.
+
+When adding a line, compare the intersection of the last three lines. If the middle line does not own any interval where it is best, remove it. Use cross multiplication with 128-bit integers, so fractional intersections never cause rounding mistakes.
+
+For a query, compare the first two lines. If the second is at least as good now, the first can never become better at a later, larger query. Pop it and continue.
+
+Start with the zero line, which represents choosing no earlier rectangle. For every rectangle, query, compute its dp value, insert its line, and update the answer. Sorting costs N log N, while every line enters and leaves the deque once, so the dynamic programming work is linear.

@@ -1,0 +1,6 @@
+Turn a quadratic-looking rectangle DP into monotone line queries and implement an exact deque convex hull trick in C++17.
+
+Official problem: https://codeforces.com/contest/1083/problem/E
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-1083E.cpp
+
+Topics: dynamic programming, convex hull trick, monotone queries, C++17.

@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-11-27 (the live Guide source and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`70bfb31`](https://github.com/cpinitiative/usaco-guide/commit/70bfb314cd0be2e8102215a8a3efb0a8cc558a06)
-- Completed Easy solutions: 145
-- Complete video packages: 145
+- Last listing check: 2026-11-28 (the live Guide source and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`c8e1d83`](https://github.com/cpinitiative/usaco-guide/commit/c8e1d834d2aed8da882c87f5e60e6207c583e6a5)
+- Completed Easy solutions: 148
+- Complete video packages: 148
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -156,6 +156,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `kattis-convexhull` | Convex Hull | complete | complete | complete | generated locally; excluded from Git |
 | `kattis-roberthood` | Robert Hood | complete | complete | complete | generated locally; excluded from Git |
 | `cf-1299C` | Water Balance | complete | complete | complete | generated locally; excluded from Git |
+| `cf-1083E` | The Fair Nut and Rectangles | complete | complete | complete | generated locally; excluded from Git |
+| `apio-10-Commando` | 2010 — Commando | complete | complete | complete | generated locally; excluded from Git |
+| `ceoi-04-TwoSawmills` | 2004 — Two Sawmills | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-11-28
+
+- New entries: `cf-1083E` The Fair Nut and Rectangles, `apio-10-Commando` 2010 — Commando, and `ceoi-04-TwoSawmills` 2004 — Two Sawmills.
+- The live USACO Guide source is at commit `c8e1d83`; all three selected Convex Hull Trick entries remain labeled Easy. The full recursive module-data scan now contains 426 unique Easy IDs.
+- All three solutions derive monotone line queries from their dynamic-programming or cost formulas and use exact `__int128` intersection comparisons in linear-time deque hulls.
+- All 179 C++ solutions compiled with C++17, optimization, and warnings enabled. All 183 smoke cases and all 145 independent verifier groups passed.
+- New verifiers passed literal quadratic DP comparisons for rectangles and Commando, exhaustive sawmill-pair enumeration, and official maximum-size performance cases.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated; full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 113.1 seconds (`cf-1083E`), 118.6 seconds (`apio-10-Commando`), and 110.6 seconds (`ceoi-04-TwoSawmills`).
+- Source, notes, tests, and text video assets are included in today's Git commit; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy Convex Hull Trick remains in progress. Its next Easy entry is `cses-2087` Houses and Schools. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-11-27
 

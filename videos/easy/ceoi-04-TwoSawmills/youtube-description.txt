@@ -1,0 +1,6 @@
+Derive the prefix-weight transport formula and optimize all two-sawmill placements with a monotone convex hull trick.
+
+Official problem: https://szkopul.edu.pl/problemset/problem/ovRIpLFK3IhyFPjnVXeZtGxH/site/?key=statement
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/ceoi-04-TwoSawmills.cpp
+
+Topics: prefix sums, dynamic programming optimization, convex hull trick, C++17.

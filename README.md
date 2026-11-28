@@ -164,6 +164,9 @@ The official statements remain at their original judge links. These notes intent
 | `kattis-convexhull` | Kattis | [Convex Hull](problems/kattis-convexhull/README.md) | [Geometry, Convex Hull, Monotone Chain] | [C++](solutions/kattis-convexhull.cpp) | [Package](videos/easy/kattis-convexhull/README.md) |
 | `kattis-roberthood` | Kattis | [Robert Hood](problems/kattis-roberthood/README.md) | [Convex Hull, Rotating Calipers, Diameter] | [C++](solutions/kattis-roberthood.cpp) | [Package](videos/easy/kattis-roberthood/README.md) |
 | `cf-1299C` | Codeforces | [Water Balance](problems/cf-1299C/README.md) | [Greedy, Pool Adjacent Violators, Convex Hull Slopes] | [C++](solutions/cf-1299C.cpp) | [Package](videos/easy/cf-1299C/README.md) |
+| `cf-1083E` | Codeforces | [The Fair Nut and Rectangles](problems/cf-1083E/README.md) | [DP, Convex Hull Trick, Monotone Queries] | [C++](solutions/cf-1083E.cpp) | [Package](videos/easy/cf-1083E/README.md) |
+| `apio-10-Commando` | APIO / DMOJ | [2010 — Commando](problems/apio-10-Commando/README.md) | [DP, Prefix Sums, Convex Hull Trick] | [C++](solutions/apio-10-Commando.cpp) | [Package](videos/easy/apio-10-Commando/README.md) |
+| `ceoi-04-TwoSawmills` | CEOI / Szkopuł | [2004 — Two Sawmills](problems/ceoi-04-TwoSawmills/README.md) | [Prefix Sums, Convex Hull Trick, Optimization] | [C++](solutions/ceoi-04-TwoSawmills.cpp) | [Package](videos/easy/ceoi-04-TwoSawmills/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

@@ -1,0 +1,8 @@
+Two Sawmills	CEOI 2004	Minimize downhill transport cost
+Base cost	Prefix weight W i crosses segment i	T equals sum W i times d i
+Choose a and b	First sawmill above second	Three delivery zones
+Measure savings	W a saves distance a to b	W b saves distance b to bottom
+Fix second sawmill b	The a terms form a line	Query at position D b
+Negate the lines	Minimum becomes maximum	Slope equals W a
+Monotone deque	Weights and positions increase	Exact intersection checks
+Finish	Query before inserting b	O(N) time

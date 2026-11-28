@@ -6479,6 +6479,154 @@ def verify_water_balance() -> None:
     assert output[0] == '1.0000000000' and output[-1] == '1.0000000000'
 
 
+def verify_fair_nut_rectangles() -> None:
+    def quadratic_oracle(rectangles):
+        rectangles = sorted(rectangles)
+        dp = []
+        answer = 0
+        for index, (x, y, cost) in enumerate(rectangles):
+            previous = max(
+                [0] + [
+                    dp[earlier] - rectangles[earlier][0] * y
+                    for earlier in range(index)
+                ]
+            )
+            dp.append(x * y - cost + previous)
+            answer = max(answer, dp[-1])
+        return answer
+
+    cases = [
+        [(1, 3, 1), (3, 2, 1), (4, 1, 1)],
+        [(5, 7, 35)],
+        [(1, 10, 10), (2, 9, 18), (3, 8, 24)],
+    ]
+    for _ in range(900):
+        size = RNG.randint(1, 18)
+        xs = sorted(RNG.sample(range(1, 100), size))
+        ys = sorted(RNG.sample(range(1, 100), size), reverse=True)
+        cases.append([
+            (x, y, RNG.randint(1, x * y))
+            for x, y in zip(xs, ys)
+        ])
+
+    for rectangles in cases:
+        input_text = f'{len(rectangles)}\n' + ''.join(
+            f'{x} {y} {cost}\n' for x, y, cost in rectangles
+        )
+        assert int(run('cf-1083E', input_text)) == quadratic_oracle(rectangles)
+
+    # Full official N: all costs equal their areas, so starting any rectangle
+    # yields zero and every predecessor only subtracts overlap.
+    size = 1_000_000
+    input_text = f'{size}\n' + ''.join(
+        f'{index} {size - index + 1} {index * (size - index + 1)}\n'
+        for index in range(1, size + 1)
+    )
+    assert int(run('cf-1083E', input_text)) == 0
+
+
+def verify_commando() -> None:
+    def quadratic_oracle(values, quadratic, linear, constant):
+        prefix = [0]
+        for value in values:
+            prefix.append(prefix[-1] + value)
+        dp = [0]
+        for end in range(1, len(values) + 1):
+            dp.append(max(
+                dp[start]
+                + quadratic * (prefix[end] - prefix[start]) ** 2
+                + linear * (prefix[end] - prefix[start])
+                + constant
+                for start in range(end)
+            ))
+        return dp[-1]
+
+    cases = [
+        ([1, 2, 3, 4, 5], -1, 2, 3),
+        ([10], -5, -7, 11),
+        ([1, 1, 1, 1], -100, 0, 100),
+    ]
+    for _ in range(1_000):
+        cases.append((
+            [RNG.randint(1, 20) for _ in range(RNG.randint(1, 22))],
+            -RNG.randint(1, 20),
+            RNG.randint(-30, 30),
+            RNG.randint(-30, 30),
+        ))
+
+    for values, quadratic, linear, constant in cases:
+        input_text = (
+            f'{len(values)} {quadratic} {linear} {constant}\n'
+            + ' '.join(map(str, values)) + '\n'
+        )
+        actual = int(run('apio-10-Commando', input_text))
+        assert actual == quadratic_oracle(values, quadratic, linear, constant)
+
+    # With score -s^2, unit-size singleton groups are optimal.
+    size = 1_000_000
+    input_text = f'{size} -1 0 0\n' + '1 ' * size + '\n'
+    assert int(run('apio-10-Commando', input_text)) == -size
+
+
+def verify_two_sawmills() -> None:
+    def enumerate_pairs(weights, distances):
+        size = len(weights)
+        prefix_weight = [0]
+        positions = [0] * (size + 2)
+        base_cost = 0
+        for index, (weight, distance) in enumerate(
+            zip(weights, distances), start=1
+        ):
+            prefix_weight.append(prefix_weight[-1] + weight)
+            positions[index + 1] = positions[index] + distance
+            base_cost += prefix_weight[index] * distance
+
+        return min(
+            base_cost
+            - prefix_weight[first] * (positions[second] - positions[first])
+            - prefix_weight[second] * (positions[size + 1] - positions[second])
+            for first in range(1, size)
+            for second in range(first + 1, size + 1)
+        )
+
+    cases = [
+        ([1, 2, 3, 1, 3, 1, 2, 1, 1], [2, 1, 3, 1, 2, 6, 1, 2, 1]),
+        ([5, 7], [3, 4]),
+        ([100, 1, 1, 1], [1, 1, 1, 1]),
+    ]
+    for _ in range(900):
+        size = RNG.randint(2, 18)
+        cases.append((
+            [RNG.randint(1, 20) for _ in range(size)],
+            [RNG.randint(1, 20) for _ in range(size)],
+        ))
+
+    for weights, distances in cases:
+        input_text = f'{len(weights)}\n' + ''.join(
+            f'{weight} {distance}\n'
+            for weight, distance in zip(weights, distances)
+        )
+        assert int(run('ceoi-04-TwoSawmills', input_text)) == enumerate_pairs(
+            weights, distances
+        )
+
+    # Full official N with unit data.  For a fixed second sawmill b, the two
+    # upper triangular costs are minimized by splitting b as evenly as possible.
+    size = 20_000
+    expected = min(
+        min(
+            first * (first - 1) // 2
+            + (second - first) * (second - first - 1) // 2
+            for first in {second // 2, (second + 1) // 2}
+            if 1 <= first < second
+        )
+        + (size - second) * (size - second + 1) // 2
+        for second in range(2, size + 1)
+    )
+    input_text = f'{size}\n' + '1 1\n' * size
+    assert int(run('ceoi-04-TwoSawmills', input_text)) == expected
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -6623,6 +6771,9 @@ if __name__ == "__main__":
         verify_convex_hull,
         verify_robert_hood,
         verify_water_balance,
+        verify_fair_nut_rectangles,
+        verify_commando,
+        verify_two_sawmills,
     ):
         verifier()
         print(f"passed {verifier.__name__}")
