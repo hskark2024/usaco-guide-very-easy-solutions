@@ -14,6 +14,6 @@
 - GitHub solution: [cses-2087.cpp](https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-2087.cpp)
 - YouTube status: upload-ready; awaiting action-time confirmation of channel, playlist, privacy, and audience
 
-Suggested playlist: `USACO Guide Easy C++ Solutions`  
-Suggested privacy: `Private`  
+Suggested playlist: `USACO Guide Easy C++ Solutions`
+Suggested privacy: `Private`
 Suggested audience: `Not made for kids`
