@@ -1,0 +1,15 @@
+Hey everyone. Today we are solving Houses and Schools from CSES. Houses sit at positions one through N, each house has some children, and we must place K schools at house positions. Every child walks to a nearest school. Our goal is the minimum total walking distance.
+
+Imagine drawing the walking distance above each house. At a school, the distance is zero, so we get a valley. As we move away, the distance rises by one each house until we reach a boundary between two schools. Then it falls toward the next school. The full picture is an alternating chain of valleys and peaks.
+
+That picture suggests two dynamic programming states. One state ends at a valley, meaning we just placed a school. The other ends at a peak, meaning we finished an increasing-distance run. A transition adds the number of children at each house times its distance along the new run.
+
+Trying every previous endpoint would make each transition linear, and the whole algorithm too slow. We speed it up with prefix sums. Let T i be the number of children in houses one through i. We also store sums of child count times position from both directions.
+
+After expanding a transition, every possible previous endpoint becomes a line: slope times the current query value, plus an intercept. We need a minimum, so the code negates those lines and asks a maximum hull instead.
+
+The important bonus is monotonicity. House indices increase. Prefix child counts also increase because every house has at least one child. Therefore line slopes arrive in order and query coordinates arrive in order. A deque can remove useless lines from the back and expired winners from the front.
+
+We use two hulls during each school layer. The first converts a previous peak into a new valley. The second converts that valley into a new peak. Exact one-hundred-twenty-eight-bit cross products decide when a line is redundant without floating-point errors.
+
+There are K layers and N houses per layer, with amortized constant work per hull operation. The final complexity is O of N times K, and rolling arrays keep memory linear. The last peak state covering all houses is our answer.

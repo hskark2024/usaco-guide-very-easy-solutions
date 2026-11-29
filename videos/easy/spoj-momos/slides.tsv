@@ -1,0 +1,8 @@
+FEASTOFPIGS	SPOJ MOMOS	Count uneaten positions
+Pig sets	Hunger a eats multiples of a	Eaten equals their union
+Remove redundancy	Delete duplicates	Drop multiples of smaller hunger
+Small N branch	Mark a byte array	Step through every multiple
+Huge N branch	K is at most 20	Use inclusion-exclusion
+Subset intersections	Common multiples equal multiples of LCM	Count zero separately in the formula
+Overflow safety	Divide by gcd first	Cap LCM at N
+Finish	Subtract union size from N	O(marking) or O(2^K)

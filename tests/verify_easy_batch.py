@@ -6627,6 +6627,128 @@ def verify_two_sawmills() -> None:
     assert int(run('ceoi-04-TwoSawmills', input_text)) == expected
 
 
+def verify_houses_and_schools() -> None:
+    def partition_oracle(children, school_count):
+        size = len(children)
+        segment_cost = [[0] * size for _ in range(size)]
+
+        # A contiguous group served by one school is minimized at a weighted
+        # median.  Enumerating every candidate school is intentionally simple
+        # and independent of the production valley/peak convex-hull DP.
+        for left in range(size):
+            for right in range(left, size):
+                segment_cost[left][right] = min(
+                    sum(
+                        children[index] * abs(index - school)
+                        for index in range(left, right + 1)
+                    )
+                    for school in range(left, right + 1)
+                )
+
+        infinity = 10**30
+        dp = [[infinity] * (size + 1) for _ in range(school_count + 1)]
+        dp[0][0] = 0
+        for used in range(1, school_count + 1):
+            for right in range(1, size + 1):
+                dp[used][right] = min(
+                    (
+                        dp[used - 1][left] + segment_cost[left][right - 1]
+                        for left in range(used - 1, right)
+                    ),
+                    default=infinity,
+                )
+        return dp[school_count][size]
+
+    cases = [
+        ([2, 7, 1, 4, 6, 4], 2),
+        ([9], 1),
+        ([1, 1, 1, 1, 1], 2),
+        ([100, 1, 1, 1, 100], 2),
+    ]
+    for _ in range(500):
+        size = RNG.randint(1, 13)
+        cases.append((
+            [RNG.randint(1, 25) for _ in range(size)],
+            RNG.randint(1, size),
+        ))
+
+    for children, school_count in cases:
+        input_text = (
+            f'{len(children)} {school_count}\n'
+            + ' '.join(map(str, children)) + '\n'
+        )
+        actual = int(run('cses-2087', input_text))
+        assert actual == partition_oracle(children, school_count)
+
+    # At the maximum N, putting one school at every house makes every walk
+    # zero.  K=N also exercises all nine million O(NK) DP transitions.
+    size = 3_000
+    assert int(run(
+        'cses-2087',
+        f'{size} {size}\n' + '1000000000 ' * size + '\n',
+    )) == 0
+
+
+def verify_feast_of_pigs() -> None:
+    def literal_oracle(momo_count, hunger):
+        return sum(
+            all(index % value != 0 for value in hunger)
+            for index in range(momo_count)
+        )
+
+    cases = [
+        (20, [3, 6, 5]),
+        (1, [1]),
+        (30, [2, 4, 8]),
+        (100, [6, 10, 15]),
+    ]
+    for _ in range(700):
+        momo_count = RNG.randint(1, 600)
+        hunger = [
+            RNG.randint(1, momo_count)
+            for _ in range(RNG.randint(1, 20))
+        ]
+        cases.append((momo_count, hunger))
+
+    for momo_count, hunger in cases:
+        input_text = (
+            f'{momo_count} {len(hunger)}\n'
+            + ''.join(f'{value}\n' for value in hunger)
+        )
+        actual = int(run('spoj-momos', input_text))
+        assert actual == literal_oracle(momo_count, hunger)
+
+    # Force the large-N inclusion-exclusion branch.  One hunger value equal to
+    # N eats only momo zero, while duplicate/redundant divisors must not alter
+    # the union.  These cases also exercise overflow-safe LCM capping.
+    assert int(run(
+        'spoj-momos',
+        '100000000000000 1\n100000000000000\n',
+    )) == 99_999_999_999_999
+    assert int(run(
+        'spoj-momos',
+        '100000000000000 5\n2\n4\n8\n16\n32\n',
+    )) == 50_000_000_000_000
+
+
+def verify_fibonacci_numbers() -> None:
+    modulus = 1_000_000_007
+
+    def fast_doubling(index):
+        if index == 0:
+            return 0, 1
+        first, second = fast_doubling(index // 2)
+        even = first * ((2 * second - first) % modulus) % modulus
+        odd = (first * first + second * second) % modulus
+        return (odd, (even + odd) % modulus) if index % 2 else (even, odd)
+
+    indices = [0, 1, 2, 10, 10**18]
+    indices.extend(RNG.randrange(10**18 + 1) for _ in range(120))
+    for index in indices:
+        actual = int(run('cses-1722', f'{index}\n'))
+        assert actual == fast_doubling(index)[0]
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -6774,6 +6896,9 @@ if __name__ == "__main__":
         verify_fair_nut_rectangles,
         verify_commando,
         verify_two_sawmills,
+        verify_houses_and_schools,
+        verify_feast_of_pigs,
+        verify_fibonacci_numbers,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

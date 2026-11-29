@@ -1,0 +1,1 @@
+Houses and Schools in O(NK) | Convex Hull Trick C++

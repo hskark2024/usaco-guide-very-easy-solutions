@@ -1,0 +1,8 @@
+Houses and Schools	CSES 2087	Minimize every child's walk
+Distance profile	Schools are valleys	Boundaries are peaks
+Two DP states	End at a valley	End at a peak
+Prefix information	Child count prefix	Weighted position sums
+Turn choices into lines	Previous endpoint is slope and intercept	Current prefix is query x
+Negate the minimum	Use maximum hulls	Same exact recurrence
+Why a deque works	Slopes increase	Queries increase
+Finish	Two hulls per school layer	O(NK) time and O(N) memory

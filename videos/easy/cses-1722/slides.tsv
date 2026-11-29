@@ -1,0 +1,8 @@
+Fibonacci Numbers	CSES 1722	N can reach 10^18
+One recurrence step	Keep F i and F i minus 1	Apply a 2 by 2 matrix
+Transition matrix	Rows are 1 1 and 1 0	Produces the next pair
+Many steps	M to power n	Cell zero one is F n
+Binary exponentiation	Read exponent bits	Use powers 1 2 4 8
+Matrix multiply	Eight tiny products	Reduce modulo 1 billion 7
+Boundary n equals zero	Answer stays identity	Cell zero one is zero
+Finish	About 60 iterations	O(log n) time

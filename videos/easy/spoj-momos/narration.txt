@@ -1,0 +1,15 @@
+Hey everyone. Today we are solving FEASTOFPIGS from SPOJ. There are N food positions numbered from zero to N minus one. A pig with hunger A eats every position divisible by A. Once any pig eats a position, it is gone. We need to count what remains.
+
+Think of each pig as making a set. Hunger three makes the set zero, three, six, nine, and so on. The eaten food is the union of all pig sets. That word union is our main clue.
+
+First, clean the hunger list. Duplicates do not change the union. Also, if hunger six appears after hunger three, six is redundant, because every multiple of six is already a multiple of three. We keep only the smallest useful divisors.
+
+The problem gives us two input regimes, so one algorithm does not have to fit both. When N is at most one million, K may be one hundred. We simply create a byte array and mark every multiple of every useful hunger value.
+
+When N is huge, up to one hundred trillion, K is at most twenty. Now we use inclusion-exclusion. Add the size of every one-pig set, subtract every two-pig intersection, add every three-pig intersection, and continue alternating signs.
+
+What does an intersection look like? A number divisible by both six and ten must be divisible by their least common multiple, thirty. For any subset, compute its LCM. In positions zero through N minus one, that intersection has one plus floor of N minus one divided by the LCM. The extra one is index zero.
+
+LCMs can grow beyond sixty-four-bit products. Before multiplying, divide by the greatest common divisor and check whether the result would exceed N minus one. If it would, cap the LCM at N. Then there are no positive multiples in range, but index zero still counts.
+
+The direct branch is fast because N is small. The inclusion-exclusion branch checks at most two to the twentieth subsets, which is about one million. Finally, subtract the eaten union from N, and that is the food left after the feast.

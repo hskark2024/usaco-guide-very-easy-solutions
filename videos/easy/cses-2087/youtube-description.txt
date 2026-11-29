@@ -1,0 +1,6 @@
+Turn the nearest-school distance profile into valley and peak DP states, then optimize both transitions with monotone convex hull trick deques.
+
+Official problem: https://cses.fi/problemset/task/2087/
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-2087.cpp
+
+Topics: dynamic programming, prefix sums, convex hull trick, C++17.

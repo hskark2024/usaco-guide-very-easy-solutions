@@ -1,0 +1,15 @@
+Hey everyone. Today we are solving Fibonacci Numbers from CSES. We need F of N modulo one billion seven, but N can be as large as ten to the eighteenth. A normal loop would take far too long.
+
+The key is that the Fibonacci recurrence is a linear transformation. Put two consecutive values in a column: F of i and F of i minus one. Multiply by the matrix with rows one one, and one zero. The result is F of i plus one and F of i.
+
+So one matrix multiplication means one Fibonacci step. Two copies of the matrix mean two steps, and the matrix to power N means N steps. In fact, row zero, column one of that power is exactly F of N.
+
+We still cannot multiply the matrix N times. Instead, use binary exponentiation, the same idea as fast power for ordinary numbers. Start the answer as the identity matrix, because it represents zero steps.
+
+Look at the current lowest bit of N. If that bit is one, multiply the answer by the current matrix power. Then square the current matrix and divide N by two. Squaring moves from one step to two, then four, eight, sixteen, and so on.
+
+Every two-by-two multiplication uses only eight scalar products. We take modulo one billion seven after each addition, keeping the values small. Two numbers below the modulus multiply safely inside a signed sixty-four-bit integer.
+
+Index zero is a nice boundary check. The exponent loop does nothing, so the result stays the identity matrix. Its row zero, column one is zero, exactly F zero.
+
+Ten to the eighteenth has only about sixty binary digits. That means the whole solution uses around sixty squarings instead of a quintillion recurrence steps. The time is O of log N and the memory use is constant.

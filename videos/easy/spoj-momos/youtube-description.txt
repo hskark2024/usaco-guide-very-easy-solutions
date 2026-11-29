@@ -1,0 +1,6 @@
+Model each pig as a set of multiples, simplify redundant hunger values, and solve both input regimes with direct marking or inclusion-exclusion over LCMs.
+
+Official problem: https://www.spoj.com/problems/MOMOS/
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/spoj-momos.cpp
+
+Topics: inclusion-exclusion, LCM, number theory, C++17.

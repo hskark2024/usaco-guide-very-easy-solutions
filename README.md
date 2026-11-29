@@ -167,6 +167,9 @@ The official statements remain at their original judge links. These notes intent
 | `cf-1083E` | Codeforces | [The Fair Nut and Rectangles](problems/cf-1083E/README.md) | [DP, Convex Hull Trick, Monotone Queries] | [C++](solutions/cf-1083E.cpp) | [Package](videos/easy/cf-1083E/README.md) |
 | `apio-10-Commando` | APIO / DMOJ | [2010 — Commando](problems/apio-10-Commando/README.md) | [DP, Prefix Sums, Convex Hull Trick] | [C++](solutions/apio-10-Commando.cpp) | [Package](videos/easy/apio-10-Commando/README.md) |
 | `ceoi-04-TwoSawmills` | CEOI / Szkopuł | [2004 — Two Sawmills](problems/ceoi-04-TwoSawmills/README.md) | [Prefix Sums, Convex Hull Trick, Optimization] | [C++](solutions/ceoi-04-TwoSawmills.cpp) | [Package](videos/easy/ceoi-04-TwoSawmills/README.md) |
+| `cses-2087` | CSES | [Houses and Schools](problems/cses-2087/README.md) | [DP, Prefix Sums, Convex Hull Trick] | [C++](solutions/cses-2087.cpp) | [Package](videos/easy/cses-2087/README.md) |
+| `spoj-momos` | SPOJ | [FEASTOFPIGS](problems/spoj-momos/README.md) | [Inclusion-Exclusion, LCM, Multiples] | [C++](solutions/spoj-momos.cpp) | [Package](videos/easy/spoj-momos/README.md) |
+| `cses-1722` | CSES | [Fibonacci Numbers](problems/cses-1722/README.md) | [Matrix Exponentiation, Binary Exponentiation] | [C++](solutions/cses-1722.cpp) | [Package](videos/easy/cses-1722/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

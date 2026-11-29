@@ -1,0 +1,6 @@
+Build the Fibonacci transition matrix and raise it to an enormous exponent with binary exponentiation in about sixty iterations.
+
+Official problem: https://cses.fi/problemset/task/1722/
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-1722.cpp
+
+Topics: Fibonacci numbers, matrix exponentiation, binary exponentiation, C++17.

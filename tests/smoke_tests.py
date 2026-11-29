@@ -6,6 +6,9 @@ root = Path(__file__).resolve().parents[1]
 build = root / "tests" / "build"
 
 tests = {
+    "cses-2087": ("6 2\n2 7 1 4 6 4\n", "11\n"),
+    "spoj-momos": ("20 3\n3\n6\n5\n", "11\n"),
+    "cses-1722": ("10\n", "55\n"),
     "cf-1083E": ("3\n1 3 1\n3 2 1\n4 1 1\n", "5\n"),
     "apio-10-Commando": ("5 -1 2 3\n1 2 3 4 5\n", "-10\n"),
     "ceoi-04-TwoSawmills": ("9\n1 2\n2 1\n3 3\n1 1\n3 2\n1 6\n2 1\n1 2\n1 1\n", "26\n"),

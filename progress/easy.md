@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-11-28 (the live Guide source and selected module data were checked directly)
+- Last listing check: 2026-11-29 (the live Guide source and selected module data were checked directly)
 - Listing snapshot: USACO Guide source commit [`c8e1d83`](https://github.com/cpinitiative/usaco-guide/commit/c8e1d834d2aed8da882c87f5e60e6207c583e6a5)
-- Completed Easy solutions: 148
-- Complete video packages: 148
+- Completed Easy solutions: 151
+- Complete video packages: 151
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -159,6 +159,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cf-1083E` | The Fair Nut and Rectangles | complete | complete | complete | generated locally; excluded from Git |
 | `apio-10-Commando` | 2010 — Commando | complete | complete | complete | generated locally; excluded from Git |
 | `ceoi-04-TwoSawmills` | 2004 — Two Sawmills | complete | complete | complete | generated locally; excluded from Git |
+| `cses-2087` | Houses and Schools | complete | complete | complete | generated locally; excluded from Git |
+| `spoj-momos` | FEASTOFPIGS | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1722` | Fibonacci Numbers | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-11-29
+
+- New entries: `cses-2087` Houses and Schools, `spoj-momos` FEASTOFPIGS, and `cses-1722` Fibonacci Numbers.
+- The live USACO Guide source remains at commit `c8e1d83`. The selected Convex Hull Trick, Principle of Inclusion-Exclusion, and Matrix Exponentiation entries are labeled Easy; the recursive module-data scan remains at 426 unique Easy IDs.
+- Houses and Schools uses a two-state valley/peak DP with two monotone hulls, FEASTOFPIGS selects direct marking or overflow-safe inclusion-exclusion according to the statement's two regimes, and Fibonacci Numbers uses binary matrix exponentiation.
+- All 182 C++ solutions compiled with C++17, optimization, and warnings enabled. All 186 smoke cases and all 148 independent verifier groups passed.
+- New verifiers passed weighted-median partition comparisons, literal union-of-multiples checks, independent fast-doubling comparisons, and official maximum-size performance cases.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated; full-stream decode and eight-slide contact-sheet visual QA passed.
+- Source, notes, tests, and text video assets are included in today's Git commit; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy Convex Hull Trick and Principle of Inclusion-Exclusion are complete. Easy Matrix Exponentiation is in progress; its next entries are `spoj-seq` Recursive Sequence and `cses-1723` Graph Paths I. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-11-28
 
