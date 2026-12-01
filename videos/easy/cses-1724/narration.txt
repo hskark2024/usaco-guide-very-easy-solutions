@@ -1,0 +1,15 @@
+Hey everyone. Today we are solving Graph Paths Two from CSES. We need the minimum cost from node one to node n using exactly k directed edges. A normal shortest path is not enough, because the number of edges must be exact, and k can reach one billion.
+
+The solution looks like matrix exponentiation, but with two operations changed. Start with a matrix where cell u v is the cheapest one-edge cost from u to v. Missing edges have infinite cost.
+
+Suppose the left matrix stores cheapest walks of exactly p edges, and the right matrix stores cheapest walks of exactly q edges. To join them, choose a middle vertex x. Add the cost from u to x and the cost from x to v. Then try every x and keep the minimum.
+
+That is called min-plus matrix multiplication. Ordinary matrix multiplication multiplies two cells and adds the choices. Here we add two path costs and take the minimum choice.
+
+Now exponentiation works the same way. A matrix squared represents twice as many edges. Binary powers represent one, two, four, eight, and more edges. Select the blocks whose sizes add to k.
+
+The min-plus identity matrix has zero on its diagonal and infinity everywhere else. Zero means staying at the same node with no added edges or cost. Infinity means an impossible empty walk between different nodes.
+
+Use a large signed sixty-four-bit sentinel for infinity, and never add it to another value. If multiple edges connect the same ordered pair, keep the cheapest one.
+
+After exponentiation, inspect the cost from node one to node n. If it is still infinity, print minus one. Otherwise print the cost. The complexity is O of n cubed log k, with O of n squared memory.

@@ -6749,6 +6749,138 @@ def verify_fibonacci_numbers() -> None:
         assert actual == fast_doubling(index)[0]
 
 
+def verify_recursive_sequence() -> None:
+    modulus = 1_000_000_000
+    cases = []
+    expected = []
+
+    # A direct recurrence generator is deliberately independent of the matrix
+    # representation used by the C++ solution.
+    for _ in range(500):
+        order = RNG.randint(1, 7)
+        initial = [RNG.randrange(modulus + 1) for _ in range(order)]
+        coefficients = [RNG.randrange(12) for _ in range(order)]
+        target = RNG.randint(1, 35)
+
+        values = [value % modulus for value in initial]
+        while len(values) < target:
+            next_value = sum(
+                coefficients[offset] * values[-1 - offset]
+                for offset in range(order)
+            ) % modulus
+            values.append(next_value)
+
+        cases.append((order, initial, coefficients, target))
+        expected.append(values[target - 1])
+
+    input_text = str(len(cases)) + '\n' + ''.join(
+        f"{order}\n"
+        + ' '.join(map(str, initial)) + '\n'
+        + ' '.join(map(str, coefficients)) + '\n'
+        + f"{target}\n"
+        for order, initial, coefficients, target in cases
+    )
+    actual = list(map(int, run('spoj-seq', input_text).split()))
+    assert actual == expected
+
+    # An order-one recurrence has the closed form b1*c1^(n-1), which supplies
+    # a cheap oracle at the maximum target index.
+    maximum_target = 1_000_000_000
+    actual = int(run(
+        'spoj-seq',
+        f'1\n1\n7\n13\n{maximum_target}\n',
+    ))
+    assert actual == 7 * pow(13, maximum_target - 1, modulus) % modulus
+
+
+def verify_graph_paths_one() -> None:
+    modulus = 1_000_000_007
+
+    for _ in range(220):
+        node_count = RNG.randint(2, 6)
+        required_edges = RNG.randint(1, 9)
+        edges = [
+            (RNG.randrange(node_count), RNG.randrange(node_count))
+            for _ in range(RNG.randint(1, 18))
+        ]
+
+        ways = [0] * node_count
+        ways[0] = 1
+        for _ in range(required_edges):
+            next_ways = [0] * node_count
+            for start, finish in edges:
+                next_ways[finish] = (next_ways[finish] + ways[start]) % modulus
+            ways = next_ways
+
+        input_text = (
+            f'{node_count} {len(edges)} {required_edges}\n'
+            + ''.join(f'{start + 1} {finish + 1}\n' for start, finish in edges)
+        )
+        assert int(run('cses-1723', input_text)) == ways[-1]
+
+    # A one-way 100-node cycle exercises the official maximum exponent and
+    # matrix dimension. After 999,999,999 moves, node 1 lands on node 100.
+    node_count = 100
+    edges = [(index, (index + 1) % node_count) for index in range(node_count)]
+    input_text = (
+        f'{node_count} {node_count} 999999999\n'
+        + ''.join(f'{start + 1} {finish + 1}\n' for start, finish in edges)
+    )
+    assert int(run('cses-1723', input_text)) == 1
+
+
+def verify_graph_paths_two() -> None:
+    infinity = 10**30
+
+    for _ in range(220):
+        node_count = RNG.randint(2, 6)
+        required_edges = RNG.randint(1, 9)
+        edges = [
+            (
+                RNG.randrange(node_count),
+                RNG.randrange(node_count),
+                RNG.randint(1, 30),
+            )
+            for _ in range(RNG.randint(1, 18))
+        ]
+
+        distance = [infinity] * node_count
+        distance[0] = 0
+        for _ in range(required_edges):
+            next_distance = [infinity] * node_count
+            for start, finish, weight in edges:
+                if distance[start] != infinity:
+                    next_distance[finish] = min(
+                        next_distance[finish], distance[start] + weight
+                    )
+            distance = next_distance
+
+        expected = -1 if distance[-1] == infinity else distance[-1]
+        input_text = (
+            f'{node_count} {len(edges)} {required_edges}\n'
+            + ''.join(
+                f'{start + 1} {finish + 1} {weight}\n'
+                for start, finish, weight in edges
+            )
+        )
+        assert int(run('cses-1724', input_text)) == expected
+
+    # The maximum-size cycle has one possible exact-length walk. A weight of
+    # one billion also confirms that the total needs signed 64-bit storage.
+    node_count = 100
+    edges = [(index, (index + 1) % node_count, 1_000_000_000)
+             for index in range(node_count)]
+    required_edges = 999_999_999
+    input_text = (
+        f'{node_count} {node_count} {required_edges}\n'
+        + ''.join(
+            f'{start + 1} {finish + 1} {weight}\n'
+            for start, finish, weight in edges
+        )
+    )
+    assert int(run('cses-1724', input_text)) == required_edges * 1_000_000_000
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -6899,6 +7031,9 @@ if __name__ == "__main__":
         verify_houses_and_schools,
         verify_feast_of_pigs,
         verify_fibonacci_numbers,
+        verify_recursive_sequence,
+        verify_graph_paths_one,
+        verify_graph_paths_two,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

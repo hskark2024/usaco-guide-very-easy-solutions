@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-11-29 (the live Guide source and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`c8e1d83`](https://github.com/cpinitiative/usaco-guide/commit/c8e1d834d2aed8da882c87f5e60e6207c583e6a5)
-- Completed Easy solutions: 151
-- Complete video packages: 151
+- Last listing check: 2026-11-30 (the live Guide source and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`2c0b55f`](https://github.com/cpinitiative/usaco-guide/commit/2c0b55ffce28cf9be465370eca752426cdca59f7)
+- Completed Easy solutions: 154
+- Complete video packages: 154
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -162,6 +162,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cses-2087` | Houses and Schools | complete | complete | complete | generated locally; excluded from Git |
 | `spoj-momos` | FEASTOFPIGS | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1722` | Fibonacci Numbers | complete | complete | complete | generated locally; excluded from Git |
+| `spoj-seq` | Recursive Sequence | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1723` | Graph Paths I | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1724` | Graph Paths II | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-11-30
+
+- New entries: `spoj-seq` Recursive Sequence, `cses-1723` Graph Paths I, and `cses-1724` Graph Paths II.
+- The live USACO Guide source is at commit `2c0b55f`; all three selected Matrix Exponentiation entries are labeled Easy. A full recursive scan of 146 problem-data files contains 427 unique Easy IDs.
+- Recursive Sequence uses a companion matrix, Graph Paths I uses ordinary adjacency-matrix powers to count exact-length walks, and Graph Paths II uses min-plus matrix powers for cheapest exact-length walks.
+- All 185 C++ solutions compiled with C++17, optimization, and warnings enabled. All 189 smoke cases and all 151 independent verifier groups passed.
+- New verifiers passed 500 direct-recurrence comparisons, 440 exact-step graph-DP comparisons, official examples, boundary cases, and official maximum-size performance cases.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 112.9 seconds (`spoj-seq`), 105.9 seconds (`cses-1723`), and 104.1 seconds (`cses-1724`).
+- Source, notes, tests, and text video assets are intended for today's Git commit; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy Matrix Exponentiation remains in progress; its next Easy entry is `cf-691E` Xor-sequences. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-11-29
 

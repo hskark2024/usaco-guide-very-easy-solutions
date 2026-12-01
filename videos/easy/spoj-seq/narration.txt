@@ -1,0 +1,15 @@
+Hey everyone. Today we are solving Recursive Sequence from SPOJ. We receive the first k sequence values and a rule that builds every later value from the previous k values. The target index can be one billion, so generating every term is too slow.
+
+The useful idea is to store the newest k terms together as a state. Put the newest term first, followed by the next newest, all the way to the oldest term still needed by the recurrence.
+
+Now build a companion matrix. Its first row contains the recurrence coefficients. Multiplying this row by the state calculates the next sequence value. The rows underneath contain one shifted diagonal of ones. Those rows move each existing value down by one slot.
+
+That means one matrix multiplication moves the whole sequence forward by one position. Starting at term k, we need n minus k moves. So we raise the companion matrix to power n minus k.
+
+Binary exponentiation makes that fast. Start with the identity matrix. When the current exponent bit is one, multiply the answer by the current matrix. Then square the matrix and halve the exponent. The powers represent one move, two moves, four moves, eight moves, and so on.
+
+Be careful with the order of the starting vector. It is b k, b k minus one, down to b one. The coefficients stay c one through c k, because c one multiplies the newest previous term.
+
+Also notice the modulus: this problem uses exactly one billion, not one billion plus seven. If n is at most k, no matrix work is needed; we print the supplied term directly.
+
+Since k is at most ten, one matrix multiplication is tiny. Binary exponentiation needs about thirty steps for an index near one billion. The running time is O of k cubed log n, with O of k squared memory.

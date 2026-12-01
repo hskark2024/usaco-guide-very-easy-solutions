@@ -1,0 +1,6 @@
+Find the cheapest graph walk with exactly k edges by replacing ordinary matrix operations with addition and minimum.
+
+Official problem: https://cses.fi/problemset/task/1724/
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-1724.cpp
+
+Topics: min-plus algebra, exact-length paths, matrix exponentiation, C++17.

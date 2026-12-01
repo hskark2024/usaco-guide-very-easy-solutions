@@ -1,0 +1,8 @@
+Graph Paths II	CSES 1724	Minimum cost with exactly k edges
+One-edge costs	Matrix cell u v stores weight	Missing edge means infinity
+Join path blocks	Choose a middle vertex	Add the two costs
+Choose the best	Take minimum over middles	This is min-plus multiplication
+Exact length	Matrix power k	Each power fixes the edge count
+Fast power	Build blocks 1 2 4 8	Select bits of k
+Min-plus identity	Zero on the diagonal	Infinity everywhere else
+Finish	Print target cost or minus 1	O(n cubed log k) time

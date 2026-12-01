@@ -170,6 +170,9 @@ The official statements remain at their original judge links. These notes intent
 | `cses-2087` | CSES | [Houses and Schools](problems/cses-2087/README.md) | [DP, Prefix Sums, Convex Hull Trick] | [C++](solutions/cses-2087.cpp) | [Package](videos/easy/cses-2087/README.md) |
 | `spoj-momos` | SPOJ | [FEASTOFPIGS](problems/spoj-momos/README.md) | [Inclusion-Exclusion, LCM, Multiples] | [C++](solutions/spoj-momos.cpp) | [Package](videos/easy/spoj-momos/README.md) |
 | `cses-1722` | CSES | [Fibonacci Numbers](problems/cses-1722/README.md) | [Matrix Exponentiation, Binary Exponentiation] | [C++](solutions/cses-1722.cpp) | [Package](videos/easy/cses-1722/README.md) |
+| `spoj-seq` | SPOJ | [Recursive Sequence](problems/spoj-seq/README.md) | [Linear Recurrences, Companion Matrix, Matrix Exponentiation] | [C++](solutions/spoj-seq.cpp) | [Package](videos/easy/spoj-seq/README.md) |
+| `cses-1723` | CSES | [Graph Paths I](problems/cses-1723/README.md) | [Graph Walks, Adjacency Matrix, Matrix Exponentiation] | [C++](solutions/cses-1723.cpp) | [Package](videos/easy/cses-1723/README.md) |
+| `cses-1724` | CSES | [Graph Paths II](problems/cses-1724/README.md) | [Exact-Length Paths, Min-Plus Matrix Exponentiation] | [C++](solutions/cses-1724.cpp) | [Package](videos/easy/cses-1724/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

@@ -1,0 +1,15 @@
+Hey everyone. Today we are solving Graph Paths One from CSES. We need to count walks from node one to node n that use exactly k directed edges. The graph can contain cycles, and k can be one billion.
+
+A normal dynamic program can count walks one edge at a time, but one billion layers would be far too many. Matrix exponentiation lets us combine many layers at once.
+
+Build the adjacency matrix A. Cell u v stores how many directed edges go from u to v. So A already counts all one-edge walks.
+
+What happens when we multiply A by itself? For every start u and end v, matrix multiplication tries every middle node x. The value A u x counts the first-edge choices, and A x v counts the second-edge choices. Multiplying those counts joins the choices. Summing over x counts every two-edge walk.
+
+The same reasoning works for longer blocks. If one matrix counts p-edge walks and another counts q-edge walks, their product counts p plus q edge walks. Therefore A to power k counts exactly k edges, and cell one n is our answer.
+
+We calculate that power with binary exponentiation. The answer starts as the identity matrix. Its diagonal ones represent one empty walk from a node to itself. For every exponent bit, multiply the answer when the bit is set, square the base, and halve the exponent.
+
+Take every count modulo one billion plus seven. Using addition when reading an edge also makes the code correct if parallel edges appear.
+
+At most one hundred nodes means each matrix multiplication costs O of n cubed. Only about thirty multiplications are needed for the exponent, so the full complexity is O of n cubed log k, with O of n squared memory.

@@ -1,0 +1,6 @@
+Turn a k-term linear recurrence into a companion matrix, then jump to an index as large as one billion with binary exponentiation.
+
+Official problem: https://www.spoj.com/problems/SEQ/
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/spoj-seq.cpp
+
+Topics: linear recurrences, companion matrices, matrix exponentiation, C++17.

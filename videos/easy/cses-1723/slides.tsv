@@ -1,0 +1,8 @@
+Graph Paths I	CSES 1723	Count walks using exactly k edges
+One-edge matrix	A u v counts directed edges	This is the adjacency matrix
+Join two walks	Choose a middle vertex	Multiply the two choice counts
+Try every middle	Sum all joined choices	This is matrix multiplication
+Exact length	A to power k	Cell u v counts k-edge walks
+Fast power	Use k in binary	Build powers 1 2 4 8
+Identity matrix	One empty walk on the diagonal	Modulo 1 billion plus 7
+Finish	Read cell 1 to n	O(n cubed log k) time

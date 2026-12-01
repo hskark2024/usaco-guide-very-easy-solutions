@@ -6,6 +6,9 @@ root = Path(__file__).resolve().parents[1]
 build = root / "tests" / "build"
 
 tests = {
+    "spoj-seq": ("3\n3\n5 8 2\n32 54 6\n2\n3\n1 2 3\n4 5 6\n6\n3\n24 354 6\n56 57 465\n98765432\n", "8\n714\n257599514\n"),
+    "cses-1723": ("3 4 8\n1 2\n2 3\n3 1\n3 2\n", "2\n"),
+    "cses-1724": ("3 4 8\n1 2 5\n2 3 4\n3 1 1\n3 2 2\n", "27\n"),
     "cses-2087": ("6 2\n2 7 1 4 6 4\n", "11\n"),
     "spoj-momos": ("20 3\n3\n6\n5\n", "11\n"),
     "cses-1722": ("10\n", "55\n"),

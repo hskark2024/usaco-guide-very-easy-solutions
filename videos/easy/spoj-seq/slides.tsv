@@ -1,0 +1,8 @@
+Recursive Sequence	SPOJ SEQ	Target index can reach 1 billion
+Keep a state	Newest k terms together	One vector describes the future
+Companion matrix	Top row uses coefficients	Lower rows shift old terms
+One multiplication	Advance one sequence index	State stays the same size
+Jump many steps	Raise matrix to n minus k	Use binary exponentiation
+Order matters	Start with b k down to b 1	Coefficients stay c 1 to c k
+Important modulus	Exactly 1 billion	Direct answer when n is at most k
+Finish	About 30 exponent bits	O(k cubed log n) time
