@@ -1,0 +1,13 @@
+Hey everyone. Today we are solving Xor-sequences from Codeforces. We receive up to one hundred values and must build a sequence of length k. Two neighboring values are allowed when the number of one bits in their XOR is divisible by three. The length can reach ten to the eighteenth, so a normal dynamic program cannot take one step at a time.
+
+Turn each input position into a graph state. This detail matters because two equal values in different positions are still different choices. Draw a transition from position i to position j when popcount of a i XOR a j is divisible by three. Zero set bits also works because zero is divisible by three.
+
+Now every valid sequence is a walk in this compatibility graph. Choosing the first value selects the starting state. Each later value follows one edge, so a length k sequence uses exactly k minus one transitions.
+
+Store the transitions in a zero-one matrix M. The entry of M squared at i j counts all two-transition walks, because matrix multiplication tries every middle state. More generally, M to the power t counts t-transition walks.
+
+Compute M to the power k minus one with binary exponentiation. Start from the identity matrix, whose diagonal ones represent empty walks. Square the base to build blocks of one, two, four, eight, and more transitions. Multiply a block into the answer when its exponent bit is set.
+
+At the end, sum every matrix entry. We do not have a fixed starting or ending value, so every ordered start and end pair contributes. All arithmetic uses modulo one billion plus seven.
+
+The time complexity is O of n cubed log k, and memory is O of n squared. The key translation is simple: compatibility becomes an edge, and a huge sequence length becomes a matrix power.

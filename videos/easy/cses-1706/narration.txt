@@ -1,0 +1,13 @@
+Hey everyone. Today we are solving School Excursion from CSES. Some pairs of children want to visit the same attraction. We must mark every possible number of children who can go to the zoo while respecting all those wishes.
+
+The first important idea is transitivity. If Alice must stay with Ben, and Ben must stay with Cara, then all three must choose the same attraction. The wish graph therefore breaks into connected components, and each component is one indivisible group.
+
+We can find the components with a disjoint set union structure. Start with every child alone. For each wish, merge the two sets. Union by size and path compression keep these operations fast.
+
+After all merges, collect the component sizes. Suppose the sizes are four and one. We may send neither group, only the group of one, only the group of four, or both. The reachable totals are zero, one, four, and five. The required output ignores zero and prints bits for totals one through n, giving one zero zero one one.
+
+This is subset sum, but n is one hundred thousand. Store all reachable totals in one bitset. Bit s is one when total s is possible. Initially only bit zero is set. For a component of size c, shift the whole bitset left by c and OR it back. The shift means choosing that component; the old bits mean skipping it.
+
+Many components may have the same size, especially isolated children. To avoid one shift per component, count equal sizes and split their frequency into binary blocks such as one, two, four, and the remainder. Every quantity from zero through the frequency can still be assembled from those blocks.
+
+Finally print bits one through n. The DSU work is almost linear, and each bitset operation processes many totals per machine instruction. The key lesson is to compress equality constraints into components before running knapsack.

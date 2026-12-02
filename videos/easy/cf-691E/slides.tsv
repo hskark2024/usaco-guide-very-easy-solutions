@@ -1,0 +1,8 @@
+Xor-sequences	Codeforces 691E	Count length-k compatible choices
+Compatibility	Check popcount(a[i] XOR a[j])	Multiple of 3 means an edge
+States are positions	Duplicate values stay distinct	One state per input slot
+Sequence as a walk	First choice picks a start	Then make k minus 1 transitions
+Matrix meaning	M to power t counts t-step walks	Multiply through middle states
+Fast exponent	Blocks 1 2 4 8 and more	Use bits of k minus 1
+Identity and answer	Diagonal ones mean empty walks	Sum every final matrix entry
+Complexity	O(n cubed log k) time	O(n squared) memory

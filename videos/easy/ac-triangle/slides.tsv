@@ -1,0 +1,8 @@
+Triangle	AtCoder ABC258 G	Count fully connected triples
+Direct triples	Three nested loops	Too many ordinary checks at n equals 3000
+Adjacency bitsets	Row u marks every neighbor of u	One bit per vertex
+Fix an edge u v	Third vertex must neighbor both	Intersect the two rows
+Word parallelism	AND then popcount	Check many candidates together
+Counting detail	Each triangle appears at all 3 edges	Divide the total by 3
+Numeric safety	Complete graph exceeds 32-bit	Use long long
+Complexity	O(n cubed divided by word size)	O(n squared bits) memory

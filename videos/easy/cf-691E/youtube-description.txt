@@ -1,0 +1,6 @@
+Count huge XOR-compatible sequences by turning input positions into graph states and exponentiating their transition matrix.
+
+Official problem: https://codeforces.com/contest/691/problem/E
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-691E.cpp
+
+Topics: XOR, popcount, graph walks, matrix exponentiation, C++17.

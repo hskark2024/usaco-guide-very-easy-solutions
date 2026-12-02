@@ -6881,6 +6881,124 @@ def verify_graph_paths_two() -> None:
     assert int(run('cses-1724', input_text)) == required_edges * 1_000_000_000
 
 
+def verify_xor_sequences() -> None:
+    modulus = 1_000_000_007
+
+    # Direct step-by-step DP is independent of matrix multiplication and is
+    # fast enough to be an oracle on small random instances.
+    for _ in range(260):
+        value_count = RNG.randint(1, 8)
+        length = RNG.randint(1, 10)
+        values = [RNG.randrange(1 << 12) for _ in range(value_count)]
+
+        ways = [1] * value_count
+        for _ in range(length - 1):
+            next_ways = [0] * value_count
+            for previous in range(value_count):
+                for current in range(value_count):
+                    different_bits = bin(values[previous] ^ values[current]).count('1')
+                    if different_bits % 3 == 0:
+                        next_ways[current] = (
+                            next_ways[current] + ways[previous]
+                        ) % modulus
+            ways = next_ways
+
+        input_text = (
+            f'{value_count} {length}\n'
+            + ' '.join(map(str, values)) + '\n'
+        )
+        assert int(run('cf-691E', input_text)) == sum(ways) % modulus
+
+    # All 100 positions contain the same value, so every transition works.
+    # The answer is 100^k even though all numeric values are duplicates.
+    length = 10**18
+    values = [10**18] * 100
+    input_text = f'100 {length}\n' + ' '.join(map(str, values)) + '\n'
+    assert int(run('cf-691E', input_text)) == pow(100, length, modulus)
+
+
+def verify_school_excursion() -> None:
+    def expected_string(node_count, edges):
+        adjacency = [[] for _ in range(node_count)]
+        for first, second in edges:
+            adjacency[first].append(second)
+            adjacency[second].append(first)
+
+        component_sizes = []
+        visited = [False] * node_count
+        for start in range(node_count):
+            if visited[start]:
+                continue
+            stack = [start]
+            visited[start] = True
+            size = 0
+            while stack:
+                node = stack.pop()
+                size += 1
+                for neighbor in adjacency[node]:
+                    if not visited[neighbor]:
+                        visited[neighbor] = True
+                        stack.append(neighbor)
+            component_sizes.append(size)
+
+        # Literal component subset sums form an independent small oracle.
+        possible = {0}
+        for size in component_sizes:
+            possible |= {total + size for total in list(possible)}
+        return ''.join(
+            '1' if size in possible else '0'
+            for size in range(1, node_count + 1)
+        )
+
+    for _ in range(320):
+        node_count = RNG.randint(1, 13)
+        all_edges = list(combinations(range(node_count), 2))
+        edges = [edge for edge in all_edges if RNG.random() < 0.22]
+        input_text = (
+            f'{node_count} {len(edges)}\n'
+            + ''.join(f'{a + 1} {b + 1}\n' for a, b in edges)
+        )
+        assert run('cses-1706', input_text).strip() == expected_string(
+            node_count, edges
+        )
+
+    # With no wishes, every positive size through the official maximum is a
+    # subset of singleton components. This also stresses binary grouping.
+    node_count = 100_000
+    assert run('cses-1706', f'{node_count} 0\n').strip() == '1' * node_count
+
+
+def verify_triangle() -> None:
+    def brute(adjacency):
+        return sum(
+            adjacency[a][b] and adjacency[a][c] and adjacency[b][c]
+            for a, b, c in combinations(range(len(adjacency)), 3)
+        )
+
+    for _ in range(300):
+        vertex_count = RNG.randint(3, 18)
+        adjacency = [[False] * vertex_count for _ in range(vertex_count)]
+        for first, second in combinations(range(vertex_count), 2):
+            if RNG.random() < 0.35:
+                adjacency[first][second] = adjacency[second][first] = True
+
+        input_text = str(vertex_count) + '\n' + ''.join(
+            ''.join('1' if edge else '0' for edge in row) + '\n'
+            for row in adjacency
+        )
+        assert int(run('ac-triangle', input_text)) == brute(adjacency)
+
+    # A complete graph has C(n, 3) triangles and exercises n=3000, bitset
+    # intersections, and the 64-bit answer range.
+    vertex_count = 3_000
+    rows = [
+        '1' * vertex + '0' + '1' * (vertex_count - vertex - 1)
+        for vertex in range(vertex_count)
+    ]
+    input_text = str(vertex_count) + '\n' + '\n'.join(rows) + '\n'
+    assert int(run('ac-triangle', input_text)) == comb(vertex_count, 3)
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -7034,6 +7152,9 @@ if __name__ == "__main__":
         verify_recursive_sequence,
         verify_graph_paths_one,
         verify_graph_paths_two,
+        verify_xor_sequences,
+        verify_school_excursion,
+        verify_triangle,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

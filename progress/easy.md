@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-11-30 (the live Guide source and selected module data were checked directly)
+- Last listing check: 2026-12-01 (the live Guide source and selected module data were checked directly)
 - Listing snapshot: USACO Guide source commit [`2c0b55f`](https://github.com/cpinitiative/usaco-guide/commit/2c0b55ffce28cf9be465370eca752426cdca59f7)
-- Completed Easy solutions: 154
-- Complete video packages: 154
+- Completed Easy solutions: 157
+- Complete video packages: 157
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -165,6 +165,20 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `spoj-seq` | Recursive Sequence | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1723` | Graph Paths I | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1724` | Graph Paths II | complete | complete | complete | generated locally; excluded from Git |
+| `cf-691E` | Xor-sequences | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1706` | School Excursion | complete | complete | complete | generated locally; excluded from Git |
+| `ac-triangle` | Triangle | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-01
+
+- New entries: `cf-691E` Xor-sequences, `cses-1706` School Excursion, and `ac-triangle` Triangle.
+- The live USACO Guide source remains at commit `2c0b55f`; all three selected Matrix Exponentiation and Bitsets entries are labeled Easy. The recursive module-data scan remains at 427 unique Easy IDs.
+- Xor-sequences models input positions as compatibility states and raises the transition matrix to `k-1`; School Excursion combines DSU components with frequency-compressed bitset knapsack; Triangle counts common neighbors with bitset intersections and corrects the three-edge overcount.
+- All 188 C++ solutions compiled with C++17, optimization, and warnings enabled. All 192 smoke cases and all 154 independent verifier groups passed.
+- New verifiers passed 260 direct length-DP comparisons, 320 literal component-subset comparisons, 300 literal triangle-triple comparisons, official samples, and official maximum-size cases.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 110.8 seconds (`cf-691E`), 116.0 seconds (`cses-1706`), and 111.6 seconds (`ac-triangle`).
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy Matrix Exponentiation is complete. Easy Bitsets is in progress; its next Easy entry is `cses-2138` Reachable Nodes. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-11-30
 

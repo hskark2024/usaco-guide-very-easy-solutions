@@ -173,6 +173,9 @@ The official statements remain at their original judge links. These notes intent
 | `spoj-seq` | SPOJ | [Recursive Sequence](problems/spoj-seq/README.md) | [Linear Recurrences, Companion Matrix, Matrix Exponentiation] | [C++](solutions/spoj-seq.cpp) | [Package](videos/easy/spoj-seq/README.md) |
 | `cses-1723` | CSES | [Graph Paths I](problems/cses-1723/README.md) | [Graph Walks, Adjacency Matrix, Matrix Exponentiation] | [C++](solutions/cses-1723.cpp) | [Package](videos/easy/cses-1723/README.md) |
 | `cses-1724` | CSES | [Graph Paths II](problems/cses-1724/README.md) | [Exact-Length Paths, Min-Plus Matrix Exponentiation] | [C++](solutions/cses-1724.cpp) | [Package](videos/easy/cses-1724/README.md) |
+| `cf-691E` | Codeforces | [Xor-sequences](problems/cf-691E/README.md) | [Matrix Exponentiation, Graph Walks, XOR] | [C++](solutions/cf-691E.cpp) | [Package](videos/easy/cf-691E/README.md) |
+| `cses-1706` | CSES | [School Excursion](problems/cses-1706/README.md) | [DSU, Bitset Knapsack, Subset Sum] | [C++](solutions/cses-1706.cpp) | [Package](videos/easy/cses-1706/README.md) |
+| `ac-triangle` | AtCoder | [Triangle](problems/ac-triangle/README.md) | [Bitsets, Graph Triangles, Common Neighbors] | [C++](solutions/ac-triangle.cpp) | [Package](videos/easy/ac-triangle/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

@@ -1,0 +1,6 @@
+Count graph triangles by intersecting adjacency bitsets and correcting the three-edge overcount.
+
+Official problem: https://atcoder.jp/contests/abc258/tasks/abc258_g
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/ac-triangle.cpp
+
+Topics: bitsets, graph triangles, common neighbors, popcount, C++17.

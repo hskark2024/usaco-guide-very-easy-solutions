@@ -1,0 +1,8 @@
+School Excursion	CSES 1706	Which zoo group sizes are possible?
+Wishes are transitive	A with B and B with C	The whole component stays together
+Find components	Use DSU merges	Record every component size
+Subset-sum view	Choose whole components for the zoo	Each size is one item
+Bitset update	possible OR possible shifted by size	Skip or choose the group
+Example sizes 4 and 1	Reach 0 1 4 5	Output bits 10011
+Repeated sizes	Count frequencies	Split into binary blocks
+Finish	Print totals 1 through n	Near-linear DSU plus word-parallel DP

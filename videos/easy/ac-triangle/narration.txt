@@ -1,0 +1,13 @@
+Hey everyone. Today we are solving Triangle from AtCoder ABC 258. We receive the adjacency matrix of a simple undirected graph with up to three thousand vertices. We need to count triples where all three possible edges exist.
+
+The direct method tries every triple of vertices. That takes O of n cubed ordinary checks, which is too slow at three thousand. We can keep the same counting idea but process many possible third vertices at once with bitsets.
+
+Store each adjacency-matrix row as a bitset. Bit w in row u is one exactly when u and w share an edge. Now choose an existing edge u v. A third vertex w completes a triangle precisely when w is a neighbor of both u and v.
+
+The bitwise AND of rows u and v marks exactly those common neighbors. Calling count on the result tells us how many triangles contain the chosen edge. The standard library performs the AND and popcount in blocks of machine words, so one operation checks around sixty-four candidate vertices at once.
+
+Loop over each unordered pair u less than v. If there is no edge, skip it. Otherwise, add the number of common neighbors. There is one final detail: every triangle has three edges. A triangle with vertices a, b, and c is discovered from edge a b, edge a c, and edge b c. Therefore the accumulated total is exactly three times the answer, so divide by three.
+
+Use a signed sixty-four-bit integer for the total. A complete graph on three thousand vertices has over four billion triangles, which does not fit in a signed thirty-two-bit integer.
+
+The running time is O of n cubed divided by the machine word size, and memory stores n squared bits. The main pattern is powerful: when many set membership questions share the same universe, bitset intersection can replace an inner loop.
