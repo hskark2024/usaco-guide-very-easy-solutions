@@ -6999,6 +6999,182 @@ def verify_triangle() -> None:
     assert int(run('ac-triangle', input_text)) == comb(vertex_count, 3)
 
 
+def verify_reachable_nodes() -> None:
+    # Random graphs use index order itself as a topological order.  A literal
+    # DFS from every start is independent of the bitset DP used by the C++.
+    for _ in range(240):
+        node_count = RNG.randint(1, 22)
+        edges = [
+            (start, finish)
+            for start in range(node_count)
+            for finish in range(start + 1, node_count)
+            if RNG.random() < 0.18
+        ]
+
+        adjacency = [[] for _ in range(node_count)]
+        for start, finish in edges:
+            adjacency[start].append(finish)
+
+        expected = []
+        for start in range(node_count):
+            seen = {start}
+            stack = [start]
+            while stack:
+                node = stack.pop()
+                for neighbor in adjacency[node]:
+                    if neighbor not in seen:
+                        seen.add(neighbor)
+                        stack.append(neighbor)
+            expected.append(len(seen))
+
+        input_text = (
+            f'{node_count} {len(edges)}\n'
+            + ''.join(f'{start + 1} {finish + 1}\n' for start, finish in edges)
+        )
+        actual = list(map(int, run('cses-2138', input_text).split()))
+        assert actual == expected
+
+    # A maximum-size chain makes node i reach every node at or after i.  Extra
+    # forward shortcuts raise m to the official maximum without changing that
+    # simple expected answer.
+    node_count = 50_000
+    edges = [(node, node + 1) for node in range(node_count - 1)]
+    edges += [(node, node + 2) for node in range(node_count - 2)]
+    edges += [(0, 3), (1, 4), (2, 5)]
+    assert len(edges) == 100_000
+    input_text = (
+        f'{node_count} {len(edges)}\n'
+        + ''.join(f'{start + 1} {finish + 1}\n' for start, finish in edges)
+    )
+    actual = list(map(int, run('cses-2138', input_text).split()))
+    assert actual == list(range(node_count, 0, -1))
+
+
+def verify_balancing_network() -> None:
+    def final_destinations(wire_count, edges, setting):
+        # Compose the deterministic balancers from right to left.  `finish[i]`
+        # is the final wire reached by a token currently on wire i.
+        finish = list(range(wire_count))
+        for (upper, lower), direction in reversed(list(zip(edges, setting))):
+            if direction == '^':
+                finish[lower] = finish[upper]
+            else:
+                finish[upper] = finish[lower]
+        return finish
+
+    def has_uniforming_setting(wire_count, edges):
+        for setting in product('^v', repeat=len(edges)):
+            if len(set(final_destinations(wire_count, edges, setting))) == 1:
+                return True
+        return False
+
+    for _ in range(180):
+        wire_count = RNG.randint(2, 7)
+        balancer_count = RNG.randint(1, 8)
+        edges = []
+        for _ in range(balancer_count):
+            upper, lower = sorted(RNG.sample(range(wire_count), 2))
+            edges.append((upper, lower))
+
+        input_text = (
+            f'{wire_count} {balancer_count} 1\n'
+            + ''.join(f'{upper + 1} {lower + 1}\n' for upper, lower in edges)
+        )
+        output = run('ac-BalancingNetwork', input_text).strip()
+        exists = has_uniforming_setting(wire_count, edges)
+
+        if output == '-1':
+            assert not exists
+        else:
+            assert exists
+            assert len(output) == balancer_count
+            assert set(output) <= {'^', 'v'}
+            assert len(set(final_destinations(wire_count, edges, output))) == 1
+
+    # A star is uniformed by pointing every balancer toward wire 1.  Repeating
+    # the star edges reaches the maximum M while keeping the expected property.
+    wire_count = 50_000
+    edges = [(0, wire) for wire in range(1, wire_count)]
+    edges += [(0, wire) for wire in range(1, wire_count)]
+    edges += [(0, 1), (0, 2)]
+    assert len(edges) == 100_000
+    input_text = (
+        f'{wire_count} {len(edges)} 1\n'
+        + ''.join(f'{upper + 1} {lower + 1}\n' for upper, lower in edges)
+    )
+    output = run('ac-BalancingNetwork', input_text).strip()
+    assert len(output) == len(edges)
+    assert len(set(final_destinations(wire_count, edges, output))) == 1
+
+
+def verify_tzaph_number_line() -> None:
+    def exists_by_literal_dp(maximum_position, target):
+        positions = {0}
+        for step in range(1, maximum_position + 2):
+            distance = 2 * step - 1
+            next_positions = {
+                position + direction * distance
+                for position in positions
+                for direction in (-1, 1)
+                if 1 <= position + direction * distance <= maximum_position
+            }
+            if target in next_positions:
+                return True
+            if not next_positions:
+                return False
+            positions = next_positions
+        return False
+
+    def validate(maximum_position, target, output):
+        lines = output.strip().splitlines()
+        assert lines
+        if lines[0] == 'NO':
+            return False
+        assert lines[0] == 'YES'
+        assert len(lines) == 2 and lines[1]
+        assert set(lines[1]) <= {'L', 'R'}
+
+        position = 0
+        for step, direction in enumerate(lines[1], start=1):
+            distance = 2 * step - 1
+            position += distance if direction == 'R' else -distance
+            assert 1 <= position <= maximum_position
+        assert position == target
+        return True
+
+    cases = [(n, target) for n in range(1, 19) for target in range(1, n + 1)]
+    cases += [
+        (RNG.randint(1, 80), 0)
+        for _ in range(260)
+    ]
+    cases = [
+        (n, RNG.randint(1, n) if target == 0 else target)
+        for n, target in cases
+    ]
+
+    for maximum_position, target in cases:
+        output = run(
+            'toki-TzaphNumberLine',
+            f'{maximum_position} {target}\n',
+        )
+        reported_possible = validate(maximum_position, target, output)
+        assert reported_possible == exists_by_literal_dp(maximum_position, target)
+
+    # Exercise both sides of the implementation boundary and the official
+    # maximum.  Output validation checks every intermediate position.
+    for maximum_position, target in (
+        (1001, 1000),
+        (1001, 1001),
+        (1_000_000, 999_999),
+        (1_000_000, 1_000_000),
+    ):
+        assert validate(
+            maximum_position,
+            target,
+            run('toki-TzaphNumberLine', f'{maximum_position} {target}\n'),
+        )
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -7155,6 +7331,9 @@ if __name__ == "__main__":
         verify_xor_sequences,
         verify_school_excursion,
         verify_triangle,
+        verify_reachable_nodes,
+        verify_balancing_network,
+        verify_tzaph_number_line,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

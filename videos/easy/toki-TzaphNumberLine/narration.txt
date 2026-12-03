@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving Tzaph and Number Line. We start at zero. On step one we move one, on step two we move three, then five, seven, and so on. Every move may go left or right, but its endpoint must stay between one and N. We need any sequence that reaches M.
+
+The solution has a small case and a large construction.
+
+For targets at most one thousand, use dynamic programming with bitsets. One bitset represents every position reachable after the current number of steps. To make the next layer, shift it left and right by the required odd distance, OR the results, and mask away positions outside one through N.
+
+We save every layer. When the target appears, walk backward. If target minus the current distance was set in the previous layer, that move was right. Otherwise target plus the distance was set, so the move was left. Reverse the recovered characters at the end.
+
+Why may we cap a larger N at one thousand one? The official proof shows that once N is above one thousand, every target up to one thousand is reachable without leaving that smaller range. So the bitset table stays tiny.
+
+For M above one thousand, there is a neat square-number construction. Choose the largest x squared no greater than M with the same parity as M. Moving right for the first x steps travels one plus three plus five and so on, which equals x squared.
+
+Now append pairs L R. Suppose the left move uses distance d. The next right move uses d plus two, so the pair moves forward by exactly two. Since M and x squared have the same parity, exactly M minus x squared divided by two pairs reach M.
+
+For example, with target eleven, choose x equals three. Three right moves reach nine. Then left seven goes to two, and right nine reaches eleven. The string is R R R L R.
+
+The official bound proves the large construction's temporary left positions stay positive, while the right endpoints never pass M. The small case costs about one thousand squared divided by the word size, and the large case writes only O of square root M moves.
+
+This is a useful contest pattern: solve a bounded state space exactly, then replace huge states with a mathematical construction.

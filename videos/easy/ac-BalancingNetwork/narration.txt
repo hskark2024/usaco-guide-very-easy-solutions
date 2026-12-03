@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving the T equals one part of AtCoder's Balancing Network. We have horizontal wires and one-way balancers. We must point every balancer so that a token ends on one common wire, no matter where it starts.
+
+The balancers are encountered from left to right, but the clean solution thinks backward. Pretend we already understand the suffix to the right of one balancer. For each current wire, store the set of final wires that some setting of that suffix can reach.
+
+With an empty suffix, wire i can only finish at i, so the table begins as the identity matrix. Now add one balancer between upper wire x and lower wire y on the left.
+
+We may point upward, sending y into x, or downward, sending x into y. Because we are searching over possible settings, either starting endpoint can use every destination that was possible from x or from y. Therefore both new rows become the bitwise OR of the two old rows.
+
+Process every balancer from right to left with this union rule. Then intersect all wire rows. A surviving destination bit means every starting wire can possibly finish there. If the intersection is empty, no uniforming setting exists.
+
+There is one subtle question. Different rows may have reached that destination using different settings. Can we build one shared setting? Yes. Fix the destination and scan right to left again with one Boolean per wire.
+
+If only the upper endpoint can reach the target through the suffix, point the balancer upward so the lower endpoint joins it. If only the lower works, point downward. If both agree, either direction is safe. Then both new Boolean values become their OR.
+
+This reconstruction follows exactly the same union recurrence, so by the end every starting wire reaches the chosen target using one recorded string.
+
+The large table uses about two hundred ninety-eight mebibytes at fifty thousand wires. Each balancer performs one full bitset OR, giving O of n times m divided by the machine word size.
+
+The key pattern is backward possibility DP followed by a second backward pass that turns possibility into one concrete construction.

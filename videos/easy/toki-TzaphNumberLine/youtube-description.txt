@@ -1,0 +1,6 @@
+Reach a bounded target with odd-length jumps using bitset DP for small targets and a square-number construction for large ones.
+
+Official problem: https://tlx.toki.id/contests/troc-15-div-1/problems/E
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/toki-TzaphNumberLine.cpp
+
+Topics: bitsets, reachability DP, reconstruction, constructive math, C++17.

@@ -1,0 +1,8 @@
+Tzaph and Number Line	Odd jumps: 1, 3, 5, 7...	Stay inside positions 1 through N
+Two cases	Small target: exact bitset DP	Large target: square construction
+Small DP	Bits mark reachable positions after each step	Shift left and right by 2s minus 1
+Reconstruction	Save every layer	Follow a set predecessor backward
+Square identity	First x odd numbers sum to x squared	x right moves reach x squared
+Move by two	An LR pair uses d then d plus 2	Net displacement is plus 2
+Example 11	RRR reaches 9	LR moves 9 to 2 to 11
+Complexity	Small bound near 1000	Large output is O(square root M)

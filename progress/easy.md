@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-01 (the live Guide source and selected module data were checked directly)
+- Last listing check: 2026-12-02 (the live Guide source and selected module data were checked directly)
 - Listing snapshot: USACO Guide source commit [`2c0b55f`](https://github.com/cpinitiative/usaco-guide/commit/2c0b55ffce28cf9be465370eca752426cdca59f7)
-- Completed Easy solutions: 157
-- Complete video packages: 157
+- Completed Easy solutions: 160
+- Complete video packages: 160
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -168,6 +168,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cf-691E` | Xor-sequences | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1706` | School Excursion | complete | complete | complete | generated locally; excluded from Git |
 | `ac-triangle` | Triangle | complete | complete | complete | generated locally; excluded from Git |
+| `cses-2138` | Reachable Nodes | complete | complete | complete | generated locally; excluded from Git |
+| `ac-BalancingNetwork` | Balancing Network (T=1) | complete | complete | complete | generated locally; excluded from Git |
+| `toki-TzaphNumberLine` | Tzaph and Number Line | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-02
+
+- New entries: `cses-2138` Reachable Nodes, `ac-BalancingNetwork` Balancing Network (`T=1`), and `toki-TzaphNumberLine` Tzaph and Number Line.
+- The live USACO Guide source remains at commit `2c0b55f`; all three selected Bitsets entries are labeled Easy. The recursive module-data snapshot remains at 427 unique Easy IDs.
+- Reachable Nodes performs reverse-topological transitive-closure DP; Balancing Network applies the official reverse bitset-union construction and a second direction-recovery pass; Tzaph and Number Line combines a bounded bitset BFS with the official same-parity-square construction.
+- All 191 C++ solutions compiled with C++17, optimization, and warnings enabled. All 195 smoke cases and all 157 independent verifier groups passed.
+- New verifiers passed 240 literal DAG reachability comparisons, 180 exhaustive small balancing-network comparisons, 431 literal number-line reachability comparisons, constructive-output simulation, and official maximum-size cases.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 117.5 seconds (`cses-2138`), 129.8 seconds (`ac-BalancingNetwork`), and 134.6 seconds (`toki-TzaphNumberLine`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy Bitsets is complete. Divide and Conquer DP has no Easy entries. The next module with unfinished Easy entries is SOS DP, beginning with `cf-383E` Vowels, `cses-1654` Bit Problem, and `usaco-1309` Problem Setting. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-12-01
 

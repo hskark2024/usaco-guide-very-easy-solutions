@@ -1,0 +1,17 @@
+Hey everyone. Today we are solving Reachable Nodes from CSES. We get a directed acyclic graph, also called a DAG. For every node, we must count every place it can reach, including itself.
+
+A separate graph search from every node would repeat lots of work. With fifty thousand nodes and one hundred thousand edges, that approach is much too slow. The useful clue is that the graph has no directed cycle.
+
+First, create a topological order. Every edge points from an earlier node to a later node in this order. If we process the order backward, every outgoing neighbor is already solved when we reach a node.
+
+Give each node a bitset with one bit per graph node. Bit v in row u means u can reach v. Start by setting each node's own bit, because a path using zero edges reaches the starting node.
+
+Now process nodes in reverse topological order. For every edge from u to v, OR row v into row u. Why does that work? If v can reach a destination, then u can take the edge to v and continue along the same route. The OR collects destinations from every possible first edge.
+
+For a small example, suppose one points to two and three, and two points to four. Row two becomes bits two and four. Row three contains bit three. Then row one combines its own bit with both finished rows, giving one, two, three, and four.
+
+At the end, call count on each bitset. That population count is exactly the number of reachable nodes.
+
+The table uses n squared bits. At the maximum, that is about two hundred ninety-eight mebibytes, which fits the five hundred twelve mebibyte limit. The running time is roughly one bitset OR per edge, so we process about sixty-four reachability facts with each machine word operation.
+
+The big lesson is to combine two ideas. Topological order tells us when a DP state is ready, and bitsets let one transition update thousands of Boolean states in parallel.

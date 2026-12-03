@@ -1,0 +1,8 @@
+Reachable Nodes	CSES 2138	Count destinations from every DAG node
+Why not DFS each time?	The same suffix is explored again and again	n is 50,000
+Topological order	Every edge points forward	Process the order backward
+Reachability rows	One bit per possible destination	Set each node's own bit
+The transition	For edge u to v: row u OR equals row v	Successor row is already complete
+Small example	1 to 2 and 3; 2 to 4	Row 1 becomes bits 1, 2, 3, 4
+Final answers	Population count of each row	Repeated paths do not double count
+Complexity	One bitset OR per edge	About 298 MiB at the maximum

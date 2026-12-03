@@ -1,0 +1,6 @@
+Count every node's reachable set by combining reverse topological DP with word-parallel bitsets.
+
+Official problem: https://cses.fi/problemset/task/2138
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-2138.cpp
+
+Topics: DAG, topological sort, transitive closure, bitsets, C++17.

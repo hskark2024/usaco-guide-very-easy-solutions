@@ -1,0 +1,7 @@
+Construct a uniforming balancer setting with reverse possibility bitsets and a second reconstruction pass.
+
+Official problem: https://atcoder.jp/contests/agc041/tasks/agc041_e?lang=en
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/ac-BalancingNetwork.cpp
+
+Scope: the USACO Guide Easy `T=1` subtask.
+Topics: bitsets, reverse processing, constructive algorithms, C++17.

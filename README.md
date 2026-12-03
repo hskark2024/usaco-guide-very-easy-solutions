@@ -176,6 +176,9 @@ The official statements remain at their original judge links. These notes intent
 | `cf-691E` | Codeforces | [Xor-sequences](problems/cf-691E/README.md) | [Matrix Exponentiation, Graph Walks, XOR] | [C++](solutions/cf-691E.cpp) | [Package](videos/easy/cf-691E/README.md) |
 | `cses-1706` | CSES | [School Excursion](problems/cses-1706/README.md) | [DSU, Bitset Knapsack, Subset Sum] | [C++](solutions/cses-1706.cpp) | [Package](videos/easy/cses-1706/README.md) |
 | `ac-triangle` | AtCoder | [Triangle](problems/ac-triangle/README.md) | [Bitsets, Graph Triangles, Common Neighbors] | [C++](solutions/ac-triangle.cpp) | [Package](videos/easy/ac-triangle/README.md) |
+| `cses-2138` | CSES | [Reachable Nodes](problems/cses-2138/README.md) | [DAG, Topological Sort, Bitsets] | [C++](solutions/cses-2138.cpp) | [Package](videos/easy/cses-2138/README.md) |
+| `ac-BalancingNetwork` | AtCoder | [Balancing Network (T=1)](problems/ac-BalancingNetwork/README.md) | [Bitsets, Reverse Processing, Construction] | [C++](solutions/ac-BalancingNetwork.cpp) | [Package](videos/easy/ac-BalancingNetwork/README.md) |
+| `toki-TzaphNumberLine` | TOKI | [Tzaph and Number Line](problems/toki-TzaphNumberLine/README.md) | [Bitset DP, Reconstruction, Construction] | [C++](solutions/toki-TzaphNumberLine.cpp) | [Package](videos/easy/toki-TzaphNumberLine/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

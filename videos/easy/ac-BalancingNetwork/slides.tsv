@@ -1,0 +1,8 @@
+Balancing Network	AtCoder AGC041 E, T equals 1	Make every start share one finish
+Think backward	A suffix maps current wires to final wires	Add balancers right to left
+Empty suffix	Wire i can finish only at i	Identity bitsets
+One balancer x y	Either endpoint may feed the other	Both possible rows become their OR
+Choose a target	Intersect every starting-wire row	Empty means impossible
+Build one setting	Fix a surviving destination	Replay backward with Booleans
+Direction rule	Point toward the working endpoint	Both new states become OR
+Complexity	O(nm divided by word size)	About 298 MiB at maximum n
