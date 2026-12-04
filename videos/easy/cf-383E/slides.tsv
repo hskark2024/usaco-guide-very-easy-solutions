@@ -1,0 +1,8 @@
+Codeforces 383E: Vowels	Answer all 2^24 vowel choices	Use SOS DP over letter masks
+Mask each word	One bit per distinct letter	Repeated letters turn on one bit
+Exact frequencies	Place every word in its mask cell	We need sums over all submasks
+Subset zeta transform	Add mask without bit i into mask	After 24 layers, every submask is included
+Count the complement	Consonants = ALL XOR vowels	Bad words use consonants only
+One query	good = n - sub[complement]	XOR good squared
+Why it works	Submasks are exactly allowed-letter sets	Each is added once by SOS DP
+Complexity	O(24 times 2^24 plus n)	About 64 MiB of table memory

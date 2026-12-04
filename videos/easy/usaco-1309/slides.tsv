@@ -1,0 +1,8 @@
+USACO Problem Setting	Count valid ordered nonempty subsets	At most 20 reviewers
+Hard-reviewer masks	Bit i means reviewer i says hard	Valid order can only gain bits
+Group equal masks	One bucket per mask	Problems remain distinct
+Order one bucket	order[c] = 1 + c times order[c-1]	Subtract one for a nonempty block
+DP recurrence	Prefix ends at a proper submask	Append one nonempty current block
+Why naive is slow	All submasks total 3^M	Need an online SOS sum
+Highest differing bit	Clear it, vary only lower bits	Each proper submask appears once
+Complexity	O(NM plus M times 2^M)	Flat table about 80 MiB at M=20

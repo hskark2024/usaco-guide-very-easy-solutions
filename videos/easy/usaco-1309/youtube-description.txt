@@ -1,0 +1,7 @@
+Learn the full-credit USACO Problem Setting solution: hard-reviewer masks, ordered bucket selections, the DP recurrence, and the incremental SOS table that reduces 3^M to M·2^M.
+
+Official problem: https://usaco.org/index.php?page=viewproblem2&cpid=1309
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/usaco-1309.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

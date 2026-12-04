@@ -179,6 +179,9 @@ The official statements remain at their original judge links. These notes intent
 | `cses-2138` | CSES | [Reachable Nodes](problems/cses-2138/README.md) | [DAG, Topological Sort, Bitsets] | [C++](solutions/cses-2138.cpp) | [Package](videos/easy/cses-2138/README.md) |
 | `ac-BalancingNetwork` | AtCoder | [Balancing Network (T=1)](problems/ac-BalancingNetwork/README.md) | [Bitsets, Reverse Processing, Construction] | [C++](solutions/ac-BalancingNetwork.cpp) | [Package](videos/easy/ac-BalancingNetwork/README.md) |
 | `toki-TzaphNumberLine` | TOKI | [Tzaph and Number Line](problems/toki-TzaphNumberLine/README.md) | [Bitset DP, Reconstruction, Construction] | [C++](solutions/toki-TzaphNumberLine.cpp) | [Package](videos/easy/toki-TzaphNumberLine/README.md) |
+| `cf-383E` | Codeforces | [Vowels](problems/cf-383E/README.md) | [Bitmasks, SOS DP, Subset Sums] | [C++](solutions/cf-383E.cpp) | [Package](videos/easy/cf-383E/README.md) |
+| `cses-1654` | CSES | [SOS Bit Problem](problems/cses-1654/README.md) | [SOS DP, Submasks, Supermasks] | [C++](solutions/cses-1654.cpp) | [Package](videos/easy/cses-1654/README.md) |
+| `usaco-1309` | USACO Platinum | [Problem Setting](problems/usaco-1309/README.md) | [Bitmask DP, SOS DP, Combinatorics] | [C++](solutions/usaco-1309.cpp) | [Package](videos/easy/usaco-1309/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

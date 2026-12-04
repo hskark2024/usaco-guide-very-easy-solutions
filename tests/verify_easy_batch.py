@@ -7175,6 +7175,103 @@ def verify_tzaph_number_line() -> None:
         )
 
 
+def verify_vowels() -> None:
+    # Eight disjoint three-letter groups cover all 24 letters.  For exactly k
+    # hit groups, the multiplicity is C(8,k)*7^k.  Its parity is odd only for
+    # k=0 and k=8, so the XOR is 0^2 XOR 8^2 = 64.
+    disjoint_words = [
+        ''.join(chr(ord('a') + 3 * group + offset) for offset in range(3))
+        for group in range(8)
+    ]
+    input_text = '8\n' + '\n'.join(disjoint_words) + '\n'
+    assert int(run('cf-383E', input_text)) == 64
+
+    # One single-letter word for every relevant letter makes the query answer
+    # popcount(mask).  C(24,k) is odd exactly for k in {0,8,16,24}, yielding
+    # 0^2 XOR 8^2 XOR 16^2 XOR 24^2 = 768.
+    singleton_words = [chr(ord('a') + letter) * 3 for letter in range(24)]
+    input_text = '24\n' + '\n'.join(singleton_words) + '\n'
+    assert int(run('cf-383E', input_text)) == 768
+
+
+def verify_sos_bit_problem() -> None:
+    # A literal pairwise comparison is independent of both SOS transforms.
+    values = [RNG.randint(1, 1_000_000) for _ in range(180)]
+    expected = [
+        (
+            sum((x | y) == x for y in values),
+            sum((x & y) == x for y in values),
+            sum((x & y) != 0 for y in values),
+        )
+        for x in values
+    ]
+    input_text = f'{len(values)}\n' + ' '.join(map(str, values)) + '\n'
+    actual = [
+        tuple(map(int, line.split()))
+        for line in run('cses-1654', input_text).splitlines()
+    ]
+    assert actual == expected
+
+    # Duplicates must remain distinct counts at the official maximum n.
+    value_count = 200_000
+    input_text = f'{value_count}\n' + ('1000000 ' * value_count) + '\n'
+    expected_line = f'{value_count} {value_count} {value_count}'
+    lines = run('cses-1654', input_text).splitlines()
+    assert len(lines) == value_count
+    assert all(line == expected_line for line in lines)
+
+
+def verify_problem_setting() -> None:
+    modulus = 1_000_000_007
+
+    def brute(hard_masks):
+        answer = 0
+        problem_count = len(hard_masks)
+        for length in range(1, problem_count + 1):
+            for order in permutations(range(problem_count), length):
+                if all(
+                    (hard_masks[order[index]] & hard_masks[order[index + 1]])
+                    == hard_masks[order[index]]
+                    for index in range(length - 1)
+                ):
+                    answer += 1
+        return answer
+
+    # Exhaust every ordered subset for tiny random instances.  Problems remain
+    # distinct even when several have the same hard-reviewer mask.
+    for _ in range(80):
+        problem_count = RNG.randint(1, 7)
+        solver_count = RNG.randint(1, 4)
+        hard_masks = [
+            RNG.randrange(1 << solver_count) for _ in range(problem_count)
+        ]
+        rows = [
+            ''.join(
+                'H' if hard_masks[problem] & (1 << solver) else 'E'
+                for problem in range(problem_count)
+            )
+            for solver in range(solver_count)
+        ]
+        input_text = (
+            f'{problem_count} {solver_count}\n' + '\n'.join(rows) + '\n'
+        )
+        assert int(run('usaco-1309', input_text)) == brute(hard_masks)
+
+    # If all 100,000 problems have the same mask, every ordered nonempty subset
+    # is legal.  This exercises N=100,000, M=20, and the full SOS allocation.
+    problem_count = 100_000
+    solver_count = 20
+    ordered = 1
+    for amount in range(1, problem_count + 1):
+        ordered = (1 + amount * ordered) % modulus
+    expected = (ordered - 1) % modulus
+    input_text = (
+        f'{problem_count} {solver_count}\n'
+        + ('E' * problem_count + '\n') * solver_count
+    )
+    assert int(run('usaco-1309', input_text)) == expected
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -7334,6 +7431,9 @@ if __name__ == "__main__":
         verify_reachable_nodes,
         verify_balancing_network,
         verify_tzaph_number_line,
+        verify_vowels,
+        verify_sos_bit_problem,
+        verify_problem_setting,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

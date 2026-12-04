@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving CSES SOS Bit Problem. For every input number x, we need three counts: values whose bits fit inside x, values that contain every bit of x, and values that share at least one bit with x.
+
+The values are at most one million, so twenty bits are enough. We first build an exact frequency table of size two to the twentieth. Duplicates increase the same cell.
+
+For the first question, x OR y equals x when every set bit of y already appears in x. In set language, y is a submask of x. We build a submask-sum table with the subset zeta transform. For each bit, a mask containing that bit receives the count from the same mask with the bit removed.
+
+After all twenty bits, sub of x contains the frequency sum of every submask of x, which answers question one.
+
+For question two, x AND y equals x when y contains every bit set in x. Now y is a supermask of x. We run the transform in the opposite direction: a mask missing the current bit receives the count from the version with that bit added. The resulting super table answers question two.
+
+Question three looks different, but a complement makes it easy. The values with x AND y equal to zero use only bits that x does not use. They are exactly the submasks of the twenty-bit complement of x.
+
+So the number sharing at least one bit is n minus sub of complement x.
+
+In the official example, take x equal to two. The two copies of two are submasks. Four values contain its one set bit. Only nine is disjoint from two, so four values have a nonzero intersection.
+
+Both transforms take O of twenty times two to the twentieth. After that, every input value needs only three table lookups and simple arithmetic.
+
+The pattern to remember is this: OR containment means submask, AND containment means supermask, and zero intersection becomes a submask query on the complement.

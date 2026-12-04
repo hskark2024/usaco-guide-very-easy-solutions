@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-02 (the live Guide source and selected module data were checked directly)
+- Last listing check: 2026-12-03 (the live Guide source and selected module data were checked directly)
 - Listing snapshot: USACO Guide source commit [`2c0b55f`](https://github.com/cpinitiative/usaco-guide/commit/2c0b55ffce28cf9be465370eca752426cdca59f7)
-- Completed Easy solutions: 160
-- Complete video packages: 160
+- Completed Easy solutions: 163
+- Complete video packages: 163
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -171,6 +171,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cses-2138` | Reachable Nodes | complete | complete | complete | generated locally; excluded from Git |
 | `ac-BalancingNetwork` | Balancing Network (T=1) | complete | complete | complete | generated locally; excluded from Git |
 | `toki-TzaphNumberLine` | Tzaph and Number Line | complete | complete | complete | generated locally; excluded from Git |
+| `cf-383E` | Vowels | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1654` | SOS Bit Problem | complete | complete | complete | generated locally; excluded from Git |
+| `usaco-1309` | Problem Setting | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-03
+
+- New entries: `cf-383E` Vowels, `cses-1654` SOS Bit Problem, and `usaco-1309` Problem Setting.
+- The live USACO Guide source remains at commit `2c0b55f`; all three selected SOS DP entries are labeled Easy. The recursive module-data snapshot remains at 427 unique Easy IDs.
+- Vowels uses a 24-bit subset zeta transform and complement queries; SOS Bit Problem builds submask and supermask totals; Problem Setting applies the official incremental proper-submask DP in `O(M * 2^M)`.
+- All 194 C++ solutions compiled with C++17, optimization, and warnings enabled. All 198 smoke cases and all 160 independent verifier groups passed.
+- New checks include full-24-bit parity constructions, literal pairwise bit-condition comparisons, exhaustive ordered-subset comparisons, duplicate-heavy input, and the official `N=100,000, M=20` state-space boundary.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 127.1 seconds (`cf-383E`), 116.8 seconds (`cses-1654`), and 148.8 seconds (`usaco-1309`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy SOS DP is complete. The next module is Advanced Springboards, beginning with `COCI-18-deda` 2018 - Deda. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-12-02
 

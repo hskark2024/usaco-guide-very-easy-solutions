@@ -1,0 +1,7 @@
+Learn how a subset zeta transform answers all 2^24 vowel-set queries in Codeforces 383E. We build word masks, count the consonant-only complement, prove the SOS DP invariant, and implement the C++17 solution.
+
+Official problem: https://codeforces.com/contest/383/problem/E
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-383E.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

@@ -1,0 +1,8 @@
+CSES SOS Bit Problem	Three counts for every x	Precompute over all 20-bit masks
+Bits as sets	x OR y = x means y is inside x	x AND y = x means y contains x
+Exact frequencies	Count duplicates in one mask cell	Copy the table twice
+Submask transform	Add mask without bit into mask	Answers the OR condition
+Supermask transform	Add mask with bit into mask without it	Answers the AND condition
+Nonzero intersection	Disjoint y uses only missing bits	bad = sub[ALL XOR x]
+Final answers	sub[x], super[x], n - bad	O(1) per input value
+Complexity	O(20 times 2^20 plus n)	Linear-sized mask tables

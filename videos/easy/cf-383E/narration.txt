@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving Codeforces Vowels with SOS dynamic programming. The problem gives us three-letter words made from the first twenty-four lowercase letters. For every possible set of vowels, we count words containing at least one vowel, square that count, and XOR all the squares.
+
+Checking every word for every vowel set would take about ten thousand times sixteen million operations. We need to answer each set almost instantly.
+
+Represent the distinct letters of a word with a twenty-four-bit mask. If a word is a a a, we still turn on only the bit for a. We count how many words have every exact mask.
+
+Now perform a subset zeta transform, which is the main SOS DP idea. After the transform, table entry mask equals the number of words whose letter masks are submasks of mask. In plain language, it counts words using only letters allowed by that mask.
+
+Suppose a vowel choice is mask v. A word is incorrect when it contains no vowel. That means every letter in the word belongs to the consonants, which are exactly the twenty-four-bit complement of v.
+
+Our transformed table tells us the number of incorrect words with one lookup at the complement. Subtract from n to get the correct words, square that number, and XOR it into the final answer.
+
+For a small picture, imagine only four letters. If a and c are vowels, then b and d form the complement. The bad words are exactly the masks below the b-d mask in the subset lattice. SOS DP already added those cells for us.
+
+Why does the transform work? At bit i, every mask containing that bit receives the count from the same mask with bit i removed. After all twenty-four layers, every possible choice of removed bits has been included once, which means every submask is counted once.
+
+The running time is O of twenty-four times two to the twenty-fourth, plus the input. Memory is one integer for every mask, about sixty-four mebibytes.
+
+The big lesson is to count the complement. At least one vowel sounds like a union condition, but no vowels means one clean submask query.

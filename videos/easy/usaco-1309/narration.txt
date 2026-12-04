@@ -1,0 +1,23 @@
+Hey everyone. Today we are solving USACO Problem Setting with bitmask dynamic programming. We have up to twenty reviewers. Every reviewer labels each problem easy or hard, and we need to count ordered nonempty problem sets that never become easier for any reviewer.
+
+Give every problem a bitmask. Bit i is one when reviewer i calls that problem hard. Suppose mask a comes before mask b. The order is valid exactly when every one-bit of a also appears in b. In other words, a must be a submask of b.
+
+That means masks along a valid sequence can only grow. Problems with the same mask can be grouped into one bucket.
+
+If a bucket contains c distinct problems, how many ordered subsets can we choose? Let order of c include the empty selection. It equals one plus c times order of c minus one. We either choose nothing, or choose the first problem in c ways and continue with any ordered selection of the remaining problems.
+
+Now define dp of mask as the number of valid sequences whose final problem has that mask. The sequence ends with a nonempty ordered block from this mask's bucket. Before that block, the sequence is empty or ends at a proper submask.
+
+So dp of mask is one plus the sum of dp over proper submasks, multiplied by order of the bucket size minus one.
+
+Enumerating every submask for every mask would take three to the M operations. We need an SOS optimization.
+
+The official idea builds subset sums as masks are processed from small to large. For each mask, we store partial sums that allow only the first few bits to change. To sum all proper submasks, group them by the highest bit where they differ from the current mask. Clear that bit, and one partial SOS value covers every choice of lower bits.
+
+Every proper submask belongs to exactly one such group, so adding at most M partial values gives the full transition. Then we build the current mask's partial row for future supermasks.
+
+In the first sample, the hard masks are zero, one, and zero. The two zero-mask problems may be ordered in either way, and any selected hard problem must come afterward. The recurrence counts the nine valid nonempty sequences.
+
+The running time is O of N times M plus M times two to the M. The flat partial table uses about eighty mebibytes when M is twenty.
+
+The key idea is that every reviewer's difficulty rule becomes simple set containment. Once we see that, grouping equal masks and summing proper submasks completes the count.

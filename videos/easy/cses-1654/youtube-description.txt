@@ -1,0 +1,7 @@
+Solve all three CSES SOS Bit Problem queries with subset sums, superset sums, and one complement trick. This walkthrough includes the invariant, sample, edge cases, and commented C++17 code.
+
+Official problem: https://cses.fi/problemset/task/1654
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-1654.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.
