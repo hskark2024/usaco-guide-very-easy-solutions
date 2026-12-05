@@ -1,0 +1,7 @@
+Solve Codeforces 1197E Culture Code with sorted dynamic programming and a segment tree that stores both a minimum and its number of ways. We derive the shell-thickness recurrence, prove maximality, and handle tied chains modulo 1e9+7.
+
+Official problem: https://codeforces.com/problemset/problem/1197/E
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-1197E.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

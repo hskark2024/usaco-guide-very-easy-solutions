@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-03 (the live Guide source and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`2c0b55f`](https://github.com/cpinitiative/usaco-guide/commit/2c0b55ffce28cf9be465370eca752426cdca59f7)
-- Completed Easy solutions: 163
-- Complete video packages: 163
+- Last listing check: 2026-12-05 (the live Guide source and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`bb67410`](https://github.com/cpinitiative/usaco-guide/commit/bb67410063b7c6f7056f1f8715adfdbe2623f742)
+- Completed Easy solutions: 166
+- Complete video packages: 166
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -174,6 +174,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cf-383E` | Vowels | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1654` | SOS Bit Problem | complete | complete | complete | generated locally; excluded from Git |
 | `usaco-1309` | Problem Setting | complete | complete | complete | generated locally; excluded from Git |
+| `COCI-18-deda` | 2018 - Deda | complete | complete | complete | generated locally; excluded from Git |
+| `cf-1197E` | Culture Code | complete | complete | complete | generated locally; excluded from Git |
+| `cf-438D` | The Child and Sequence | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-05
+
+- New entries: `COCI-18-deda` 2018 - Deda, `cf-1197E` Culture Code, and `cf-438D` The Child and Sequence.
+- The live USACO Guide source is at commit `bb67410`; a recursive scan of all 146 problem-data files found 427 unique Easy IDs, including all three selected entries.
+- Deda uses a minimum segment tree with a left-first first-feasible search; Culture Code combines suffix DP with minimum-and-count segment-tree nodes; The Child and Sequence prunes range-modulo recursion using interval maxima.
+- All 197 C++ solutions compiled with C++17, optimization, and warnings enabled. All 201 smoke cases and all 163 independent verifier groups passed.
+- New verification includes 220 randomized online Deda comparisons, 260 exhaustive Culture Code subset comparisons, 220 randomized mixed-operation sequence comparisons, duplicate-heavy inputs, 64-bit sums, and official maximum-size cases.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed.
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Advanced Springboards and Counting Minimums are complete. Segment Tree Beats is in progress; its next Easy entry is `csa-AndOrMax` And or Max. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-12-03
 

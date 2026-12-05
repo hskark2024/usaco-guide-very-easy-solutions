@@ -1,0 +1,8 @@
+Culture Code	Count best maximal nesting subsets	Dolls stay distinct by index
+Extra space	Inner gap plus gaps between shells	We want the global minimum
+Shell thickness	Placing doll i fills outer minus inner	Subtract that thickness from a suffix chain
+Sort by inner	Possible containers satisfy inner >= current outer	They form one suffix
+DP state	Best extra space starting at doll i	Also store the number of best chains
+Tree merge	Keep the smaller value	Add counts when values tie
+Why maximal	An insertable inner doll lowers extra space	A minimum chain cannot omit it
+Complexity	O(N log N) time	O(N) memory

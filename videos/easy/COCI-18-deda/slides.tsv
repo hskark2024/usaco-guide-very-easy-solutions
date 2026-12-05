@@ -1,0 +1,8 @@
+COCI Deda	Online statements and suffix questions	Find the youngest valid child
+Array model	One leaf per child	Unknown station means infinity
+What a query asks	First index at least B	Exit station at most Y
+Tree invariant	Every node stores its interval minimum	Point updates keep it current
+Pruning	Skip intervals before B	Skip when minimum is greater than Y
+First valid leaf	Search left child before right	First success is youngest
+Walkthrough	Children 1 and 3 are known	Suffix and limit remove bad choices
+Complexity	O(log N) per event	O(N) memory

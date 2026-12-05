@@ -1,0 +1,7 @@
+Learn the amortized segment-tree solution to Codeforces 438D The Child and Sequence. We combine range sums, point assignments, maximum-based pruning, and the halving property of modulo.
+
+Official problem: https://codeforces.com/problemset/problem/438/D
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-438D.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

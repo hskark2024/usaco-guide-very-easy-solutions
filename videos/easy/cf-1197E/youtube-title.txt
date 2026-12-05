@@ -1,0 +1,1 @@
+Culture Code: DP with Minimum-and-Count Segment Tree | C++

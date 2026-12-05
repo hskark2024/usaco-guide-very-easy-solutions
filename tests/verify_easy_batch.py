@@ -7272,6 +7272,191 @@ def verify_problem_setting() -> None:
     assert int(run('usaco-1309', input_text)) == expected
 
 
+def verify_deda() -> None:
+    infinity = 10**30
+
+    # Compare online answers with a literal scan from the requested lower
+    # bound.  Each child is mentioned at most once, matching the statement.
+    for _ in range(220):
+        child_count = RNG.randint(2, 35)
+        station = [infinity] * child_count
+        unmentioned = list(range(child_count))
+        operations = []
+        expected = []
+
+        for _ in range(RNG.randint(1, 120)):
+            if unmentioned and RNG.random() < 0.48:
+                pick = RNG.randrange(len(unmentioned))
+                child = unmentioned.pop(pick)
+                stop = RNG.randint(1, 80)
+                station[child] = stop
+                operations.append(f'M {stop} {child + 1}')
+            else:
+                limit = RNG.randint(1, 80)
+                first_child = RNG.randrange(child_count)
+                answer = next(
+                    (
+                        child + 1
+                        for child in range(first_child, child_count)
+                        if station[child] <= limit
+                    ),
+                    -1,
+                )
+                operations.append(f'D {limit} {first_child + 1}')
+                expected.append(answer)
+
+        # The task guarantees at least one grandfather query.
+        if not expected:
+            operations.append('D 1000000000 1')
+            expected.append(-1)
+
+        input_text = (
+            f'{child_count} {len(operations)}\n'
+            + '\n'.join(operations)
+            + '\n'
+        )
+        actual = list(map(int, run('COCI-18-deda', input_text).split()))
+        assert actual == expected
+
+    # Maximum input size: mention N-1 children, then ask about only child N.
+    child_count = 200_000
+    operations = [
+        f'M {1_000_000_000 - child} {child}'
+        for child in range(1, child_count)
+    ]
+    operations.append(f'D 1000000000 {child_count}')
+    input_text = (
+        f'{child_count} {len(operations)}\n'
+        + '\n'.join(operations)
+        + '\n'
+    )
+    assert run('COCI-18-deda', input_text).strip() == '-1'
+
+
+def verify_culture_code() -> None:
+    def nested_order(dolls, mask):
+        chosen = [dolls[index] for index in range(len(dolls)) if mask >> index & 1]
+        chosen.sort()  # Sort by outer volume; valid nesting forces this order.
+        if any(
+            chosen[index][0] > chosen[index + 1][1]
+            for index in range(len(chosen) - 1)
+        ):
+            return None
+        return chosen
+
+    def brute(dolls):
+        best_cost = None
+        ways = 0
+        full_mask = (1 << len(dolls)) - 1
+
+        for mask in range(1, full_mask + 1):
+            chain = nested_order(dolls, mask)
+            if chain is None:
+                continue
+
+            # A subset is big enough exactly when adding any omitted doll
+            # makes nesting impossible.
+            maximal = all(
+                mask >> index & 1
+                or nested_order(dolls, mask | (1 << index)) is None
+                for index in range(len(dolls))
+            )
+            if not maximal:
+                continue
+
+            cost = chain[0][1]
+            for index in range(1, len(chain)):
+                cost += chain[index][1] - chain[index - 1][0]
+
+            if best_cost is None or cost < best_cost:
+                best_cost = cost
+                ways = 1
+            elif cost == best_cost:
+                ways += 1
+
+        return ways
+
+    # Exhaustive subset enumeration supplies an implementation-independent
+    # oracle for small random instances, including duplicate volume pairs.
+    for _ in range(260):
+        doll_count = RNG.randint(1, 9)
+        dolls = []
+        for _ in range(doll_count):
+            inner = RNG.randint(1, 15)
+            outer = RNG.randint(inner + 1, 20)
+            dolls.append((outer, inner))
+        input_text = (
+            f'{doll_count}\n'
+            + ''.join(f'{outer} {inner}\n' for outer, inner in dolls)
+        )
+        assert int(run('cf-1197E', input_text)) == brute(dolls)
+
+    # No two identical (2,1) dolls can nest.  Every singleton is optimal and
+    # maximal, so this also checks duplicate identities at maximum N.
+    doll_count = 200_000
+    input_text = f'{doll_count}\n' + ('2 1\n' * doll_count)
+    assert int(run('cf-1197E', input_text)) == doll_count
+
+
+def verify_child_and_sequence() -> None:
+    # Compare every reported sum with a literal mutable array model.
+    for _ in range(220):
+        item_count = RNG.randint(1, 35)
+        values = [RNG.randint(1, 200) for _ in range(item_count)]
+        model = values.copy()
+        operations = []
+        expected = []
+
+        for _ in range(RNG.randint(1, 140)):
+            operation_type = RNG.choices((1, 2, 3), weights=(4, 4, 2))[0]
+            if operation_type == 1:
+                left = RNG.randrange(item_count)
+                right = RNG.randrange(left, item_count)
+                operations.append(f'1 {left + 1} {right + 1}')
+                expected.append(sum(model[left:right + 1]))
+            elif operation_type == 2:
+                left = RNG.randrange(item_count)
+                right = RNG.randrange(left, item_count)
+                modulus = RNG.randint(1, 220)
+                operations.append(f'2 {left + 1} {right + 1} {modulus}')
+                for index in range(left, right + 1):
+                    model[index] %= modulus
+            else:
+                position = RNG.randrange(item_count)
+                value = RNG.randint(1, 1_000_000_000)
+                operations.append(f'3 {position + 1} {value}')
+                model[position] = value
+
+        if not expected:
+            operations.append(f'1 1 {item_count}')
+            expected.append(sum(model))
+
+        input_text = (
+            f'{item_count} {len(operations)}\n'
+            + ' '.join(map(str, values))
+            + '\n'
+            + '\n'.join(operations)
+            + '\n'
+        )
+        actual = list(map(int, run('cf-438D', input_text).split()))
+        assert actual == expected
+
+    # Exercise both official maxima and a 64-bit initial sum.  The first
+    # modulo changes every leaf to zero; all later identical updates prune.
+    item_count = 100_000
+    operation_count = 100_000
+    input_text = (
+        f'{item_count} {operation_count}\n'
+        + ('1000000000 ' * item_count)
+        + '\n'
+        + f'1 1 {item_count}\n'
+        + f'2 1 {item_count} 1000000000\n'
+        + (f'2 1 {item_count} 1000000000\n' * (operation_count - 3))
+        + f'1 1 {item_count}\n'
+    )
+    assert run('cf-438D', input_text).split() == ['100000000000000', '0']
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -7434,6 +7619,9 @@ if __name__ == "__main__":
         verify_vowels,
         verify_sos_bit_problem,
         verify_problem_setting,
+        verify_deda,
+        verify_culture_code,
+        verify_child_and_sequence,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

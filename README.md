@@ -182,6 +182,9 @@ The official statements remain at their original judge links. These notes intent
 | `cf-383E` | Codeforces | [Vowels](problems/cf-383E/README.md) | [Bitmasks, SOS DP, Subset Sums] | [C++](solutions/cf-383E.cpp) | [Package](videos/easy/cf-383E/README.md) |
 | `cses-1654` | CSES | [SOS Bit Problem](problems/cses-1654/README.md) | [SOS DP, Submasks, Supermasks] | [C++](solutions/cses-1654.cpp) | [Package](videos/easy/cses-1654/README.md) |
 | `usaco-1309` | USACO Platinum | [Problem Setting](problems/usaco-1309/README.md) | [Bitmask DP, SOS DP, Combinatorics] | [C++](solutions/usaco-1309.cpp) | [Package](videos/easy/usaco-1309/README.md) |
+| `COCI-18-deda` | COCI / QOJ | [2018 - Deda](problems/COCI-18-deda/README.md) | [Segment Tree, Range Minimum, First-Feasible Search] | [C++](solutions/COCI-18-deda.cpp) | [Package](videos/easy/COCI-18-deda/README.md) |
+| `cf-1197E` | Codeforces | [Culture Code](problems/cf-1197E/README.md) | [DP, Sorting, Segment Tree, Counting Minimums] | [C++](solutions/cf-1197E.cpp) | [Package](videos/easy/cf-1197E/README.md) |
+| `cf-438D` | Codeforces | [The Child and Sequence](problems/cf-438D/README.md) | [Segment Tree, Amortized Analysis, Range Modulo] | [C++](solutions/cf-438D.cpp) | [Package](videos/easy/cf-438D/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

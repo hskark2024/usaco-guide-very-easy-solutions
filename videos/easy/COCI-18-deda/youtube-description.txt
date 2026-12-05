@@ -1,0 +1,7 @@
+Learn how a minimum segment tree finds the first valid position in a suffix for COCI Deda. We build the invariant, prune impossible branches, prove the left-first search, and code the O(log N) solution in C++.
+
+Official problem: https://qoj.ac/problem/13670
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/COCI-18-deda.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

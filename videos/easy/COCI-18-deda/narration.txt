@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving COCI Deda with a segment tree that finds the first valid position.
+
+The children are numbered from youngest to oldest. Marica sometimes tells us that child A left the train at station X. Her grandfather asks: starting from child B, who is the youngest child known to leave by station Y?
+
+Think of an array indexed by child number. A known child stores an exit station. An unknown child stores infinity, because the story treats that child as riding forever.
+
+A query wants the first index in suffix B through N whose value is at most Y. Scanning the suffix could take linear time, so we build a segment tree.
+
+Every node stores the minimum exit station in its interval. When one child's station is revealed, update that leaf and recompute minimums on the path to the root.
+
+For a query, an interval is useless in two cases. First, it lies completely before B. Second, its minimum is greater than Y. In that second case every child in the interval misses the limit, so skipping the whole interval is safe.
+
+When an interval might contain an answer, search its left child first. If that search finds a leaf, return it immediately. Only search the right child if the left side fails. Since smaller child numbers are on the left, the first leaf found is the youngest valid child.
+
+In the first sample, child three leaves at station ten and child one at station five. A query starting at child two ignores child one and finds child three. A later query starting at one with limit five finds child one.
+
+Each update changes one root-to-leaf path. Each query skips whole bad intervals and descends to at most one answer, so both operations take O of log N time. The tree uses O of N memory.
+
+The key idea is simple: a minimum tells us whether an interval contains any possible answer, and left-first search turns that test into the first valid position.

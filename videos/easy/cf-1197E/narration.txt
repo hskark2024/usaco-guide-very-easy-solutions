@@ -1,0 +1,21 @@
+Hey everyone. Today we are solving Codeforces Culture Code with dynamic programming and a segment tree that stores both a minimum and its count.
+
+Every doll has an outer volume and a smaller inner capacity. Doll i fits inside doll j when i's outer volume is at most j's inner capacity. We need a maximal nesting subset with minimum unused space, then count how many index subsets achieve that minimum.
+
+Here is the useful measurement. A doll's shell thickness is outer minus inner. If we already have a chain of larger dolls and place this doll inside it, that shell fills exactly its thickness worth of empty space. So the new extra space equals the old value minus outer minus inner.
+
+Sort the dolls by inner capacity. For doll i, a legal next container needs inner capacity at least outer i. A lower bound finds the first such doll, and every possible container lies in the suffix from there to the end.
+
+Define DP i as the minimum extra space of a maximal chain whose innermost doll is i. We also keep the number of chains reaching that value.
+
+If no container exists, the chain stops at i. Its unused space is inner i, and there is one way. Otherwise, query the container suffix for its smallest DP value and its number of ways. Subtract doll i's shell thickness and store the result.
+
+Our segment-tree node is a pair. When two children have different values, keep the smaller one. When the values tie, keep that value and add their counts modulo one billion seven.
+
+Why does this produce maximal chains? The DP always continues outward whenever a container exists. At the inner end or between chosen dolls, suppose another doll could be inserted. Adding it would subtract a positive shell thickness, making extra space smaller. That contradicts the chain being globally minimum. So every counted minimum chain is maximal everywhere.
+
+In the sample, different dolls may have the same dimensions, but their indices still represent different subsets. Tied transitions add up to the answer six.
+
+Sorting, binary searches, segment-tree queries, and point updates take O of N log N time. Memory is O of N.
+
+The main trick is seeing every possible next doll as one sorted suffix. Once that happens, a minimum-and-count segment tree completes the DP.

@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving Codeforces The Child and Sequence. We need range sums, range modulo updates, and point assignments.
+
+Range sums and point assignments fit a normal segment tree. Range modulo looks harder because modulo operations do not combine into a useful lazy tag. The shortcut is to store one extra fact: the maximum value in every interval.
+
+Suppose we apply modulo x to an interval. If a segment-tree node has maximum less than x, then every value below that node is already less than x. Modulo changes none of them, so we can skip the entire subtree.
+
+If the maximum is at least x, some value might change. We recurse into the children. At a leaf, replace its value by value modulo x. On the way back up, recompute both the sum and the maximum.
+
+This sounds like one update might visit every leaf, and sometimes it does. The important part is amortized analysis across all operations.
+
+Whenever modulo actually changes a positive value, the new value is less than half the old value. If x is at most half, the remainder is below x. If x is more than half, subtracting x also leaves less than half. So one value can change only about log A times before reaching zero.
+
+A point assignment can make a value large again, but it adds only another log A amount of future work. This potential argument bounds all the expensive leaf visits.
+
+For a quick walkthrough, begin with one, two, three, four, five. The full sum is fifteen. Apply modulo two to the first three positions, giving one, zero, one, four, five. The next sum is eleven. Set position three to ten, and the sum becomes twenty.
+
+The range-sum query is standard O of log N. Point assignment is also O of log N. Across the full operation sequence, modulo work is bounded by O of N plus M, times log A times log N. Memory is O of N.
+
+The key lesson is that an update does not always need a lazy formula. Sometimes a strong pruning condition plus a halving argument is enough.

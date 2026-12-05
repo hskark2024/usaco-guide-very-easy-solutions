@@ -1,0 +1,8 @@
+The Child and Sequence	Range sum, range modulo, point set	Up to 100,000 operations
+Why lazy is hard	Modulo updates do not combine cleanly	We need a different shortcut
+Node data	Store interval sum	Store interval maximum
+Pruning rule	If maximum is less than x	Every value is unchanged by modulo x
+Updating leaves	Descend only through useful nodes	Apply value modulo x at leaves
+Why it is fast	Every real change at least halves a positive value	Only logarithmically many changes
+Point assignments	Ordinary leaf update	Adds limited new potential
+Complexity	Amortized O((N+M) log A log N)	O(N) memory
