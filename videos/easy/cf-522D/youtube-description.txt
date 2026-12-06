@@ -1,0 +1,7 @@
+Learn the persistent segment-tree solution to Codeforces 522D Closest Equals. We record adjacent equal occurrences, build one range-minimum snapshot per prefix, and answer every query in logarithmic time.
+
+Official problem: https://codeforces.com/problemset/problem/522/D
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-522D.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

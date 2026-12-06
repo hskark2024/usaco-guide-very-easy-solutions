@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving CSES Range Queries and Copies. We have several arrays. We can change one position in a chosen array, ask for a range sum, or create a new copy of an existing array.
+
+Actually copying every element would cost O of N each time, which is too slow. The solution is a persistent segment tree. Persistent means old versions remain available after an update.
+
+Every array version is represented by one root of a segment tree. The leaves hold array values, and every internal node stores the sum of its interval.
+
+Copying an array is wonderfully cheap. We just copy its root index. Both versions temporarily point to exactly the same tree, and that is safe because we never change an existing node.
+
+When we assign a new value, only the nodes on one root-to-leaf path need different sums. We create a new leaf, then create new ancestors on the way back up. At each level, the child outside the updated path is shared with the old version.
+
+This technique is called path copying. One update makes only O of log N new nodes. Every older root still points to its original nodes, so older versions do not change.
+
+Suppose version one is two, three, one, two, five. Copy it to version two. Change position two of version two to five. Version two now sums to fifteen, but version one still sums to thirteen. The shared subtrees saved almost all of the copy.
+
+A range query is just a normal segment-tree sum, except we start from the root belonging to the requested version. Assignment and range sum each take O of log N. Copy takes O of one. The initial tree uses O of N memory, and each update adds O of log N nodes.
+
+In the code, nodes live in one vector and store child indices. The update function returns a new node index instead of modifying the old node. A list called roots maps every version number to its current root.
+
+The key lesson is that a copied structure does not need copied data. If updates touch only a small path, immutable sharing makes time travel both fast and memory efficient.

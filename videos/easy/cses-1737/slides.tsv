@@ -1,0 +1,8 @@
+Range Queries and Copies	Point assignment and range sum	Copy any array version
+The copying problem	Copying N values is too slow	We need structural sharing
+One root per version	Leaves store values	Internal nodes store sums
+Copy operation	Append the same root index	No tree nodes are created
+Path-copy update	Create one root-to-leaf path	Share every untouched subtree
+Why versions are safe	Existing nodes are immutable	Old roots still see old values
+Example	Copy 2 3 1 2 5	Change only version two
+Complexity	Update and sum O(log N)	Copy O(1)

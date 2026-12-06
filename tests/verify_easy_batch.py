@@ -7457,6 +7457,165 @@ def verify_child_and_sequence() -> None:
     assert run('cf-438D', input_text).split() == ['100000000000000', '0']
 
 
+def verify_and_or_max() -> None:
+    # A literal array is an independent oracle for arbitrary mixed updates.
+    for _ in range(260):
+        item_count = RNG.randint(1, 40)
+        values = [RNG.randrange(1 << 20) for _ in range(item_count)]
+        model = values.copy()
+        operations = []
+        expected = []
+
+        for _ in range(RNG.randint(1, 150)):
+            operation_type = RNG.choices((1, 2, 3), weights=(4, 4, 3))[0]
+            left = RNG.randrange(item_count)
+            right = RNG.randrange(left, item_count)
+            if operation_type == 1:
+                mask = RNG.randrange(1 << 20)
+                operations.append(f'1 {left + 1} {right + 1} {mask}')
+                for index in range(left, right + 1):
+                    model[index] &= mask
+            elif operation_type == 2:
+                mask = RNG.randrange(1 << 20)
+                operations.append(f'2 {left + 1} {right + 1} {mask}')
+                for index in range(left, right + 1):
+                    model[index] |= mask
+            else:
+                operations.append(f'3 {left + 1} {right + 1}')
+                expected.append(max(model[left:right + 1]))
+
+        if not expected:
+            operations.append(f'3 1 {item_count}')
+            expected.append(max(model))
+
+        input_text = (
+            f'{item_count} {len(operations)}\n'
+            + ' '.join(map(str, values))
+            + '\n'
+            + '\n'.join(operations)
+            + '\n'
+        )
+        actual = list(map(int, run('csa-AndOrMax', input_text).split()))
+        assert actual == expected
+
+    # Exercise the official-scale shape with alternating bits. Whole-range
+    # masks become cheap once their affected bits are uniform.
+    item_count = 100_000
+    operation_count = 100_000
+    values = ['349525' if index % 2 == 0 else '699050'
+              for index in range(item_count)]
+    updates = []
+    for operation in range(operation_count - 2):
+        if operation % 2 == 0:
+            updates.append('1 1 100000 1048574')
+        else:
+            updates.append('2 1 100000 1')
+    input_text = (
+        f'{item_count} {operation_count}\n'
+        + ' '.join(values)
+        + '\n3 1 100000\n'
+        + '\n'.join(updates)
+        + '\n3 1 100000\n'
+    )
+    assert run('csa-AndOrMax', input_text).split() == ['699050', '699051']
+
+
+def verify_range_queries_and_copies() -> None:
+    for _ in range(240):
+        item_count = RNG.randint(1, 24)
+        initial = [RNG.randint(-40, 40) for _ in range(item_count)]
+        versions = [None, initial.copy()]
+        operations = []
+        expected = []
+
+        for _ in range(RNG.randint(1, 130)):
+            operation_type = RNG.choices((1, 2, 3), weights=(4, 4, 3))[0]
+            version = RNG.randint(1, len(versions) - 1)
+            if operation_type == 1:
+                position = RNG.randrange(item_count)
+                value = RNG.randint(-1_000_000_000, 1_000_000_000)
+                operations.append(f'1 {version} {position + 1} {value}')
+                versions[version][position] = value
+            elif operation_type == 2:
+                left = RNG.randrange(item_count)
+                right = RNG.randrange(left, item_count)
+                operations.append(f'2 {version} {left + 1} {right + 1}')
+                expected.append(sum(versions[version][left:right + 1]))
+            else:
+                operations.append(f'3 {version}')
+                versions.append(versions[version].copy())
+
+        if not expected:
+            operations.append(f'2 1 1 {item_count}')
+            expected.append(sum(versions[1]))
+
+        input_text = (
+            f'{item_count} {len(operations)}\n'
+            + ' '.join(map(str, initial))
+            + '\n'
+            + '\n'.join(operations)
+            + '\n'
+        )
+        actual = list(map(int, run('cses-1737', input_text).split()))
+        assert actual == expected
+
+    # Maximum N checks the linear build and 64-bit sum. Maximum Q on a
+    # one-element tree checks version/root bookkeeping without huge fixtures.
+    item_count = 200_000
+    input_text = (
+        f'{item_count} 2\n'
+        + ('1000000000 ' * item_count)
+        + '\n3 1\n2 2 1 200000\n'
+    )
+    assert run('cses-1737', input_text).strip() == '200000000000000'
+
+    query_count = 200_000
+    operations = ['1 1 1 7'] * (query_count - 1) + ['2 1 1 1']
+    input_text = f'1 {query_count}\n0\n' + '\n'.join(operations) + '\n'
+    assert run('cses-1737', input_text).strip() == '7'
+
+
+def verify_closest_equals() -> None:
+    def brute(values, left, right):
+        answer = None
+        for first in range(left, right + 1):
+            for second in range(first + 1, right + 1):
+                if values[first] == values[second]:
+                    distance = second - first
+                    answer = distance if answer is None else min(answer, distance)
+        return -1 if answer is None else answer
+
+    for _ in range(260):
+        item_count = RNG.randint(1, 55)
+        query_count = RNG.randint(1, 120)
+        values = [RNG.randint(-12, 12) for _ in range(item_count)]
+        queries = []
+        expected = []
+        for _ in range(query_count):
+            left = RNG.randrange(item_count)
+            right = RNG.randrange(left, item_count)
+            queries.append((left, right))
+            expected.append(brute(values, left, right))
+
+        input_text = (
+            f'{item_count} {query_count}\n'
+            + ' '.join(map(str, values))
+            + '\n'
+            + ''.join(f'{left + 1} {right + 1}\n' for left, right in queries)
+        )
+        actual = list(map(int, run('cf-522D', input_text).split()))
+        assert actual == expected
+
+    # Maximum N forces the worst-case number of persistent point insertions.
+    item_count = 500_000
+    input_text = (
+        f'{item_count} 3\n'
+        + ('7 ' * item_count)
+        + '\n1 500000\n250000 500000\n500000 500000\n'
+    )
+    assert run('cf-522D', input_text).split() == ['1', '1', '-1']
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -7622,6 +7781,9 @@ if __name__ == "__main__":
         verify_deda,
         verify_culture_code,
         verify_child_and_sequence,
+        verify_and_or_max,
+        verify_range_queries_and_copies,
+        verify_closest_equals,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

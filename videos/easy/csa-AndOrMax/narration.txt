@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving CSAcademy And or Max. We need range bitwise AND updates, range bitwise OR updates, and range maximum queries.
+
+A regular lazy segment tree has a problem here. If different numbers have different bits, changing one bit can change which number is the maximum. We cannot always update the maximum without looking lower in the tree.
+
+The fix is segment tree beats. Each node stores three facts: the maximum value, the AND of every value, and the OR of every value.
+
+Look at one bit column. If that bit is one in the node's AND, every value has it. If it is zero in the node's OR, no value has it. If the AND and OR disagree, the bit is mixed.
+
+Suppose we apply AND with a mask. Only mask bits equal to zero can change. If none of those bits are mixed, each changed bit is identical across the whole interval. We can transform the old maximum directly and stop at this node. If an affected bit is mixed, we push and recurse.
+
+Range OR is symmetric. Only the one bits in its mask can change. We stay at the node when those affected bits are uniform, and descend when any of them are mixed.
+
+We can combine both update types with one lazy function: take the value AND an and-mask, then OR an or-mask. Composing two updates means carefully applying the newer function after the older one. This preserves the exact query order.
+
+For a walkthrough, start with one, two, three, four, five. The maximum is five. AND positions two through four with two. The values become one, two, two, zero, five, so the maximum is still five. OR the first three values with four. They become five, six, six, and the maximum of that range is six.
+
+Maximum queries take O of log N. The bit-uniformity potential gives amortized O of B log N for updates, where B is the number of bits. Memory is O of N.
+
+The big idea is simple: AND and OR are easy in bulk only when every bit they change is uniform. The node's total AND and total OR tell us exactly when that is true.

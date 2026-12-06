@@ -1,0 +1,7 @@
+Learn the segment-tree-beats solution to CSAcademy And or Max. We use interval AND/OR summaries to detect uniform bits, safely apply lazy bitwise updates, and answer range maximum queries.
+
+Official problem: https://csacademy.com/contest/round-70/task/and-or-max
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/csa-AndOrMax.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

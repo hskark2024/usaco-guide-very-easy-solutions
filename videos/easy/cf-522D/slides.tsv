@@ -1,0 +1,8 @@
+Closest Equals	Minimum gap between equal values	Answer many subarray queries
+Adjacent occurrences	The closest same-value pair cannot skip an occurrence	Record only neighbors
+Scan by right endpoint	Current repeat at r	Previous equal position p
+Point record	Store r minus p at coordinate p	One record per adjacent pair
+Persistent prefixes	Root r contains pairs completed by r	Path-copy one insertion
+Answer l through r	Choose root r	Query minimum on coordinates l through r
+Example	1 1 2 3 2	Answers 1, negative 1, and 2
+Complexity	O((N+M) log N) time	O(N log N) nodes

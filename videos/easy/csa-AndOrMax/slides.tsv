@@ -1,0 +1,8 @@
+And or Max	Range AND and range OR	Range maximum queries
+Why lazy is tricky	Bit updates can reorder values	The old maximum is not always enough
+Three node summaries	Maximum of the interval	AND and OR of every value
+Mixed bits	all_or XOR all_and	One means values disagree there
+Safe AND update	Check bits cleared by the mask	Stay when affected bits are uniform
+Safe OR update	Check bits set by the mask	Otherwise push and recurse
+One lazy function	value AND and_mask, then OR or_mask	Compose in operation order
+Complexity	Queries O(log N)	Updates amortized O(B log N)

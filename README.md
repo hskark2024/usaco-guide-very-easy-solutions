@@ -185,6 +185,9 @@ The official statements remain at their original judge links. These notes intent
 | `COCI-18-deda` | COCI / QOJ | [2018 - Deda](problems/COCI-18-deda/README.md) | [Segment Tree, Range Minimum, First-Feasible Search] | [C++](solutions/COCI-18-deda.cpp) | [Package](videos/easy/COCI-18-deda/README.md) |
 | `cf-1197E` | Codeforces | [Culture Code](problems/cf-1197E/README.md) | [DP, Sorting, Segment Tree, Counting Minimums] | [C++](solutions/cf-1197E.cpp) | [Package](videos/easy/cf-1197E/README.md) |
 | `cf-438D` | Codeforces | [The Child and Sequence](problems/cf-438D/README.md) | [Segment Tree, Amortized Analysis, Range Modulo] | [C++](solutions/cf-438D.cpp) | [Package](videos/easy/cf-438D/README.md) |
+| `csa-AndOrMax` | CSAcademy | [And or Max](problems/csa-AndOrMax/README.md) | [Segment Tree Beats, Lazy Propagation, Bitwise Updates] | [C++](solutions/csa-AndOrMax.cpp) | [Package](videos/easy/csa-AndOrMax/README.md) |
+| `cses-1737` | CSES | [Range Queries and Copies](problems/cses-1737/README.md) | [Persistent Segment Tree, Path Copying, Range Sum] | [C++](solutions/cses-1737.cpp) | [Package](videos/easy/cses-1737/README.md) |
+| `cf-522D` | Codeforces | [Closest Equals](problems/cf-522D/README.md) | [Persistent Segment Tree, Range Minimum, Offline Queries] | [C++](solutions/cf-522D.cpp) | [Package](videos/easy/cf-522D/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

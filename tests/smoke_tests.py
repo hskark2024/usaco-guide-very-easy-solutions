@@ -6,6 +6,9 @@ root = Path(__file__).resolve().parents[1]
 build = root / "tests" / "build"
 
 tests = {
+    "csa-AndOrMax": ("5 7\n1 2 3 4 5\n3 1 5\n1 2 4 2\n3 1 5\n2 1 3 4\n3 1 3\n1 1 5 3\n3 1 5\n", "5\n5\n6\n2\n"),
+    "cses-1737": ("5 5\n2 3 1 2 5\n3 1\n2 2 1 5\n1 2 2 5\n2 1 1 5\n2 2 1 5\n", "13\n13\n15\n"),
+    "cf-522D": ("5 3\n1 1 2 3 2\n1 5\n2 4\n3 5\n", "1\n-1\n2\n"),
     "COCI-18-deda": ("3 4\nM 10 3\nM 5 1\nD 20 2\nD 5 1\n", "3\n1\n"),
     "cf-1197E": ("7\n4 1\n4 2\n4 2\n2 1\n5 4\n6 4\n3 2\n", "6\n"),
     "cf-438D": ("5 5\n1 2 3 4 5\n1 1 5\n2 1 3 2\n1 1 5\n3 3 10\n1 1 5\n", "15\n11\n20\n"),

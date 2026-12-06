@@ -1,0 +1,19 @@
+Hey everyone. Today we are solving Codeforces Closest Equals. For each query range, we need the smallest distance between two equal values, or negative one if no equal pair exists.
+
+Checking every pair is much too slow. Our first observation is about one value that appears at several positions. Its closest pair inside a range must be two adjacent occurrences. If we skip an occurrence between them, the distance only gets larger.
+
+Now scan the array from left to right. Suppose the current position is r, and the same value last appeared at p. We have discovered one useful adjacent pair. Store its distance, r minus p, at coordinate p.
+
+We create one persistent range-minimum tree for every prefix. Root r contains exactly the adjacent equal pairs whose later endpoint has already appeared by position r.
+
+For a query from l to r, choose root r. This guarantees every stored pair ends no later than the query's right boundary. Then ask for the minimum stored at coordinates l through r. This guarantees the earlier endpoint is not before the left boundary. Together, both endpoints are inside the query.
+
+Why use persistence? All query right endpoints need different snapshots of the scan. A point insertion copies just one root-to-leaf path, so each new snapshot costs O of log N nodes.
+
+Take the array one, one, two, three, two. At position two, we store distance one at coordinate one. At position five, we store distance two at coordinate three. Query one through five sees both and answers one. Query two through four sees neither complete pair and answers negative one. Query three through five sees the second pair and answers two.
+
+The values may be negative or very large, so we coordinate-compress them before tracking last positions. The segment-tree coordinates are positions, not values.
+
+Preprocessing and all queries take O of N plus M, times log N. Persistent storage uses O of N log N nodes.
+
+The key transformation is to turn a pair problem into point records. Prefix roots control the later endpoint, and the range-minimum query controls the earlier endpoint.

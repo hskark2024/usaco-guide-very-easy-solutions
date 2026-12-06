@@ -1,0 +1,1 @@
+Closest Equals: Persistent Range Minimum Trick | C++
