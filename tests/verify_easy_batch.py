@@ -7616,6 +7616,176 @@ def verify_closest_equals() -> None:
     assert run('cf-522D', input_text).split() == ['1', '1', '-1']
 
 
+def verify_count_on_a_tree() -> None:
+    # Compare kth path weights with a literal parent/depth walk on small random
+    # trees.  This oracle does not use persistence or binary lifting.
+    for _ in range(120):
+        n = RNG.randint(1, 35)
+        q = RNG.randint(1, 70)
+        weights = [0] + [RNG.randint(-25, 25) for _ in range(n)]
+        parent = [0] * (n + 1)
+        depth = [0] * (n + 1)
+        edges = []
+        for node in range(2, n + 1):
+            parent[node] = RNG.randint(1, node - 1)
+            depth[node] = depth[parent[node]] + 1
+            edges.append((parent[node], node))
+
+        queries = []
+        expected = []
+        for _ in range(q):
+            first = RNG.randint(1, n)
+            second = RNG.randint(1, n)
+            a, b = first, second
+            path_weights = []
+            right_half = []
+            while depth[a] > depth[b]:
+                path_weights.append(weights[a])
+                a = parent[a]
+            while depth[b] > depth[a]:
+                right_half.append(weights[b])
+                b = parent[b]
+            while a != b:
+                path_weights.append(weights[a])
+                right_half.append(weights[b])
+                a = parent[a]
+                b = parent[b]
+            path_weights.append(weights[a])
+            path_weights.extend(reversed(right_half))
+            kth = RNG.randint(1, len(path_weights))
+            queries.append((first, second, kth))
+            expected.append(sorted(path_weights)[kth - 1])
+
+        input_text = (
+            f"{n} {q}\n"
+            + " ".join(map(str, weights[1:]))
+            + "\n"
+            + "".join(f"{a} {b}\n" for a, b in edges)
+            + "".join(f"{a} {b} {k}\n" for a, b, k in queries)
+        )
+        actual = list(map(int, run("spoj-cot", input_text).split()))
+        assert actual == expected
+
+    # Official maximum N on the deepest possible tree checks iterative DFS,
+    # all binary-lifting levels, 100000 distinct values, and endpoint LCAs.
+    n = 100_000
+    input_text = (
+        f"{n} 4\n"
+        + " ".join(map(str, range(n, 0, -1)))
+        + "\n"
+        + "".join(f"{node - 1} {node}\n" for node in range(2, n + 1))
+        + f"1 {n} 1\n1 {n} 50000\n1 {n} {n}\n{n} {n} 1\n"
+    )
+    assert run("spoj-cot", input_text).split() == ["1", "50000", "100000", "1"]
+
+
+def verify_cut_and_paste() -> None:
+    for _ in range(180):
+        n = RNG.randint(1, 60)
+        m = RNG.randint(1, 100)
+        model = [RNG.choice("ABCDE") for _ in range(n)]
+        original = "".join(model)
+        operations = []
+        for _ in range(m):
+            left = RNG.randint(0, n - 1)
+            right = RNG.randint(left, n - 1)
+            operations.append((left + 1, right + 1))
+            middle = model[left:right + 1]
+            model = model[:left] + model[right + 1:] + middle
+
+        input_text = (
+            f"{n} {m}\n{original}\n"
+            + "".join(f"{left} {right}\n" for left, right in operations)
+        )
+        assert run("cses-2072", input_text).strip() == "".join(model)
+
+    # Both CSES limits at once.  Repeatedly moving the whole string is a no-op,
+    # but still forces every requested split/merge at full treap size.
+    n = 200_000
+    m = 200_000
+    text = ("ABCDE" * (n // 5 + 1))[:n]
+    input_text = f"{n} {m}\n{text}\n" + (f"1 {n}\n" * m)
+    assert run("cses-2072", input_text).strip() == text
+
+
+def verify_dynamic_sequence_affine_sum() -> None:
+    modulo = 998244353
+    for _ in range(120):
+        initial_size = RNG.randint(1, 30)
+        model = [RNG.randrange(modulo) for _ in range(initial_size)]
+        initial = model.copy()
+        operations = []
+        expected = []
+
+        for _ in range(RNG.randint(50, 140)):
+            choices = [0, 2, 3, 4] + ([1] if model else [])
+            operation = RNG.choice(choices)
+            if operation == 0:
+                index = RNG.randint(0, len(model))
+                value = RNG.randrange(modulo)
+                operations.append(f"0 {index} {value}")
+                model.insert(index, value)
+            elif operation == 1:
+                index = RNG.randrange(len(model))
+                operations.append(f"1 {index}")
+                model.pop(index)
+            else:
+                # If deletion emptied the sequence, insert before attempting a
+                # range operation because Library Checker requires l < r.
+                if not model:
+                    value = RNG.randrange(modulo)
+                    operations.append(f"0 0 {value}")
+                    model.append(value)
+                    continue
+                left = RNG.randrange(len(model))
+                right = RNG.randint(left + 1, len(model))
+                if operation == 2:
+                    operations.append(f"2 {left} {right}")
+                    model[left:right] = reversed(model[left:right])
+                elif operation == 3:
+                    multiply = RNG.randrange(modulo)
+                    add = RNG.randrange(modulo)
+                    operations.append(
+                        f"3 {left} {right} {multiply} {add}"
+                    )
+                    model[left:right] = [
+                        (multiply * value + add) % modulo
+                        for value in model[left:right]
+                    ]
+                else:
+                    operations.append(f"4 {left} {right}")
+                    expected.append(sum(model[left:right]) % modulo)
+
+        input_text = (
+            f"{initial_size} {len(operations)}\n"
+            + " ".join(map(str, initial))
+            + "\n"
+            + "\n".join(operations)
+            + "\n"
+        )
+        actual = list(map(int, run(
+            "ys-DynamicSequenceRangeAffineRangeSum", input_text
+        ).split()))
+        assert actual == expected
+
+    # Maximum initial sequence length verifies construction and 64-bit modular
+    # sum arithmetic without producing a huge output file.
+    n = 500_000
+    input_text = f"{n} 1\n" + ("998244352 " * n) + f"\n4 0 {n}\n"
+    expected = (-n) % modulo
+    assert int(run("ys-DynamicSequenceRangeAffineRangeSum", input_text)) == expected
+
+    # Maximum query count verifies lazy-function composition.  Starting from
+    # zero, Q-1 additions of one make the final single value Q-1.
+    q = 500_000
+    input_text = (
+        f"1 {q}\n0\n"
+        + ("3 0 1 1 1\n" * (q - 1))
+        + "4 0 1\n"
+    )
+    assert int(run("ys-DynamicSequenceRangeAffineRangeSum", input_text)) == q - 1
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -7784,6 +7954,9 @@ if __name__ == "__main__":
         verify_and_or_max,
         verify_range_queries_and_copies,
         verify_closest_equals,
+        verify_count_on_a_tree,
+        verify_cut_and_paste,
+        verify_dynamic_sequence_affine_sum,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

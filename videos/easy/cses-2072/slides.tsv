@@ -1,0 +1,8 @@
+Cut and Paste	Move a substring to the end	N and M up to 200,000
+Why arrays fail	One cut may shift almost N characters	Quadratic work is too slow
+Implicit treap	In-order traversal is the string	Subtree sizes give positions
+First split	Split after b	Get prefix through b and suffix
+Second split	Split prefix after a minus one	Isolate the exact cut block
+Reassemble	Merge before plus after	Append the cut block last
+Sample	AYBABTU, cut 3 through 5	AY plus TU plus BAB
+Complexity	O(log N) expected per operation	O(N) memory

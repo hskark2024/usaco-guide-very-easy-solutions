@@ -1,0 +1,7 @@
+Learn how an implicit treap solves CSES 2072 Cut and Paste. We isolate each substring with two splits, join the outside pieces, and append the block in expected logarithmic time.
+
+Official problem: https://cses.fi/problemset/task/2072
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-2072.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

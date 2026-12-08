@@ -1,0 +1,8 @@
+Count on a Tree	Kth smallest weight on a path	Up to 100,000 queries
+Compress weights	Map ordered values to compact indices	Keep duplicates as frequencies
+Persistent root paths	Version v stores root through v	Copy one segment-tree path
+Find the LCA	Binary lifting in logarithmic time	Let w equal LCA of u and v
+Four-version formula	root u plus root v	minus root w minus root parent w
+Kth descent	Count values in the left half	Choose left or adjust k and go right
+Example path	2, 105, 9, 8	Sorted: 2, 8, 9, 105
+Complexity	O(N log N) preprocessing	O(log N) per query

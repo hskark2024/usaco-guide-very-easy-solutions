@@ -1,0 +1,21 @@
+Hey everyone. Today we are solving SPOJ Count on a Tree. Every vertex has a weight. A query gives two vertices and asks for the kth smallest weight on the path between them.
+
+Finding the path and sorting it for every query is too slow. We need to reuse information from the rooted tree.
+
+First, compress the weights. Sort all distinct weights and replace each weight by its position in that sorted list. Now a segment tree can store a frequency for every possible weight.
+
+Root the input tree at vertex one. For every vertex v, build a persistent segment tree containing the weights from the root through v. To build v's version, start with its parent's version and add v's weight. Persistence copies only one node per segment-tree level, so the rest is shared.
+
+Now consider a query from u to v. Let w be their lowest common ancestor. Adding the root-to-u version and root-to-v version counts the path we want, but also counts the area above w twice.
+
+The exact formula is root u plus root v minus root w minus root parent of w. Why these two subtractions? Together they remove everything above w twice while leaving w itself exactly once.
+
+We do not build that combined tree. Instead, carry the four version roots together. At the top segment-tree interval, calculate how many path weights lie in the left half. If that number is at least k, the answer is in the left half. Otherwise, subtract that count from k and go right.
+
+Repeat until one compressed weight remains. Then translate its index back to the original value.
+
+For example, suppose one path has weights two, eight, nine, and one hundred five. The third smallest is nine. At each level, the left-half count tells us whether the third item stays left or moves right, just like binary search over value ranks.
+
+Binary lifting finds the LCA in O of log N. Each persistent insertion and each kth query also takes O of log N. Total preprocessing uses O of N log N time and memory, and every query is logarithmic.
+
+The main idea is powerful: root-path versions turn one tree path into addition and subtraction of four frequency snapshots.

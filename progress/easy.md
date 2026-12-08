@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-06 (the live Guide source and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`bde2bc6`](https://github.com/cpinitiative/usaco-guide/commit/bde2bc6e7aa76ef49f6e5f769afd131c3c0410da)
-- Completed Easy solutions: 169
-- Complete video packages: 169
+- Last listing check: 2026-12-08 (the live Guide source, ordering, and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`5719aa4`](https://github.com/cpinitiative/usaco-guide/commit/5719aa4fc9074c1a2694f66e51743d57fe4462df)
+- Completed Easy solutions: 172
+- Complete video packages: 172
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -180,6 +180,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `csa-AndOrMax` | And or Max | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1737` | Range Queries and Copies | complete | complete | complete | generated locally; excluded from Git |
 | `cf-522D` | Closest Equals | complete | complete | complete | generated locally; excluded from Git |
+| `spoj-cot` | Count on a tree | complete | complete | complete | generated locally; excluded from Git |
+| `cses-2072` | Cut and Paste | complete | complete | complete | generated locally; excluded from Git |
+| `ys-DynamicSequenceRangeAffineRangeSum` | Dynamic Sequence Range Affine Range Sum | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-08
+
+- New entries: `spoj-cot` Count on a tree, `cses-2072` Cut and Paste, and `ys-DynamicSequenceRangeAffineRangeSum` Dynamic Sequence Range Affine Range Sum.
+- The live USACO Guide source is at commit `5719aa4`; a recursive scan still finds 427 unique Easy IDs, and all three selected entries remain labeled Easy in the current Persistent Data Structures and Treaps modules.
+- Count on a tree combines root-path persistent frequency trees with binary-lifting LCA. Cut and Paste uses implicit-treap split/merge. Dynamic Sequence adds lazy reversal, affine composition, modular sums, insertion, and deletion to an implicit treap.
+- All 203 C++ solutions compiled with C++17, optimization, and warnings enabled. All 207 smoke cases and all 169 independent verifier groups passed.
+- New verification includes 120 random tree/path comparisons, 180 random cut-and-paste histories, 120 random mixed dynamic-sequence histories, and official maximum-size checks at 100,000 tree nodes, 200,000 string operations, 500,000 initial sequence elements, and 500,000 dynamic queries.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 131.9 seconds (`spoj-cot`), 122.1 seconds (`cses-2072`), and 132.6 seconds (`ys-DynamicSequenceRangeAffineRangeSum`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy Persistent Data Structures is complete. Treaps is in progress; its next Easy entry is `cses-2073` Substring Reversals. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-12-06
 

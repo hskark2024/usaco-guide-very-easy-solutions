@@ -1,0 +1,7 @@
+Build an implicit treap supporting insert, erase, reverse, affine range updates, and range sums for Library Checker's Dynamic Sequence Range Affine Range Sum problem. The video derives lazy affine composition and the split/merge recipes.
+
+Official problem: https://judge.yosupo.jp/problem/dynamic_sequence_range_affine_range_sum
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/ys-DynamicSequenceRangeAffineRangeSum.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

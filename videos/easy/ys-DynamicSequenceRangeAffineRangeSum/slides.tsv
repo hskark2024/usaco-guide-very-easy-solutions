@@ -1,0 +1,8 @@
+Dynamic Sequence	Insert, erase, reverse, update, sum	All modulo 998244353
+Implicit treap	In-order traversal stores the sequence	Subtree sizes give positions
+Isolate a range	Split at r, then at l	Get before, middle, after
+Lazy reversal	Swap children and toggle a flag	Push only when needed
+Affine update	x becomes b x plus c	Sum becomes b sum plus c size
+Compose tags	New map wraps the old map	Multiply and add in chronological order
+Insert and erase	Split around one position	Merge the wanted pieces
+Complexity	O(log(N+Q)) expected per query	O(N plus insertions) memory

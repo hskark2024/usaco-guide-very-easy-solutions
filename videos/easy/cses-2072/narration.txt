@@ -1,0 +1,21 @@
+Hey everyone. Today we are solving CSES Cut and Paste. Each operation cuts one substring from its current position and pastes that block at the end.
+
+A regular string or vector is not fast enough. Removing a block can shift almost every character, so two hundred thousand operations could become quadratic.
+
+We will use an implicit treap. A treap is a binary search tree balanced by random priorities. Here it is implicit because we do not store position keys. The in-order traversal is the string, and every node stores its subtree size.
+
+The most important operation is split. Split root at k returns two treaps: the first k characters and everything after them. The left-subtree size tells us whether to recurse left or right.
+
+Merge does the opposite. It joins two treaps when every character from the first must come before every character from the second. We compare their random priorities to choose the new root, then repair one child and recalculate its size.
+
+For a one-based inclusive cut from a through b, split the whole treap after b. We get the prefix through b and the suffix after b.
+
+Then split that prefix after a minus one. Now the first piece is everything before the cut, and the second piece is exactly the cut block.
+
+Join the before piece with the suffix. That removes the cut block. Finally merge the cut block at the end.
+
+Take the sample string A Y B A B T U. Cutting positions three through five isolates B A B. The outside pieces are A Y and T U. Joining them and appending the block gives A Y T U B A B. The second operation repeats the same split-and-merge idea and produces the official answer.
+
+Each split or merge takes expected O of log N time because random priorities keep the treap balanced. We use a constant number of them per operation, so all edits take O of M log N expected time. The final in-order traversal is linear.
+
+Remember the pattern: represent sequence order by in-order traversal, use subtree sizes as positions, split out the range, and merge pieces in their new order.

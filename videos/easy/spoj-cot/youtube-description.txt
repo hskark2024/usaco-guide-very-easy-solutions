@@ -1,0 +1,7 @@
+Learn the persistent segment tree and LCA solution to SPOJ COT, Count on a tree. We combine four root-path frequency versions and descend by counts to find each kth smallest weight in logarithmic time.
+
+Official problem: https://www.spoj.com/problems/COT/
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/spoj-cot.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

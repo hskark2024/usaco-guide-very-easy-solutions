@@ -1,0 +1,21 @@
+Hey everyone. Today we are building a truly dynamic sequence. We need insertion, deletion, range reversal, range affine updates, and range sums, all modulo nine hundred ninety eight million two hundred forty four thousand three hundred fifty three.
+
+A fixed segment tree cannot easily handle positions shifting after insertion or deletion. An implicit treap can. Its in-order traversal is the sequence, and subtree sizes act like position keys.
+
+Every node stores one value, subtree size, subtree sum, and a random priority. It also stores two kinds of lazy work: a reversal flag and an affine function.
+
+To isolate a half-open range from l to r, first split at r. Then split the left piece at l. Now we have before, middle, and after. Perform the range action on middle and merge all three pieces back.
+
+Reversal is simple. Swap the middle root's children and toggle its reversal flag. When we later push that flag, do the same to both children.
+
+For an affine update, every value x becomes b times x plus c. If a subtree has sum S and size z, its new sum is b times S plus c times z. That lets us update the whole middle root immediately.
+
+Lazy composition needs care. Suppose a child already waits for f of x equals m x plus a, and now we apply g of x equals b x plus c. The child eventually needs g of f of x. Its new multiplier is b times m, and its new addition is b times a plus c.
+
+Insertion splits at index i and merges left, a new singleton, and right. Deletion splits before i, isolates one element with another split, drops it, and joins the outside pieces.
+
+A sum query uses the same range isolation. The middle node already stores the correct modular sum, even if lazy tags have not reached its leaves.
+
+All five operations use only a constant number of expected-logarithmic splits and merges. Memory is linear in the initial values plus inserted nodes.
+
+The big lesson is that treaps handle changing sequence shape, while lazy tags handle changing whole ranges. Together they give one flexible structure for every query in this problem.
