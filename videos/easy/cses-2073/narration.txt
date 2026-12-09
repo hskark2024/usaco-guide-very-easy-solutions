@@ -1,0 +1,29 @@
+Hey everyone. Today we are solving CSES Substring Reversals. We start with a string, reverse many ranges, and print the final order.
+
+The direct method is too slow. Reversing one long substring touches many characters. With two hundred thousand characters and operations, that could mean tens of billions of steps.
+
+We need a data structure that can cut the string into pieces and reverse a whole piece quickly. An implicit treap does exactly that.
+
+The in-order traversal of the treap is our string. We do not store a position key. Instead, each node stores its subtree size, which tells us how many characters come before its character.
+
+Split takes a treap and a number k. It returns the first k characters in one treap and all remaining characters in another. The left-subtree size tells us which direction to continue.
+
+Merge joins two treaps when every character in the first must appear before every character in the second. Random priorities keep the tree balanced in expected logarithmic time.
+
+To reverse the one-based inclusive range a through b, first split after b. Then split that prefix after a minus one. Now we have three pieces: before the range, the exact range, and after the range.
+
+Here is the clever part. We do not walk through every node in the middle. We swap its left and right children and toggle a lazy reverse flag.
+
+The flag says that the descendants also need to be reversed later. When split, merge, or output needs to visit a child, push sends the flag downward. This makes the work proportional to tree height, not substring length.
+
+After marking the middle, merge before plus middle plus after. Their outside order stays the same, while the middle's in-order traversal is reversed.
+
+Try the sample. Start with A Y B A B T U. Reverse positions three through four, changing B A into A B. The string becomes A Y A B B T U.
+
+Then reverse positions four through seven. The block B B T U becomes U T B B, so the final answer is A Y A U T B B.
+
+A one-character range works automatically. Its children are empty, so the lazy reversal changes nothing. Reversing the entire string also works because the outside pieces are empty.
+
+Each operation uses two splits, one lazy marker, and two merges. That is expected O of log N time. The final traversal costs O of N, and the treap uses O of N memory.
+
+Remember the recipe: isolate the range with two splits, mark it reversed, merge the three pieces, and always push lazy flags before looking at child order.

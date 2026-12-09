@@ -1,0 +1,8 @@
+Substring Reversals	Reverse many ranges	N and M up to 200,000
+Why direct work fails	A long reversal touches O(N) characters	Repeated work can be quadratic
+Implicit treap	In-order traversal is the string	Subtree sizes act as positions
+Isolate the range	Split after b	Split again after a minus one
+Lazy reversal	Swap the middle root's children	Toggle a pending reverse flag
+Push and merge	Push before descending	Merge before plus middle plus after
+Sample	AYBABTU becomes AYABBTU	Then AYAUTBB
+Complexity	O(log N) expected per operation	O(N) memory

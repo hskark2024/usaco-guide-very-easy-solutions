@@ -7786,6 +7786,82 @@ def verify_dynamic_sequence_affine_sum() -> None:
     assert int(run("ys-DynamicSequenceRangeAffineRangeSum", input_text)) == q - 1
 
 
+def verify_substring_reversals() -> None:
+    # Compare the treap with literal Python slicing on many short histories.
+    for _ in range(180):
+        n = RNG.randint(1, 70)
+        m = RNG.randint(1, 130)
+        original = [RNG.choice("ABCDE") for _ in range(n)]
+        model = original.copy()
+        operations = []
+        for _ in range(m):
+            left = RNG.randrange(n)
+            right = RNG.randint(left, n - 1)
+            operations.append((left + 1, right + 1))
+            model[left:right + 1] = reversed(model[left:right + 1])
+
+        input_text = (
+            f"{n} {m}\n"
+            + "".join(original)
+            + "\n"
+            + "".join(f"{left} {right}\n" for left, right in operations)
+        )
+        assert run("cses-2073", input_text).strip() == "".join(model)
+
+    # Both official limits.  Reversing the full string an even number of times
+    # returns the original, while still exercising all 200000 lazy operations.
+    n = 200_000
+    m = 200_000
+    text = ("ABCDE" * (n // 5 + 1))[:n]
+    input_text = f"{n} {m}\n{text}\n" + (f"1 {n}\n" * m)
+    assert run("cses-2073", input_text).strip() == text
+
+
+def verify_reversals_and_sums() -> None:
+    # Direct-list reversal and sum form an implementation-independent oracle.
+    for _ in range(160):
+        n = RNG.randint(1, 65)
+        m = RNG.randint(1, 130)
+        original = [RNG.randint(0, 10**9) for _ in range(n)]
+        model = original.copy()
+        operations = []
+        expected = []
+        for _ in range(m):
+            operation = RNG.randint(1, 2)
+            left = RNG.randrange(n)
+            right = RNG.randint(left, n - 1)
+            operations.append((operation, left + 1, right + 1))
+            if operation == 1:
+                model[left:right + 1] = reversed(model[left:right + 1])
+            else:
+                expected.append(sum(model[left:right + 1]))
+
+        input_text = (
+            f"{n} {m}\n"
+            + " ".join(map(str, original))
+            + "\n"
+            + "".join(
+                f"{operation} {left} {right}\n"
+                for operation, left, right in operations
+            )
+        )
+        actual = list(map(int, run("cses-2074", input_text).split()))
+        assert actual == expected
+
+    # Simultaneous maximum N and M, plus a 2e14 total that requires 64 bits.
+    # An odd number of full-array reversals changes order but not the sum.
+    n = 200_000
+    m = 100_000
+    input_text = (
+        f"{n} {m}\n"
+        + ("1000000000 " * n)
+        + "\n"
+        + (f"1 1 {n}\n" * (m - 1))
+        + f"2 1 {n}\n"
+    )
+    assert run("cses-2074", input_text).strip() == str(n * 10**9)
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -7957,6 +8033,8 @@ if __name__ == "__main__":
         verify_count_on_a_tree,
         verify_cut_and_paste,
         verify_dynamic_sequence_affine_sum,
+        verify_substring_reversals,
+        verify_reversals_and_sums,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

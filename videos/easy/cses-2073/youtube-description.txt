@@ -1,0 +1,7 @@
+Learn how a lazy implicit treap solves CSES 2073 Substring Reversals. We isolate each range with two splits, reverse it with one lazy flag, and merge the string back in expected logarithmic time.
+
+Official problem: https://cses.fi/problemset/task/2073
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-2073.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

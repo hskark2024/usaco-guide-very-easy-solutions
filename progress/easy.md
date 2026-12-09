@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-08 (the live Guide source, ordering, and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`5719aa4`](https://github.com/cpinitiative/usaco-guide/commit/5719aa4fc9074c1a2694f66e51743d57fe4462df)
-- Completed Easy solutions: 172
-- Complete video packages: 172
+- Last listing check: 2026-12-09 (the live Guide source, ordering, and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`26a0170`](https://github.com/cpinitiative/usaco-guide/commit/26a0170eb0cffb555ff8ae84b91038d6805a1a62)
+- Completed Easy solutions: 174
+- Complete video packages: 174
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -183,6 +183,20 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `spoj-cot` | Count on a tree | complete | complete | complete | generated locally; excluded from Git |
 | `cses-2072` | Cut and Paste | complete | complete | complete | generated locally; excluded from Git |
 | `ys-DynamicSequenceRangeAffineRangeSum` | Dynamic Sequence Range Affine Range Sum | complete | complete | complete | generated locally; excluded from Git |
+| `cses-2073` | Substring Reversals | complete | complete | complete | generated locally; excluded from Git |
+| `cses-2074` | Reversals and Sums | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-09
+
+- New entries: `cses-2073` Substring Reversals and `cses-2074` Reversals and Sums.
+- The live USACO Guide source is at commit `26a0170`; a recursive scan finds 427 unique Easy IDs, and both selected entries remain labeled Easy in the current Treaps module.
+- Both solutions use lazy implicit treaps. Substring Reversals maintains sequence order and lazy reversal flags; Reversals and Sums additionally maintains 64-bit subtree aggregates.
+- All 205 C++ solutions compiled with C++17, optimization, and warnings enabled. All 209 smoke cases and all 171 independent verifier groups passed.
+- New verification includes 180 random string histories, 160 random mixed reversal/sum histories, the official examples, `N=M=200,000` substring reversals, and `N=200,000`, `M=100,000`, `2e14`-sum array operations.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and slide-frame visual QA passed. Narration durations: 155.8 seconds (`cses-2073`) and 143.2 seconds (`cses-2074`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, `Private` visibility, and `Not made for kids` audience.
+- Easy Treaps is complete. The next listed Easy entries in curriculum order are `noisg-19-feast` 2019 - Feast and `usaco-697` Building a Tall Barn in Lagrange Interpolation. Overall Easy work remains in progress.
 
 ## Batch verification — 2026-12-08
 

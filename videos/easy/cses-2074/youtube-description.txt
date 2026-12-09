@@ -1,0 +1,7 @@
+Learn how an implicit treap solves CSES 2074 Reversals and Sums. Two splits isolate each subarray, lazy propagation reverses it, and a stored 64-bit aggregate answers sums in expected logarithmic time.
+
+Official problem: https://cses.fi/problemset/task/2074
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-2074.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

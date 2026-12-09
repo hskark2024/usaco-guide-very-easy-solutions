@@ -191,6 +191,8 @@ The official statements remain at their original judge links. These notes intent
 | `spoj-cot` | SPOJ | [Count on a tree](problems/spoj-cot/README.md) | [Persistent Segment Tree, LCA, Kth Order Statistic] | [C++](solutions/spoj-cot.cpp) | [Package](videos/easy/spoj-cot/README.md) |
 | `cses-2072` | CSES | [Cut and Paste](problems/cses-2072/README.md) | [Implicit Treap, Split, Merge] | [C++](solutions/cses-2072.cpp) | [Package](videos/easy/cses-2072/README.md) |
 | `ys-DynamicSequenceRangeAffineRangeSum` | Library Checker | [Dynamic Sequence Range Affine Range Sum](problems/ys-DynamicSequenceRangeAffineRangeSum/README.md) | [Implicit Treap, Lazy Propagation, Affine Updates] | [C++](solutions/ys-DynamicSequenceRangeAffineRangeSum.cpp) | [Package](videos/easy/ys-DynamicSequenceRangeAffineRangeSum/README.md) |
+| `cses-2073` | CSES | [Substring Reversals](problems/cses-2073/README.md) | [Implicit Treap, Lazy Propagation, Range Reversal] | [C++](solutions/cses-2073.cpp) | [Package](videos/easy/cses-2073/README.md) |
+| `cses-2074` | CSES | [Reversals and Sums](problems/cses-2074/README.md) | [Implicit Treap, Lazy Propagation, Range Reversal, Range Sum] | [C++](solutions/cses-2074.cpp) | [Package](videos/easy/cses-2074/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

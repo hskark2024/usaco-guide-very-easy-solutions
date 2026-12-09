@@ -1,0 +1,29 @@
+Hey everyone. Today we are solving CSES Reversals and Sums. We maintain an array while reversing ranges and answering range-sum questions.
+
+The limits make ordinary arrays too slow. Reversing a long subarray can move many values, and doing that one hundred thousand times is far too much work.
+
+We will use a lazy implicit treap. Its in-order traversal is the array, and subtree sizes tell us the position of each node.
+
+The treap supports split and merge. Split at k separates the first k values from the rest. Merge joins two consecutive pieces while random priorities keep the height logarithmic on average.
+
+Every node also stores the sum of its entire subtree. After a child changes, recalculate adds the left sum, the node's own value, and the right sum.
+
+To isolate the one-based inclusive range a through b, split the array after b. Then split the first piece after a minus one. We now have before, middle, and after.
+
+For a reverse operation, swap the middle root's children and toggle a lazy reverse flag. We do not visit every value.
+
+When a later split or merge descends through that node, push passes the pending reversal to its children. This preserves the correct logical order.
+
+For a sum operation, simply read the middle root's stored sum. Reversal changes order but never changes which values are in that subtree, so its sum remains valid.
+
+After either operation, merge before plus middle plus after. Even a query must restore the treap so future positions still refer to the full array.
+
+In the sample, positions two through four contain one, three, and four, so the first answer is eight.
+
+Then we reverse positions three through six. The array becomes two, one, three, five, four, three, four, four. Positions two through four now sum to one plus three plus five, which is nine.
+
+Use long long for sums. With two hundred thousand values as large as one billion, the total can reach two hundred trillion, which does not fit in a 32-bit integer.
+
+Each reversal or query uses a constant number of splits and merges, so it takes expected O of log N time. The treap stores one node per value, using O of N memory.
+
+The reusable idea is powerful: isolate a range, apply a lazy order change or read its aggregate, and merge everything back together.

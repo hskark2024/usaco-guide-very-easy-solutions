@@ -1,0 +1,8 @@
+Reversals and Sums	Reverse a subarray	Query a subarray sum
+Why arrays struggle	A reversal can move O(N) values	Many updates become too slow
+Implicit treap	In-order traversal is the array	Subtree size gives positions
+Stored aggregate	Each node keeps its subtree sum	Use 64-bit long long
+Isolate a range	Split after b	Split again after a minus one
+Two operations	Reverse with one lazy flag	Query by reading middle sum
+Official sample	First sum is 8	After reversal, next sum is 9
+Complexity	O(log N) expected per operation	O(N) memory
