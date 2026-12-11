@@ -1,0 +1,7 @@
+Learn USACO Building a Tall Barn by turning cow allocation into decreasing marginal savings. We binary-search the cutoff saving, count allocations with a quadratic formula, correct boundary ties, and round the optimal time.
+
+Official problem: https://usaco.org/index.php?page=viewproblem2&cpid=697
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/usaco-697.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

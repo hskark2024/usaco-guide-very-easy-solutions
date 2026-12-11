@@ -1,0 +1,7 @@
+Learn the Aliens trick through NOI.sg 2019 Feast. We replace the segment limit with a penalty, solve each penalty using a two-state DP, binary-search the supporting slope, and recover the exact answer.
+
+Official problem: https://oj.uz/problem/view/NOI19_feast
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/noisg-19-feast.cpp
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Prepared as private and not made for kids until reviewed.

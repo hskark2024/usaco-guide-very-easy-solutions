@@ -1,0 +1,1 @@
+USACO Tall Barn: Binary Search on Marginal Gains | C++

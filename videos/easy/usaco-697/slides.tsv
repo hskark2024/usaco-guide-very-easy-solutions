@@ -1,0 +1,9 @@
+Building a Tall Barn	Split K cows across N floors	Minimize sum of aᵢ/cᵢ
+Start with requirements	One cow per floor	K − N extras remain
+Marginal saving	Next cow saves a/(j(j+1))	Savings decrease on each floor
+Global view	Take the largest extra-cow savings	Cannot list up to 10¹² items
+Threshold lambda	Count savings at least lambda	Binary-search the cutoff
+Quadratic count	Solve j(j+1) ≤ a/lambda	O(1) per floor
+Boundary correction	Add strictly better extras	Fill ties using lambda
+Official sample	Allocation 3 and 2	Time rounds to 5
+Complexity	200 linear passes	Long double, round once

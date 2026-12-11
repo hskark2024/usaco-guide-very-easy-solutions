@@ -193,6 +193,8 @@ The official statements remain at their original judge links. These notes intent
 | `ys-DynamicSequenceRangeAffineRangeSum` | Library Checker | [Dynamic Sequence Range Affine Range Sum](problems/ys-DynamicSequenceRangeAffineRangeSum/README.md) | [Implicit Treap, Lazy Propagation, Affine Updates] | [C++](solutions/ys-DynamicSequenceRangeAffineRangeSum.cpp) | [Package](videos/easy/ys-DynamicSequenceRangeAffineRangeSum/README.md) |
 | `cses-2073` | CSES | [Substring Reversals](problems/cses-2073/README.md) | [Implicit Treap, Lazy Propagation, Range Reversal] | [C++](solutions/cses-2073.cpp) | [Package](videos/easy/cses-2073/README.md) |
 | `cses-2074` | CSES | [Reversals and Sums](problems/cses-2074/README.md) | [Implicit Treap, Lazy Propagation, Range Reversal, Range Sum] | [C++](solutions/cses-2074.cpp) | [Package](videos/easy/cses-2074/README.md) |
+| `noisg-19-feast` | NOI.sg | [2019 - Feast](problems/noisg-19-feast/README.md) | [DP, Lagrangian Relaxation, Aliens Trick] | [C++](solutions/noisg-19-feast.cpp) | [Package](videos/easy/noisg-19-feast/README.md) |
+| `usaco-697` | USACO Platinum | [Building a Tall Barn](problems/usaco-697/README.md) | [Marginal Gains, Lagrangian Relaxation, Binary Search] | [C++](solutions/usaco-697.cpp) | [Package](videos/easy/usaco-697/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

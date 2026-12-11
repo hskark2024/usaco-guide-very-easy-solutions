@@ -1,0 +1,9 @@
+NOI.sg 2019 Feast	Choose up to K disjoint segments	Values may be negative
+Why direct DP fails	Position × segment count is O(NK)	N reaches 300,000
+Relax the limit	Charge lambda per new segment	Remove the count dimension
+Two scan states	Outside: current plate skipped	Inside: current plate chosen
+Tie-breaking	Store score and segment count	Prefer more segments on equal score
+Binary-search lambda	Small price means more segments	Large price means fewer
+Recover the answer	Penalized score + lambda × K	Concavity makes this exact
+Sample and edge cases	Two blocks total 17	Empty segments handle all-negative input
+Complexity	O(N log sum-positive)	O(1) DP memory

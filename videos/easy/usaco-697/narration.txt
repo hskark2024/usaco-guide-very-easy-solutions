@@ -1,0 +1,29 @@
+Hey everyone. Today we are solving USACO Building a Tall Barn. We have N floors, K cows, and floor i contains a i units of work. If c cows share that floor, its time is a i divided by c. Because floors are built in order, the total time is the sum of all floor times.
+
+Every floor needs at least one cow, so give those N cows first. Now we only need to place K minus N extra cows.
+
+What is one extra cow worth? Suppose a floor has j cows. Its time changes from a divided by j to a divided by j plus one. The time saved is a divided by j times j plus one.
+
+These savings get smaller as j grows. The first extra cow helps a lot, the next helps less, and so on. Therefore the whole problem becomes: choose the K minus N largest savings from all floors.
+
+We cannot list the savings because K can be one trillion. Instead, binary-search the saving value at the cutoff. Call that value lambda.
+
+For one floor, we want to know how many savings are at least lambda. The jth saving qualifies when j times j plus one is at most a divided by lambda. Solving that quadratic inequality gives j as the floor of square root of one plus four a over lambda, minus one, all divided by two.
+
+So one threshold check visits every floor once. If the total qualifying count is at least K minus N, the threshold is too low or exactly at the answer, so we raise it. Otherwise we lower it.
+
+After two hundred iterations with long double, we know the boundary much more accurately than the rounding guarantee requires.
+
+At the converged boundary, the quadratic formula gives an implied allocation. Depending on how equal savings tie, it may sit just below or just above the exact extra-cow count. For each floor, if it selected e extras, that floor has e plus one cows and contributes a divided by e plus one time.
+
+We adjust from that implied count to exactly K minus N. Each boundary improvement is worth about lambda, so the correction adds or subtracts lambda times the count difference. This handles several equal savings cleanly. It is the Lagrangian correction.
+
+Consider the sample with work ten and four, and five cows. Give one cow to each floor, leaving three extras. The biggest savings lead to three cows on the first floor and two on the second. The total time is ten thirds plus two, about five point three three, which rounds to five.
+
+If K equals N, there are no extras, so the answer is simply the sum of all work amounts. With one floor and a trillion cows, the formulas still work, but every count must use long long.
+
+We use long double for square roots, division, the threshold, and total time. Round only once at the very end with llround.
+
+The algorithm performs a fixed two hundred passes over N floors, so its time is O of N times the precision iterations, and its memory is O of N.
+
+The big lesson is to look at marginal improvement. When benefits decrease, a huge allocation problem can often become a binary search for the cutoff benefit.

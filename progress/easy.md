@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-09 (the live Guide source, ordering, and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`26a0170`](https://github.com/cpinitiative/usaco-guide/commit/26a0170eb0cffb555ff8ae84b91038d6805a1a62)
-- Completed Easy solutions: 174
-- Complete video packages: 174
+- Last listing check: 2026-12-10 (the live Guide source, ordering, and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`fb45a39`](https://github.com/cpinitiative/usaco-guide/commit/fb45a391afa7f3fc94a4e760c4c92e342fa228ee)
+- Completed Easy solutions: 176
+- Complete video packages: 176
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -185,6 +185,20 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `ys-DynamicSequenceRangeAffineRangeSum` | Dynamic Sequence Range Affine Range Sum | complete | complete | complete | generated locally; excluded from Git |
 | `cses-2073` | Substring Reversals | complete | complete | complete | generated locally; excluded from Git |
 | `cses-2074` | Reversals and Sums | complete | complete | complete | generated locally; excluded from Git |
+| `noisg-19-feast` | 2019 - Feast | complete | complete | complete | generated locally; excluded from Git |
+| `usaco-697` | Building a Tall Barn | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-10
+
+- New entries: `noisg-19-feast` 2019 - Feast and `usaco-697` Building a Tall Barn.
+- The live USACO Guide source is at commit `fb45a39`; a recursive scan finds 427 unique Easy IDs, and both selected entries remain labeled Easy in the current Lagrangian Relaxation module.
+- Feast uses a two-state penalized DP plus integer binary search on the segment-opening penalty. Tall Barn binary-searches the marginal saving of the final extra cow and uses a Lagrangian boundary correction.
+- All 207 C++ solutions compiled with C++17, optimization, and warnings enabled. All 211 smoke cases and all 173 independent verifier groups passed.
+- New verification includes 260 exhaustive random Feast cases, 220 exact-rational Tall Barn allocations, all official examples, `N=300,000` Feast input, and `N=100,000`, `K=10^12` Tall Barn input.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and slide-frame visual QA passed. Narration durations: 193.5 seconds (`noisg-19-feast`) and 187.7 seconds (`usaco-697`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, privacy `Private`, and audience `Not made for kids`.
+- Easy Lagrangian Relaxation is complete. The next Easy module is Slope Trick, beginning with `cses-2132` Increasing Array II and `cf-866D` Buy Low Sell High; overall Easy remains in progress.
 
 ## Batch verification — 2026-12-09
 

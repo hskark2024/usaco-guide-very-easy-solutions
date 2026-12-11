@@ -7862,6 +7862,122 @@ def verify_reversals_and_sums() -> None:
     assert run("cses-2074", input_text).strip() == str(n * 10**9)
 
 
+def verify_feast() -> None:
+    # Exhaustively choose eaten positions.  The number of runs of selected
+    # positions is the minimum number of nonempty segments needed by that mask.
+    for _ in range(260):
+        n = RNG.randint(1, 12)
+        k = RNG.randint(1, n)
+        values = [RNG.randint(-15, 15) for _ in range(n)]
+
+        expected = 0
+        for mask in range(1 << n):
+            runs = 0
+            selected_sum = 0
+            previous_selected = False
+            for index, value in enumerate(values):
+                selected = bool(mask & (1 << index))
+                if selected:
+                    selected_sum += value
+                    if not previous_selected:
+                        runs += 1
+                previous_selected = selected
+            if runs <= k:
+                expected = max(expected, selected_sum)
+
+        input_text = f"{n} {k}\n" + " ".join(map(str, values)) + "\n"
+        actual = int(run("noisg-19-feast", input_text))
+        assert actual == expected
+
+    # The three official examples cover one segment, two separated segments,
+    # and an optimum consisting entirely of empty assignments.
+    official = [
+        ("6 1\n1 -2 3 -1 5 -6\n", 7),
+        ("6 2\n1 2 3 -10 5 6\n", 17),
+        ("6 4\n-1 -2 -1 0 -5 -1\n", 0),
+    ]
+    for input_text, expected in official:
+        assert int(run("noisg-19-feast", input_text)) == expected
+
+    # Maximum N and a 1.5e14 answer exercise runtime and 64-bit arithmetic.
+    n = 300_000
+    k = n // 2
+    values = " ".join(
+        "1000000000" if index % 2 == 0 else "-1000000000"
+        for index in range(n)
+    )
+    input_text = f"{n} {k}\n{values}\n"
+    assert int(run("noisg-19-feast", input_text)) == k * 10**9
+
+
+def verify_tall_barn() -> None:
+    def exact_optimum(work: list[int], cow_count: int) -> Fraction:
+        best = None
+
+        # Enumerate every positive composition of cow_count into len(work)
+        # parts.  Tiny randomized limits keep this independent oracle cheap.
+        def search(index: int, remaining: int, total: Fraction) -> None:
+            nonlocal best
+            floors_left = len(work) - index
+            if floors_left == 1:
+                candidate = total + Fraction(work[index], remaining)
+                if best is None or candidate < best:
+                    best = candidate
+                return
+
+            maximum_here = remaining - (floors_left - 1)
+            for assigned in range(1, maximum_here + 1):
+                search(
+                    index + 1,
+                    remaining - assigned,
+                    total + Fraction(work[index], assigned),
+                )
+
+        search(0, cow_count, Fraction(0, 1))
+        assert best is not None
+        return best
+
+    def round_positive(value: Fraction) -> int:
+        # floor(value + 1/2), matching llround for positive values.
+        return (2 * value.numerator + value.denominator) // (
+            2 * value.denominator
+        )
+
+    checked = 0
+    while checked < 220:
+        n = RNG.randint(1, 5)
+        k = RNG.randint(n, n + 8)
+        work = [RNG.randint(1, 35) for _ in range(n)]
+        optimum = exact_optimum(work, k)
+
+        # Official data guarantees a gap greater than 0.1 from every
+        # half-integer.  Skip random cases outside that promise so floating
+        # behavior at an explicitly excluded exact tie is not prescribed.
+        fractional_part = Fraction(
+            optimum.numerator % optimum.denominator,
+            optimum.denominator,
+        )
+        distance_to_half = abs(fractional_part - Fraction(1, 2))
+        if distance_to_half <= Fraction(1, 10):
+            continue
+
+        expected = round_positive(optimum)
+        input_text = f"{n} {k}\n" + "\n".join(map(str, work)) + "\n"
+        actual = int(run("usaco-697", input_text))
+        assert actual == expected, (work, k, expected, actual)
+        checked += 1
+
+    assert int(run("usaco-697", "2 5\n10\n4\n")) == 5
+    assert int(run("usaco-697", "1 1000000000000\n1000000000000\n")) == 1
+
+    # Maximum N and K with an exactly even allocation.  Every floor receives
+    # ten million cows, so each contributes 100,000 units of time.
+    n = 100_000
+    k = 10**12
+    input_text = f"{n} {k}\n" + ("1000000000000\n" * n)
+    assert int(run("usaco-697", input_text)) == 10_000_000_000
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -8035,6 +8151,8 @@ if __name__ == "__main__":
         verify_dynamic_sequence_affine_sum,
         verify_substring_reversals,
         verify_reversals_and_sums,
+        verify_feast,
+        verify_tall_barn,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

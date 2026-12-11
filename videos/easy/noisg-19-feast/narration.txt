@@ -1,0 +1,27 @@
+Hey everyone. Today we are solving NOI Singapore 2019 Feast. We have a row of food plates. Each plate gives positive, zero, or negative satisfaction. Up to K nonempty, disjoint segments may be eaten, because any unused people can receive empty segments.
+
+The obvious dynamic program stores the position, the number of segments used, and whether a segment is open. That costs O of N times K, which is much too slow when N is three hundred thousand.
+
+The key idea is to replace the hard limit with a price. Suppose opening a segment costs lambda satisfaction points. Once lambda is fixed, we no longer need a segment-count dimension.
+
+We scan from left to right with two states. Outside means the current plate is skipped. Inside means the current plate is the final plate of an open chosen segment.
+
+Each state stores two numbers: the best adjusted score and the number of segments used. We compare score first. If scores tie, we prefer more segments. That tie rule is important at the exact penalty where two segment counts are equally good.
+
+To update outside, either stay outside or end the previous segment and skip this plate. To update inside, either start a new segment from the previous outside state, adding the plate value and subtracting lambda, or continue the previous segment and add only the plate value.
+
+That scan costs O of N. It gives the best penalized score and the number of segments selected for this lambda.
+
+Now think about changing lambda. With a small price, opening many useful segments is attractive. With a large price, the algorithm opens fewer. The selected count never increases as lambda rises, so we can binary-search the largest integer lambda whose solution still uses at least K segments.
+
+Why can we recover the original answer? Let f of c be the best satisfaction using at most c segments. Its extra benefit from one more segment never increases, so the graph is concave. Subtracting lambda times c places a supporting line under that graph. At the crossing around K, the penalized optimum plus lambda times K equals f of K.
+
+Try the second sample: one, two, three, negative ten, five, six, with K equal to two. The best segments are the first three plates and the last two plates. Their total is six plus eleven, or seventeen. A penalty makes those two blocks compete fairly against using only one block.
+
+If every value is negative, the zero-penalty scan chooses no plates. That is valid because all people may receive empty segments. Zeros are also safe because our pair comparison consistently handles ties.
+
+The penalty bound is one more than the sum of all positive values. Beyond that, no nonempty segment can pay for itself. All scores and products use long long.
+
+Each penalty check takes O of N time, and binary search uses only about fifty checks for these integer limits. The extra DP memory is constant.
+
+Remember the pattern: charge a price for the resource, solve the relaxed problem quickly, binary-search the price, then undo the charge at the target resource count. That is the Aliens trick.
