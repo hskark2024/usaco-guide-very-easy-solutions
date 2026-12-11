@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-10 (the live Guide source, ordering, and selected module data were checked directly)
+- Last listing check: 2026-12-11 (the live Guide source, ordering, and selected module data were checked directly)
 - Listing snapshot: USACO Guide source commit [`fb45a39`](https://github.com/cpinitiative/usaco-guide/commit/fb45a391afa7f3fc94a4e760c4c92e342fa228ee)
-- Completed Easy solutions: 176
-- Complete video packages: 176
+- Completed Easy solutions: 178
+- Complete video packages: 178
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -187,6 +187,20 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cses-2074` | Reversals and Sums | complete | complete | complete | generated locally; excluded from Git |
 | `noisg-19-feast` | 2019 - Feast | complete | complete | complete | generated locally; excluded from Git |
 | `usaco-697` | Building a Tall Barn | complete | complete | complete | generated locally; excluded from Git |
+| `cses-2132` | Increasing Array II | complete | complete | complete | generated locally; excluded from Git |
+| `cf-866D` | Buy Low Sell High | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-11
+
+- New entries: `cses-2132` Increasing Array II and `cf-866D` Buy Low Sell High.
+- The live USACO Guide source remains at commit `fb45a39`; a recursive scan finds 427 unique Easy IDs, and both selected entries remain labeled Easy in the Slope Trick module.
+- Increasing Array II maintains convex-DP breakpoints in a max-heap. Buy Low Sell High uses a min-heap with a telescoping undo copy for provisional sales.
+- All 209 C++ solutions compiled with C++17, optimization, and warnings enabled. All 213 smoke cases and all 175 independent verifier groups passed.
+- Verification includes independent small-case dynamic programs, both problems' official examples, a maximum `N=200,000` descending isotonic case, and a maximum `N=300,000` increasing stock case with a 64-bit answer.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and representative-frame visual QA passed. Narration durations: 135.4 seconds (`cses-2132`) and 140.5 seconds (`cf-866D`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, privacy `Private`, and audience `Not made for kids`.
+- Easy Slope Trick is complete. The next module is Shortest Paths with Negative Edge Weights, beginning with `kattis-shortestpath3`, `cses-1197`, and `kattis-allpairspath`; overall Easy remains in progress.
 
 ## Batch verification — 2026-12-10
 

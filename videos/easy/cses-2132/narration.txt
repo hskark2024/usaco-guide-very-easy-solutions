@@ -1,0 +1,15 @@
+Today we will solve CSES Increasing Array Two. We may raise or lower every number, one unit at a time, and we want the final array to be nondecreasing. Our goal is the smallest total number of moves.
+
+The sample is three, eight, five, six, five. The obvious trouble is every downward step. But changing one pair at a time is risky, because one edited value also affects its other neighbor. We need a global method.
+
+Imagine the best cost for a prefix as a function of the final allowed height. That function is convex: it looks like a bowl made from straight pieces. We do not need to store the whole bowl. We only store the heights where its slope changes. Those heights are called breakpoints.
+
+A max-heap stores the breakpoints. When we read a new value x, absolute distance adds a breakpoint at x, so we push x. If the largest breakpoint is at most x, the order is fine. If the largest breakpoint p is above x, that is exactly the conflict created by a descent.
+
+To repair it, slide p down to x. The minimum cost rises by p minus x. In code, add that difference, pop p, and push x again. One copy replaces the old breakpoint, and the other copy belongs to the new absolute-value cost.
+
+Walk through the sample. Three and eight cause no payment. At five, the largest breakpoint is eight, so we pay three and replace it by five. Six is fine. At the last five, the largest breakpoint is six, so we pay one. Three plus one is four.
+
+Why is this exact? The prefix cost stays convex. Adding the new value creates one new slope change. Enforcing nondecreasing order can only make the rightmost old breakpoint conflict with x. Moving that one breakpoint performs the same transition as the full dynamic program. By repeating this exact transition, our accumulated cost is optimal.
+
+The code is short, but notice the comments and the long long answer. Each value is pushed a constant number of times, and every heap operation costs log n. Total time is O of n log n, and memory is O of n. Test one value, sorted input, equal values, sharp descents, and the largest constraints. Then submit with confidence.

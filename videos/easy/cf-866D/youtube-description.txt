@@ -1,0 +1,12 @@
+Learn the min-heap greedy and undo trick for Codeforces 865D Buy Low Sell High, including the telescoping proof and a commented C++17 implementation.
+
+Official problem: https://codeforces.com/problemset/problem/865/D
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-866D.cpp
+
+The USACO Guide currently tracks this problem with ID cf-866D.
+
+Topics: greedy, priority queue, slope trick, exchange argument, C++17
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Suggested privacy: Private
+Suggested audience: Not made for kids

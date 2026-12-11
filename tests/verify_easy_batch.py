@@ -7978,6 +7978,79 @@ def verify_tall_barn() -> None:
     assert int(run("usaco-697", input_text)) == 10_000_000_000
 
 
+def verify_increasing_array_two() -> None:
+    def exact_cost(values: list[int]) -> int:
+        # An L1 isotonic-regression optimum can be chosen from the observed
+        # values.  This small DP tries each such final height explicitly.
+        candidates = sorted(set(values))
+        previous = [abs(values[0] - height) for height in candidates]
+        for value in values[1:]:
+            current = []
+            best_prefix = 10**30
+            for index, height in enumerate(candidates):
+                best_prefix = min(best_prefix, previous[index])
+                current.append(best_prefix + abs(value - height))
+            previous = current
+        return min(previous)
+
+    for _ in range(400):
+        n = RNG.randint(1, 10)
+        values = [RNG.randint(1, 12) for _ in range(n)]
+        input_text = f"{n}\n" + " ".join(map(str, values)) + "\n"
+        actual = int(run("cses-2132", input_text))
+        assert actual == exact_cost(values), (values, actual)
+
+    assert int(run("cses-2132", "5\n3 8 5 6 5\n")) == 4
+    assert int(run("cses-2132", "4\n1 2 2 9\n")) == 0
+
+    # A descending permutation has an optimal constant median.  For even n,
+    # the sum of distances to either middle value is n^2/4.
+    n = 200_000
+    values = " ".join(map(str, range(n, 0, -1)))
+    assert int(run("cses-2132", f"{n}\n{values}\n")) == n * n // 4
+
+
+def verify_buy_low_sell_high() -> None:
+    def exact_profit(prices: list[int]) -> int:
+        # dp[shares] is the maximum cash after the processed days.  This is
+        # independent of the heap proof and enforces one action per day.
+        negative_infinity = -(10**30)
+        dp = [0]
+        for price in prices:
+            next_dp = [negative_infinity] * (len(dp) + 1)
+            for shares, cash in enumerate(dp):
+                next_dp[shares] = max(next_dp[shares], cash)  # do nothing
+                next_dp[shares + 1] = max(next_dp[shares + 1], cash - price)
+                if shares > 0:
+                    next_dp[shares - 1] = max(
+                        next_dp[shares - 1], cash + price
+                    )
+            dp = next_dp
+        return dp[0]
+
+    for _ in range(400):
+        n = RNG.randint(2, 12)
+        prices = [RNG.randint(1, 20) for _ in range(n)]
+        input_text = f"{n}\n" + " ".join(map(str, prices)) + "\n"
+        actual = int(run("cf-866D", input_text))
+        assert actual == exact_profit(prices), (prices, actual)
+
+    first_sample = "9\n10 5 4 7 9 12 6 2 10\n"
+    second_sample = (
+        "20\n3 1 4 1 5 9 2 6 5 3 5 8 9 7 9 3 2 3 8 4\n"
+    )
+    assert int(run("cf-866D", first_sample)) == 20
+    assert int(run("cf-866D", second_sample)) == 41
+    assert int(run("cf-866D", "4\n9 7 4 1\n")) == 0
+
+    # With strictly increasing prices, buy on the first half of the days and
+    # sell on the last half.  This also verifies a profit above 32-bit range.
+    n = 300_000
+    prices = " ".join(map(str, range(1, n + 1)))
+    half = n // 2
+    assert int(run("cf-866D", f"{n}\n{prices}\n")) == half * (n - half)
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -8153,6 +8226,8 @@ if __name__ == "__main__":
         verify_reversals_and_sums,
         verify_feast,
         verify_tall_barn,
+        verify_increasing_array_two,
+        verify_buy_low_sell_high,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

@@ -195,6 +195,8 @@ The official statements remain at their original judge links. These notes intent
 | `cses-2074` | CSES | [Reversals and Sums](problems/cses-2074/README.md) | [Implicit Treap, Lazy Propagation, Range Reversal, Range Sum] | [C++](solutions/cses-2074.cpp) | [Package](videos/easy/cses-2074/README.md) |
 | `noisg-19-feast` | NOI.sg | [2019 - Feast](problems/noisg-19-feast/README.md) | [DP, Lagrangian Relaxation, Aliens Trick] | [C++](solutions/noisg-19-feast.cpp) | [Package](videos/easy/noisg-19-feast/README.md) |
 | `usaco-697` | USACO Platinum | [Building a Tall Barn](problems/usaco-697/README.md) | [Marginal Gains, Lagrangian Relaxation, Binary Search] | [C++](solutions/usaco-697.cpp) | [Package](videos/easy/usaco-697/README.md) |
+| `cses-2132` | CSES | [Increasing Array II](problems/cses-2132/README.md) | [Slope Trick, Convex DP, Priority Queue] | [C++](solutions/cses-2132.cpp) | [Package](videos/easy/cses-2132/README.md) |
+| `cf-866D` | Codeforces | [Buy Low Sell High](problems/cf-866D/README.md) | [Greedy, Slope Trick, Priority Queue] | [C++](solutions/cf-866D.cpp) | [Package](videos/easy/cf-866D/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

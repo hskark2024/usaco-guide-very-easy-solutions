@@ -1,0 +1,15 @@
+Today we will solve Codeforces Buy Low Sell High, tracked by the USACO Guide as C F eight six six D. The canonical Codeforces problem number is eight six five D. We know every future stock price. Each day we may buy one share, sell one owned share, or do nothing. We start and finish with zero shares and want maximum profit.
+
+A slow dynamic program could track day and number of shares. That takes quadratic time. Instead, we will keep a min-heap of prices that can act as the buy side of a future transaction.
+
+Suppose today's price is p. First push p into the heap. This is always legal because doing nothing can be imagined as buying and selling at the same price for zero profit. Now remove the smallest heap value q and add p minus q to the answer. Since p was just inserted, q can never be larger than p.
+
+Here is the surprising part: push p into the heap again. This second copy is an undo coupon. Suppose we bought at q and provisionally sold today at p. If a better price r appears later, pairing r with the stored p adds r minus p. The total is p minus q plus r minus p, which simplifies to r minus q. We have replaced the old sale without losing profit.
+
+Why choose the cheapest q? Use an exchange argument. If today's sale uses a more expensive earlier buy while q is saved for a later sale, swap the two buy endpoints. Both buys are still before their sales, and total profit cannot decrease. So matching the cheapest available endpoint is safe.
+
+In the first sample, useful low prices include five, four, and two. Legal trades sell the first two shares at nine and twelve, then sell the last share at ten. The gains add to twenty. The heap finds the same answer while its extra copies preserve every possible revision.
+
+The code uses a min-heap, a long long answer, and one loop. Push today's price, pop the minimum, add the difference, and push today's price again. Comments matter here because the two copies have different meanings.
+
+Every day performs a constant number of heap operations, so time is O of n log n and memory is O of n. Test falling prices, equal prices, many simultaneous shares, and a strictly increasing maximum-size input. Once those pass, the greedy undo invariant is ready for the judge.

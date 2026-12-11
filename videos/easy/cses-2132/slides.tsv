@@ -1,0 +1,8 @@
+Increasing Array II	Minimum-cost nondecreasing array	Raise or lower by one per move	CSES Easy, slope trick
+Why local fixes fail	One edit touches two neighboring comparisons	We need the best decision for the whole prefix
+Convex prefix DP	Cost versus final allowed height is bowl-shaped	Straight pieces meet at breakpoints
+Heap representation	Store breakpoint heights in a max-heap	Only the largest can conflict with new x
+One transition	Push x	If top p is above x, pay p minus x	Replace p with another x
+Sample walkthrough	3, 8, 5 pays 3	Then 6, 5 pays 1	Minimum total equals 4
+Correctness invariant	Heap exactly represents prefix-DP slopes	Each repair is the full DP transition
+C++ and complexity	Long long answer	O(n log n) time	O(n) memory

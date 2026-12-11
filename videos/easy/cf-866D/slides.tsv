@@ -1,0 +1,8 @@
+Buy Low Sell High	One buy, sell, or nothing per day	Start and finish with zero shares	Maximize profit
+From slow DP to heap	Day plus shares would be quadratic	Store candidate buy endpoints instead
+Greedy pairing	Push today's price p	Remove cheapest q	Add p minus q
+The undo copy	Push p again after the sale	It lets a later price replace today's sale
+Telescoping proof	Today earns p minus q	Later earns r minus p	Together they equal r minus q
+Sample idea	Buy at 5, 4, and 2	Sell at 9, 12, and 10	Profit equals 20
+Why cheapest is safe	Swap buy endpoints in any competing plan	Legality stays and profit cannot fall
+C++ and complexity	Min-heap plus long long	O(n log n) time	O(n) memory
