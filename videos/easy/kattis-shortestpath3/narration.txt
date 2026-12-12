@@ -1,0 +1,17 @@
+Today we will solve Kattis Single Source Shortest Path with Negative Weights, also called shortest path three. The USACO Guide rates it Easy. We have a directed graph, one source, and many target questions. Each answer can be a number, Impossible, or negative Infinity.
+
+Why are there three answers? A normal reachable target has a finite cheapest path. An unreachable target is Impossible. The interesting case happens when we can travel from the source to a negative cycle and then continue to the target. Each trip around that cycle lowers the cost, so there is no smallest number. That target is negative Infinity.
+
+Dijkstra cannot handle negative edges. We use Bellman-Ford. Start the source at distance zero and every other vertex at infinity. Repeatedly scan every edge. For an edge from u to v with weight w, if u is reachable and distance u plus w is smaller than distance v, update v.
+
+After k passes, all shortest paths with at most k edges have been considered. A finite shortest path never needs to repeat a vertex, because any repeated nonnegative loop can be removed. So n minus one passes are enough for every finite answer. We can stop early if a pass changes nothing.
+
+Now scan the edges one more time. Suppose an edge can still improve. The new walk is too long to be simple, so it contains a reachable negative cycle. Put the destination into a queue. It can become arbitrarily cheap.
+
+The cycle may also affect vertices after it. Run a breadth-first search from every queued destination, following outgoing edges. Mark everything reached as negative Infinity. Notice that a negative cycle in a disconnected component does not count, because our extra scan only starts from vertices with finite source distance.
+
+In the sample, zero reaches the cycle between one and two. Its total weight is negative one, so query one prints negative Infinity. Vertex three has finite distance two. Vertex four is unreachable, so it prints Impossible.
+
+The C++ code stores one flat edge list for fast Bellman-Ford passes and one adjacency list for the final flood. Distances use long long. For each query, check the negative mark first, then infinity, then print the distance. The input contains several cases, and Kattis wants a blank line after each one.
+
+The running time is O of n times m, plus one graph traversal. Test an unreachable negative cycle, a reachable cycle with downstream vertices, parallel edges, self-loops, and a graph with no edges. If those work, all three kinds of answers are covered.

@@ -8051,6 +8051,254 @@ def verify_buy_low_sell_high() -> None:
     assert int(run("cf-866D", f"{n}\n{prices}\n")) == half * (n - half)
 
 
+def verify_shortest_path_three() -> None:
+    infinity = 10**18
+
+    def oracle(node_count, edges, source):
+        # Floyd-Warshall is intentionally different from the submitted
+        # Bellman-Ford plus BFS algorithm.  Negative diagonal entries identify
+        # every cycle gateway that can make a source-target answer unbounded.
+        distance = [[infinity] * node_count for _ in range(node_count)]
+        for node in range(node_count):
+            distance[node][node] = 0
+        for first, second, weight in edges:
+            distance[first][second] = min(distance[first][second], weight)
+        for middle in range(node_count):
+            for first in range(node_count):
+                if distance[first][middle] == infinity:
+                    continue
+                for second in range(node_count):
+                    if distance[middle][second] != infinity:
+                        distance[first][second] = min(
+                            distance[first][second],
+                            distance[first][middle] + distance[middle][second],
+                        )
+
+        answers = []
+        for target in range(node_count):
+            is_unbounded = any(
+                distance[source][gateway] != infinity
+                and distance[gateway][gateway] < 0
+                and distance[gateway][target] != infinity
+                for gateway in range(node_count)
+            )
+            if is_unbounded:
+                answers.append("-Infinity")
+            elif distance[source][target] == infinity:
+                answers.append("Impossible")
+            else:
+                answers.append(str(distance[source][target]))
+        return answers
+
+    for _ in range(220):
+        node_count = RNG.randint(1, 8)
+        edge_count = RNG.randint(0, 24)
+        edges = [
+            (
+                RNG.randrange(node_count),
+                RNG.randrange(node_count),
+                RNG.randint(-7, 9),
+            )
+            for _ in range(edge_count)
+        ]
+        source = RNG.randrange(node_count)
+        input_text = (
+            f"{node_count} {edge_count} {node_count} {source}\n"
+            + "".join(f"{a} {b} {w}\n" for a, b, w in edges)
+            + "".join(f"{target}\n" for target in range(node_count))
+            + "0 0 0 0\n"
+        )
+        actual = run("kattis-shortestpath3", input_text).strip().splitlines()
+        assert actual == oracle(node_count, edges, source), (edges, source, actual)
+
+    # Exercise all maximum input dimensions.  Reversed chain-edge order forces
+    # distance information to advance only one step per Bellman-Ford pass.
+    node_count = 1000
+    edges = [(node, node + 1, 1) for node in range(node_count - 2, -1, -1)]
+    edges.extend((0, 0, 1) for _ in range(5000 - len(edges)))
+    input_text = (
+        f"{node_count} {len(edges)} 1 0\n"
+        + "".join(f"{a} {b} {w}\n" for a, b, w in edges)
+        + f"{node_count - 1}\n0 0 0 0\n"
+    )
+    assert run("kattis-shortestpath3", input_text).strip() == str(node_count - 1)
+
+
+def verify_cycle_finding() -> None:
+    infinity = 10**18
+
+    def has_negative_cycle(node_count, edges):
+        distance = [[infinity] * node_count for _ in range(node_count)]
+        for node in range(node_count):
+            distance[node][node] = 0
+        for first, second, weight in edges:
+            first -= 1
+            second -= 1
+            distance[first][second] = min(distance[first][second], weight)
+        for middle in range(node_count):
+            for first in range(node_count):
+                if distance[first][middle] == infinity:
+                    continue
+                for second in range(node_count):
+                    if distance[middle][second] != infinity:
+                        distance[first][second] = min(
+                            distance[first][second],
+                            distance[first][middle] + distance[middle][second],
+                        )
+        return any(distance[node][node] < 0 for node in range(node_count))
+
+    def check_case(node_count, edges):
+        input_text = (
+            f"{node_count} {len(edges)}\n"
+            + "".join(f"{a} {b} {w}\n" for a, b, w in edges)
+        )
+        tokens = run("cses-1197", input_text).split()
+        exists = has_negative_cycle(node_count, edges)
+        assert tokens and tokens[0] in ("YES", "NO")
+        if tokens[0] == "NO":
+            assert not exists, edges
+            return
+
+        assert exists, edges
+        cycle = list(map(int, tokens[1:]))
+        assert len(cycle) >= 2 and cycle[0] == cycle[-1]
+        assert all(1 <= node <= node_count for node in cycle)
+
+        # The output lists vertices rather than edge IDs.  With parallel edges,
+        # choosing the lightest edge for each printed step can only make the
+        # reconstructed cycle no heavier than the exact parent edges used.
+        lightest = {}
+        for first, second, weight in edges:
+            key = (first, second)
+            lightest[key] = min(lightest.get(key, infinity), weight)
+        assert all((a, b) in lightest for a, b in zip(cycle, cycle[1:]))
+        assert sum(lightest[a, b] for a, b in zip(cycle, cycle[1:])) < 0
+
+    check_case(1, [(1, 1, -1)])
+    check_case(4, [(3, 4, -5), (4, 3, 2)])
+    check_case(3, [(1, 2, -3), (2, 3, 4), (3, 1, 0)])
+    for _ in range(260):
+        node_count = RNG.randint(1, 8)
+        edges = [
+            (
+                RNG.randint(1, node_count),
+                RNG.randint(1, node_count),
+                RNG.randint(-8, 10),
+            )
+            for _ in range(RNG.randint(0, 25))
+        ]
+        check_case(node_count, edges)
+
+    # Maximum n and m in an acyclic graph.  Large negative weights verify that
+    # finite predecessor values use 64-bit arithmetic without inventing a cycle.
+    node_count = 2500
+    edges = []
+    for first in range(1, node_count + 1):
+        for second in range(first + 1, node_count + 1):
+            edges.append((first, second, -1_000_000_000))
+            if len(edges) == 5000:
+                break
+        if len(edges) == 5000:
+            break
+    input_text = (
+        f"{node_count} {len(edges)}\n"
+        + "".join(f"{a} {b} {w}\n" for a, b, w in edges)
+    )
+    assert run("cses-1197", input_text) == "NO\n"
+
+
+def verify_all_pairs_path() -> None:
+    infinity = 10**18
+
+    def oracle(node_count, edges):
+        adjacency = [[] for _ in range(node_count)]
+        for first, second, weight in edges:
+            adjacency[first].append(second)
+
+        answers = []
+        for source in range(node_count):
+            # This per-source Bellman-Ford plus reachability flood is independent
+            # of the submitted Floyd-Warshall matrix recurrence.
+            distance = [infinity] * node_count
+            distance[source] = 0
+            for _ in range(node_count - 1):
+                changed = False
+                for first, second, weight in edges:
+                    if (
+                        distance[first] != infinity
+                        and distance[first] + weight < distance[second]
+                    ):
+                        distance[second] = distance[first] + weight
+                        changed = True
+                if not changed:
+                    break
+
+            negative = [False] * node_count
+            queue = deque()
+            for first, second, weight in edges:
+                if (
+                    distance[first] != infinity
+                    and distance[first] + weight < distance[second]
+                ):
+                    queue.append(second)
+            while queue:
+                node = queue.popleft()
+                if negative[node]:
+                    continue
+                negative[node] = True
+                queue.extend(adjacency[node])
+
+            row = []
+            for target in range(node_count):
+                if negative[target]:
+                    row.append("-Infinity")
+                elif distance[target] == infinity:
+                    row.append("Impossible")
+                else:
+                    row.append(str(distance[target]))
+            answers.append(row)
+        return answers
+
+    cases = []
+    for _ in range(110):
+        node_count = RNG.randint(1, 8)
+        edges = [
+            (
+                RNG.randrange(node_count),
+                RNG.randrange(node_count),
+                RNG.randint(-7, 9),
+            )
+            for _ in range(RNG.randint(0, 24))
+        ]
+        cases.append((node_count, edges))
+
+    input_parts = []
+    expected_parts = []
+    for node_count, edges in cases:
+        query_count = node_count * node_count
+        input_parts.append(f"{node_count} {len(edges)} {query_count}\n")
+        input_parts.extend(f"{a} {b} {w}\n" for a, b, w in edges)
+        table = oracle(node_count, edges)
+        for first in range(node_count):
+            for second in range(node_count):
+                input_parts.append(f"{first} {second}\n")
+                expected_parts.append(table[first][second] + "\n")
+        expected_parts.append("\n")
+    input_parts.append("0 0 0\n")
+    assert run("kattis-allpairspath", "".join(input_parts)) == "".join(expected_parts)
+
+    # Maximum vertex and edge counts, with many harmless parallel self-loops.
+    node_count = 150
+    edges = [(node, node + 1, 1) for node in range(node_count - 1)]
+    edges.extend((0, 0, 1) for _ in range(5000 - len(edges)))
+    input_text = (
+        f"{node_count} {len(edges)} 1\n"
+        + "".join(f"{a} {b} {w}\n" for a, b, w in edges)
+        + f"0 {node_count - 1}\n0 0 0\n"
+    )
+    assert run("kattis-allpairspath", input_text).strip() == str(node_count - 1)
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -8228,6 +8476,9 @@ if __name__ == "__main__":
         verify_tall_barn,
         verify_increasing_array_two,
         verify_buy_low_sell_high,
+        verify_shortest_path_three,
+        verify_cycle_finding,
+        verify_all_pairs_path,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

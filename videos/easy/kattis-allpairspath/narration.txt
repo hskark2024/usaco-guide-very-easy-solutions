@@ -1,0 +1,17 @@
+Today we will solve Kattis All Pairs Shortest Path. Unlike a single-source problem, every query can choose a different start and end. Edge weights may be negative, and an answer can be finite, Impossible, or negative Infinity.
+
+The graph has at most one hundred fifty vertices, which is a clue to use Floyd-Warshall. Create an n by n distance table. Put zero on the diagonal because staying at a vertex costs zero, and infinity everywhere else. For each directed edge, keep the smallest weight because parallel edges are allowed.
+
+Floyd-Warshall considers allowed middle vertices one at a time. For a middle vertex k and endpoints i and j, if i can reach k and k can reach j, try distance i k plus distance k j. If that sum is smaller, update distance i j.
+
+Here is the invariant. After finishing middle vertices zero through k, each table cell is the cheapest path whose internal vertices come from that processed set. Any best path either skips k, keeping the old value, or uses k and splits into i to k plus k to j. This proves the recurrence.
+
+Negative cycles need one more step. After Floyd-Warshall, a vertex k with distance k k below zero lies on, or can represent, a negative closed walk. A query from u to v is negative Infinity exactly when u can reach k and k can reach v. We loop over every negative diagonal gateway and mark all such pairs.
+
+Why is the reachability on both sides important? A negative cycle elsewhere in the graph does not affect the query. The route must be able to enter the cycle and leave it toward the requested destination. Once both paths exist, repeat the negative loop as many times as wanted and drive the total cost down without limit.
+
+For the first official sample, zero reaches two with cost four and one reaches two with cost two. Vertex three cannot reach zero, so that query is Impossible. The path from three to itself has cost zero because taking no edges beats its positive self-loop.
+
+The C++ code skips additions involving infinity. With negative cycles, intermediate numeric values may drop quickly, so it uses long long, computes sums in a wider integer, and clamps extremely negative values. Clamping is safe because any affected answer will later be printed as negative Infinity.
+
+Each test case costs O of n cubed time and O of n squared memory. Test parallel edges, negative self-loops, unreachable components, and a query that can enter but cannot leave a negative cycle. Remember the required blank line after every case.

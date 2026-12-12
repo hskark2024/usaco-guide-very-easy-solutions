@@ -1,0 +1,10 @@
+Detect and reconstruct any negative cycle with Bellman-Ford, parent pointers, and the super-source trick in a heavily commented C++17 solution.
+
+Official problem: https://cses.fi/problemset/task/1197
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-1197.cpp
+
+Topics: Bellman-Ford, negative cycle, cycle reconstruction, graph algorithms, C++17
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Suggested privacy: Private
+Suggested audience: Not made for kids

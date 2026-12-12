@@ -1,0 +1,8 @@
+All Pairs Shortest Path	Different start and end per query	Negative edges are allowed	Three answer types
+Build the matrix	Zero on the diagonal	Infinity for unknown pairs	Keep the lightest parallel edge
+Floyd-Warshall	Try middle vertex k	Combine i to k and k to j	Skip unreachable halves
+DP invariant	Processed vertices are allowed as intermediates	Best path either uses k or skips k
+Negative diagonal	distance k,k below zero means a repeatable negative walk	k is a cycle gateway
+Mark query pairs	u must reach k	k must reach v	Then u to v is negative Infinity
+Sample idea	Zero to two costs four	One to two costs two	Three to zero is impossible
+C++ and complexity	Guard infinity and overflow	O of n cubed time	O of n squared memory

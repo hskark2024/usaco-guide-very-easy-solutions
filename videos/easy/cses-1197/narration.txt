@@ -1,0 +1,17 @@
+Today we will solve CSES Cycle Finding. We must decide whether a directed weighted graph contains any negative cycle. If it does, we must print an actual cycle, not just say yes.
+
+Bellman-Ford gives us the key fact. In a graph with no negative cycle, shortest paths stabilize after at most n minus one edge-relaxation passes. If something still improves on pass n, a negative cycle exists.
+
+There is one twist: the cycle may be in a disconnected component. Starting Bellman-Ford from vertex one could miss it. We solve that by starting every distance at zero. Imagine adding a fake super-source with a zero-cost edge to every vertex. We never build those edges, but the zero initialization has the same effect.
+
+During every successful relaxation from u to v, save parent of v as u. Also remember the last vertex changed in the current pass. After n passes, no changed vertex means no negative cycle, so print N O.
+
+If a vertex changed on pass n, it may be on the cycle or somewhere after it. Follow its parent pointer n times. Why n? There are only n vertices, so a chain this long must enter the repeated cyclic part. After those steps, we are guaranteed to stand on a negative cycle.
+
+Now save that vertex and keep following parents until it appears again. Parent pointers run backward along graph edges, so the collected order is reversed. Reverse the list before printing. Keep the first vertex at both ends to show a closed cycle.
+
+Suppose the cycle is one to two, two to four, and four back to one. Following parents might collect one, four, two, one. Reversing gives one, two, four, one, which follows the real edge directions.
+
+Why must the repeated cycle be negative? The final relaxation is a strict improvement. Its predecessor chain is longer than a simple path. If every repeated loop had nonnegative total weight, deleting loops would not make the walk more expensive, and a pass-n improvement would be impossible. Therefore at least one repeated loop has negative weight, and the parent walk leads into one.
+
+The code needs an edge list, long long distances, parent integers, and a vector for the answer. Time is O of n times m and memory is O of n plus m. Test a negative self-loop, a disconnected negative cycle, parallel edges, and a graph with cycles whose total weight is zero or positive. Also validate the printed edges instead of expecting one specific cycle, because several answers may be correct.

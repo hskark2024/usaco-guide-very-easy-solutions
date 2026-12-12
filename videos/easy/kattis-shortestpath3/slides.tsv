@@ -1,0 +1,8 @@
+Shortest Path 3	One fixed source	Negative edge weights	Three kinds of answers
+Classify each target	Finite shortest distance	Impossible if unreachable	Negative Infinity if unbounded
+Bellman-Ford	Start source at zero	Relax every edge	n minus one passes settle finite paths
+Extra relaxation	A later improvement repeats a vertex	The repeated part is a reachable negative cycle
+Flood forward	Queue every still-relaxed destination	BFS along outgoing edges	Mark all downstream targets
+Sample	Cycle one to two to one costs negative one	Node three stays at distance two	Node four is impossible
+C++ structure	Flat edges for relaxation	Adjacency list for BFS	long long distances
+Complexity and checks	O of n times m	Ignore unreachable cycles	Print a blank line per case

@@ -197,6 +197,9 @@ The official statements remain at their original judge links. These notes intent
 | `usaco-697` | USACO Platinum | [Building a Tall Barn](problems/usaco-697/README.md) | [Marginal Gains, Lagrangian Relaxation, Binary Search] | [C++](solutions/usaco-697.cpp) | [Package](videos/easy/usaco-697/README.md) |
 | `cses-2132` | CSES | [Increasing Array II](problems/cses-2132/README.md) | [Slope Trick, Convex DP, Priority Queue] | [C++](solutions/cses-2132.cpp) | [Package](videos/easy/cses-2132/README.md) |
 | `cf-866D` | Codeforces | [Buy Low Sell High](problems/cf-866D/README.md) | [Greedy, Slope Trick, Priority Queue] | [C++](solutions/cf-866D.cpp) | [Package](videos/easy/cf-866D/README.md) |
+| `kattis-shortestpath3` | Kattis | [Single Source Shortest Path, Negative Weights](problems/kattis-shortestpath3/README.md) | [Bellman-Ford, Negative Cycles, BFS] | [C++](solutions/kattis-shortestpath3.cpp) | [Package](videos/easy/kattis-shortestpath3/README.md) |
+| `cses-1197` | CSES | [Cycle Finding](problems/cses-1197/README.md) | [Bellman-Ford, Negative Cycle Reconstruction] | [C++](solutions/cses-1197.cpp) | [Package](videos/easy/cses-1197/README.md) |
+| `kattis-allpairspath` | Kattis | [All Pairs Shortest Path](problems/kattis-allpairspath/README.md) | [Floyd-Warshall, Negative Cycles, APSP] | [C++](solutions/kattis-allpairspath.cpp) | [Package](videos/easy/kattis-allpairspath/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

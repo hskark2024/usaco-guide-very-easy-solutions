@@ -1,0 +1,10 @@
+Learn Floyd-Warshall, negative diagonal gateways, and exact finite/Impossible/-Infinity query classification with a heavily commented C++17 solution.
+
+Official problem: https://open.kattis.com/problems/allpairspath
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/kattis-allpairspath.cpp
+
+Topics: Floyd-Warshall, all-pairs shortest paths, negative cycles, dynamic programming, C++17
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Suggested privacy: Private
+Suggested audience: Not made for kids

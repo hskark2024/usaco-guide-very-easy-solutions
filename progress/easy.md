@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-11 (the live Guide source, ordering, and selected module data were checked directly)
+- Last listing check: 2026-12-12 (the live Guide source, ordering, and selected module data were checked directly)
 - Listing snapshot: USACO Guide source commit [`fb45a39`](https://github.com/cpinitiative/usaco-guide/commit/fb45a391afa7f3fc94a4e760c4c92e342fa228ee)
-- Completed Easy solutions: 178
-- Complete video packages: 178
+- Completed Easy solutions: 181
+- Complete video packages: 181
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -189,6 +189,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `usaco-697` | Building a Tall Barn | complete | complete | complete | generated locally; excluded from Git |
 | `cses-2132` | Increasing Array II | complete | complete | complete | generated locally; excluded from Git |
 | `cf-866D` | Buy Low Sell High | complete | complete | complete | generated locally; excluded from Git |
+| `kattis-shortestpath3` | SSSP Negative | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1197` | (Negative) Cycle Finding | complete | complete | complete | generated locally; excluded from Git |
+| `kattis-allpairspath` | APSP (with negative weights) | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-12
+
+- New entries: `kattis-shortestpath3` SSSP Negative, `cses-1197` Cycle Finding, and `kattis-allpairspath` APSP with negative weights.
+- The live USACO Guide source remains at commit `fb45a39`; a recursive scan finds 427 unique Easy IDs, and all three entries remain labeled Easy in Shortest Paths with Negative Edge Weights.
+- The solutions use Bellman-Ford with forward negative-cycle propagation, Bellman-Ford parent reconstruction from a conceptual super-source, and Floyd-Warshall with negative-diagonal reachability marking.
+- All 212 C++ solutions compiled with C++17, optimization, and warnings enabled. All 216 smoke cases and all 178 independent verifier groups passed.
+- Verification includes independent Floyd-Warshall and per-source Bellman-Ford oracles, output-cycle validation, official samples, disconnected and downstream negative cycles, parallel edges, and maximum `n`/`m` cases for all three judges.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 160.0 seconds (`kattis-shortestpath3`), 155.4 seconds (`cses-1197`), and 156.7 seconds (`kattis-allpairspath`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, privacy `Private`, and audience `Not made for kids`.
+- Easy Shortest Paths with Negative Edge Weights is complete. The next module is Eulerian Tours, beginning with `cses-1692`, `cses-1691`, and `cses-1693`; overall Easy remains in progress.
 
 ## Batch verification — 2026-12-11
 

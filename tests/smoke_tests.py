@@ -6,6 +6,17 @@ root = Path(__file__).resolve().parents[1]
 build = root / "tests" / "build"
 
 tests = {
+    "kattis-shortestpath3": (
+        "5 4 3 0\n0 1 999\n1 2 -2\n2 1 1\n0 3 2\n1\n3\n4\n"
+        "2 1 1 0\n0 1 -100\n1\n0 0 0 0\n",
+        "-Infinity\n2\nImpossible\n\n-100\n\n",
+    ),
+    "cses-1197": ("3 2\n1 2 -3\n2 3 4\n", "NO\n"),
+    "kattis-allpairspath": (
+        "4 3 4\n0 1 2\n1 2 2\n3 3 1\n0 2\n1 2\n3 0\n3 3\n"
+        "2 1 2\n0 1 100\n0 1\n1 0\n0 0 0\n",
+        "4\n2\nImpossible\n0\n\n100\nImpossible\n\n",
+    ),
     "cses-2132": ("5\n3 8 5 6 5\n", "4\n"),
     "cf-866D": ("9\n10 5 4 7 9 12 6 2 10\n", "20\n"),
     "noisg-19-feast": ("6 2\n1 2 3 -10 5 6\n", "17\n"),

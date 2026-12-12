@@ -1,0 +1,8 @@
+Cycle Finding	Does any negative directed cycle exist?	Print one valid cycle	The cycle may be disconnected
+Reach every component	Set every distance to zero	Equivalent to a fake super-source
+Bellman-Ford test	Relax all edges n times	An update on pass n proves a negative cycle
+Parent chain	Save the predecessor of every update	The last update may have a tail before the loop
+Enter the loop	Follow parents n times	Only n vertices exist	Now we must be inside a cycle
+Print directed order	Collect until the start repeats	Parents point backward	Reverse the vector
+Correctness	No last-pass update means no negative cycle	Strict repeated improvement forces negative weight
+C++ and complexity	Edge list plus parent array	O of n times m	Use long long
