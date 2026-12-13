@@ -1,0 +1,8 @@
+Teleporters Path	Start at level 1 and finish at level n	Use every directed edge exactly once	CSES 1693
+Middle degrees	Every arrival needs a departure	in-degree equals out-degree
+Fixed endpoints	Level 1 has one extra outgoing	Level n has one extra incoming
+Connectivity trap	A separate balanced cycle passes degree checks	We still must prove every edge was used
+Directed Hierholzer	Push unused outgoing destinations	Append a level only when exhausted
+Reverse order	Backtracking splices cycles automatically	Reverse the recorded levels once
+Final certificate	Exactly m+1 levels	First is 1 and last is n
+Complexity and checks	O(n+m) time and space	Validate the exact directed edge multiset

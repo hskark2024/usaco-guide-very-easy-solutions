@@ -1,0 +1,19 @@
+Today we will solve CSES Mail Delivery. We have an undirected city map. The post office is crossing one, and we need a route that starts there, uses every street exactly once, and returns there. If that route does not exist, we print impossible.
+
+This is an Euler circuit problem. First ask what must be true at each crossing. Every time the mail carrier enters along one street, the carrier must leave along a different unused street. Those streets come in pairs. Even the post office has one departure paired with the final arrival. Therefore every crossing needs even degree.
+
+Even degrees are necessary, but they are not enough by themselves. Imagine one triangle around the post office and a separate triangle elsewhere. Every vertex has degree two, but no single route from crossing one can reach both groups. We must also make sure every street is in the connected component of crossing one.
+
+Hierholzer's algorithm constructs the circuit. Start a stack with crossing one. If the top crossing has an unused street, mark that street used and push its other endpoint. If it has no unused street, pop the crossing and append it to the answer.
+
+Why do we append only when stuck? The route we have walked may contain a smaller closed loop while some earlier crossing still has unused streets. Backtracking finishes that loop first. Later, the earlier crossing continues through more streets, which automatically splices the loops together. The recorded answer is backward, so reverse it once at the end.
+
+An undirected edge appears in both endpoint adjacency lists. A simple visited flag per adjacency entry would be wrong because the same street could look unused from its other end. Give every street one ID, store that ID at both endpoints, and use one shared used array. Then the street can be consumed exactly once.
+
+We also keep an adjacency pointer for every crossing. It skips past edge IDs that were already used from the other endpoint. Each list entry is skipped at most once, so the total running time stays linear instead of repeatedly scanning old edges.
+
+After Hierholzer, the answer must contain m plus one crossings. That means it represents exactly m street steps. If it is shorter, an even-degree component was disconnected from the post office, so print impossible. Otherwise reverse and print the route.
+
+For a triangle with streets one-two, two-three, and three-one, every degree is two. Starting from one, the algorithm can print one, two, three, one. For a path one-two-three, vertices one and three have odd degree, so a closed route is impossible.
+
+The complexity is O of n plus m time and memory. Test odd degrees, disconnected cycles, one large connected Euler graph, and multiple choices of valid route. When checking an answer, do not compare to one expected sequence. Instead, verify that it starts and ends at one and that its undirected steps match the input street set exactly.

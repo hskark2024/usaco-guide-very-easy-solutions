@@ -1,0 +1,19 @@
+Today we will solve CSES Teleporters Path. We start at level one, must use every directed teleporter exactly once, and must finish at level n. We either print such a route or print impossible.
+
+This is a directed Euler path with fixed endpoints. At any middle level, each time we arrive through one teleporter, we need another teleporter to leave. Therefore its in-degree and out-degree must be equal.
+
+The start is different. We leave level one one more time than we enter it, so out-degree of one must equal in-degree plus one. At the finish, we arrive one extra time, so in-degree of level n must equal out-degree plus one.
+
+These degree equations are required, but they do not prove all edges are connected to our route. There could be a perfectly balanced directed cycle in a separate component. We will catch that after constructing the path.
+
+Use Hierholzer's algorithm. Keep a stack starting with level one. If the top level has another outgoing teleporter, consume it and push its destination. If no outgoing edge remains, pop that level into the answer.
+
+Appending while stuck may feel backward. Suppose our current walk reaches a cycle before the final level. Hierholzer finishes and records that cycle during backtracking. When it returns to an earlier level with another unused edge, it continues and automatically splices the cycle into the larger path. This creates the answer in reverse order, so we reverse once.
+
+For directed edges, each teleporter appears in exactly one outgoing adjacency list. That means an integer pointer per level is enough to mark edges used. Each pointer only moves forward. We do not need edge IDs for this problem because we never see the same directed edge from two endpoints.
+
+After reversing, confirm three things. The path has m plus one levels, it starts at one, and it ends at n. The length proves that all m teleporters were included. A disconnected directed cycle would make the path shorter and cause impossible.
+
+Consider edges one to two, two to three, and three to four. The degrees match a path from one to four, and the answer is one, two, three, four. Now add a separate cycle five to six and six to five. All vertices in that cycle are balanced, but it cannot be reached from one, so the length check rejects it.
+
+The algorithm takes O of n plus m time and memory. Iterative stacks avoid recursion problems at two hundred thousand edges. Testing should use a brute-force edge ordering oracle on small graphs, because many valid routes may exist. For a printed answer, check the fixed endpoints and compare every directed step against the input edge set exactly once.

@@ -1,0 +1,8 @@
+De Bruijn Sequence	Shortest bit string containing every length-n pattern	CSES 1692
+Minimum length	There are 2^n required windows	A length-L string has L-n+1 windows	Lower bound: 2^n+n-1
+Suffix graph	Nodes are n-1 recent bits	Append 0 or 1 to make an edge	Shift to the new suffix
+Edges are patterns	Prefix plus edge bit forms one n-bit string	Every pattern maps to exactly one edge
+Euler circuit	Every node has two edges in and two out	Hierholzer uses every edge once
+Iterative walk	Push destinations while edges remain	Record edge labels while backtracking
+Build the string	Reverse recorded labels	Prefix n-1 zeroes	Every window appears exactly once
+Complexity and checks	O(2^n) time and space	Check length, binary alphabet, and all windows

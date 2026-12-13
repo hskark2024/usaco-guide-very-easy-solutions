@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-12 (the live Guide source, ordering, and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`fb45a39`](https://github.com/cpinitiative/usaco-guide/commit/fb45a391afa7f3fc94a4e760c4c92e342fa228ee)
-- Completed Easy solutions: 181
-- Complete video packages: 181
+- Last listing check: 2026-12-13 (the live Guide source, ordering, and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`960fec0`](https://github.com/cpinitiative/usaco-guide/commit/960fec0b34ea020305742de652108b42ca810a74)
+- Completed Easy solutions: 184
+- Complete video packages: 184
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -192,6 +192,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `kattis-shortestpath3` | SSSP Negative | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1197` | (Negative) Cycle Finding | complete | complete | complete | generated locally; excluded from Git |
 | `kattis-allpairspath` | APSP (with negative weights) | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1692` | De Bruijn Sequence | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1691` | Mail Delivery (Undirected) | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1693` | Teleporters (Directed) | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-13
+
+- New entries: `cses-1692` De Bruijn Sequence, `cses-1691` Mail Delivery, and `cses-1693` Teleporters Path.
+- The live USACO Guide source is at commit `960fec0`; a recursive scan finds 427 unique Easy IDs, and all three entries remain labeled Easy in Eulerian Tours.
+- De Bruijn Sequence treats each binary length-`n` pattern as an edge between suffix states. Mail Delivery and Teleporters Path use iterative undirected and directed Hierholzer traversals with their exact degree conditions and final connectivity certificates.
+- All 215 C++ solutions compiled with C++17, optimization, and warnings enabled. All 219 smoke cases and all 181 independent verifier groups passed.
+- Verification covers every `n` through `15` for De Bruijn windows, brute-force or independent existence checks on randomized graphs, exact output-edge validation, disconnected balanced components, and maximum `n=100000`, `m=200000` cases.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 165.7 seconds (`cses-1692`), 180.2 seconds (`cses-1691`), and 160.5 seconds (`cses-1693`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, privacy `Private`, and audience `Not made for kids`.
+- Eulerian Tours remains in progress. Its next Easy entries are `baltic-14-postmen` 2014 - Postmen and `cf-508D` Tanya and Password; overall Easy remains in progress.
 
 ## Batch verification — 2026-12-12
 

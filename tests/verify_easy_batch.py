@@ -8299,6 +8299,144 @@ def verify_all_pairs_path() -> None:
     assert run("kattis-allpairspath", input_text).strip() == str(node_count - 1)
 
 
+def verify_de_bruijn_sequence() -> None:
+    for substring_length in range(1, 16):
+        sequence = run("cses-1692", f"{substring_length}\n").strip()
+        expected_window_count = 1 << substring_length
+
+        # A minimum string containing K length-n windows has K+n-1 symbols.
+        assert len(sequence) == expected_window_count + substring_length - 1
+        assert set(sequence) <= {"0", "1"}
+
+        windows = {
+            sequence[start : start + substring_length]
+            for start in range(expected_window_count)
+        }
+        assert len(windows) == expected_window_count
+
+
+def verify_mail_delivery() -> None:
+    def route_exists(node_count, edges):
+        degree = [0] * (node_count + 1)
+        adjacency = [[] for _ in range(node_count + 1)]
+        for first, second in edges:
+            degree[first] += 1
+            degree[second] += 1
+            adjacency[first].append(second)
+            adjacency[second].append(first)
+        if any(value % 2 for value in degree):
+            return False
+
+        reached = {1}
+        queue = deque([1])
+        while queue:
+            node = queue.popleft()
+            for neighbor in adjacency[node]:
+                if neighbor not in reached:
+                    reached.add(neighbor)
+                    queue.append(neighbor)
+        return all(degree[node] == 0 or node in reached for node in range(1, node_count + 1))
+
+    def check_case(node_count, edges):
+        input_text = (
+            f"{node_count} {len(edges)}\n"
+            + "".join(f"{first} {second}\n" for first, second in edges)
+        )
+        tokens = run("cses-1691", input_text).split()
+        exists = route_exists(node_count, edges)
+        if tokens == ["IMPOSSIBLE"]:
+            assert not exists, edges
+            return
+
+        assert exists, edges
+        route = list(map(int, tokens))
+        assert len(route) == len(edges) + 1
+        assert route[0] == route[-1] == 1
+        actual_edges = Counter(
+            tuple(sorted((first, second)))
+            for first, second in zip(route, route[1:])
+        )
+        expected_edges = Counter(tuple(sorted(edge)) for edge in edges)
+        assert actual_edges == expected_edges
+
+    check_case(3, [(1, 2), (2, 3), (3, 1)])
+    check_case(6, [(1, 2), (2, 3), (3, 1), (4, 5), (5, 6), (6, 4)])
+    check_case(3, [(1, 2), (2, 3)])
+
+    for _ in range(220):
+        node_count = RNG.randint(2, 8)
+        possible_edges = list(combinations(range(1, node_count + 1), 2))
+        edges = [edge for edge in possible_edges if RNG.random() < 0.32]
+        if not edges:
+            edges = [RNG.choice(possible_edges)]
+        check_case(node_count, edges)
+
+    # Maximum constraints: two circulant rings give every vertex degree four.
+    node_count = 100_000
+    edges = []
+    for offset in (1, 2):
+        edges.extend(
+            (node, (node - 1 + offset) % node_count + 1)
+            for node in range(1, node_count + 1)
+        )
+    check_case(node_count, edges)
+
+
+def verify_teleporters_path() -> None:
+    def brute_exists(node_count, edges):
+        all_used = (1 << len(edges)) - 1
+
+        @lru_cache(maxsize=None)
+        def search(level, used_mask):
+            if used_mask == all_used:
+                return level == node_count
+            for edge_index, (first, second) in enumerate(edges):
+                if first == level and not used_mask & (1 << edge_index):
+                    if search(second, used_mask | (1 << edge_index)):
+                        return True
+            return False
+
+        return search(1, 0)
+
+    def check_case(node_count, edges, expected_exists=None):
+        input_text = (
+            f"{node_count} {len(edges)}\n"
+            + "".join(f"{first} {second}\n" for first, second in edges)
+        )
+        tokens = run("cses-1693", input_text).split()
+        exists = brute_exists(node_count, edges) if expected_exists is None else expected_exists
+        if tokens == ["IMPOSSIBLE"]:
+            assert not exists, edges
+            return
+
+        assert exists, edges
+        route = list(map(int, tokens))
+        assert len(route) == len(edges) + 1
+        assert route[0] == 1 and route[-1] == node_count
+        assert Counter(zip(route, route[1:])) == Counter(edges)
+
+    check_case(4, [(1, 2), (2, 3), (3, 4)])
+    check_case(4, [(1, 2), (2, 3), (3, 2), (2, 4)])
+    check_case(6, [(1, 2), (2, 6), (3, 4), (4, 3)])
+
+    for _ in range(220):
+        node_count = RNG.randint(2, 6)
+        possible_edges = list(product(range(1, node_count + 1), repeat=2))
+        edge_count = RNG.randint(1, min(8, len(possible_edges)))
+        edges = RNG.sample(possible_edges, edge_count)
+        check_case(node_count, edges)
+
+    # Maximum constraints: a 1-to-n path plus balanced two-edge detours and a
+    # self-loop.  All ordered pairs are distinct and the total is 200,000.
+    node_count = 100_000
+    edges = [(node, node + 1) for node in range(1, node_count)]
+    edges.extend((node, node + 2) for node in range(1, 50_001))
+    edges.extend((node + 2, node) for node in range(1, 50_001))
+    edges.append((1, 1))
+    assert len(edges) == 200_000
+    check_case(node_count, edges, expected_exists=True)
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -8479,6 +8617,9 @@ if __name__ == "__main__":
         verify_shortest_path_three,
         verify_cycle_finding,
         verify_all_pairs_path,
+        verify_de_bruijn_sequence,
+        verify_mail_delivery,
+        verify_teleporters_path,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

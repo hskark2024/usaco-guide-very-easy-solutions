@@ -1,0 +1,8 @@
+Mail Delivery	Start and finish at crossing 1	Use every undirected street exactly once	CSES 1691
+Euler condition	Each arrival pairs with a departure	Every degree must be even
+Connectivity matters	Two separate cycles can both have even degrees	The post office must reach every street
+Edge IDs	Each street appears in two adjacency lists	One shared used flag prevents double use
+Hierholzer walk	Take unused streets from the stack top	Backtrack only when no edge remains
+Splice cycles	Backtracking finishes local loops	The final route is recorded backward
+Final certificate	Reverse the route	Exactly m+1 vertices proves every street was used
+Complexity and checks	O(n+m) time and space	Validate endpoints and the undirected edge multiset

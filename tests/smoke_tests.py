@@ -6,6 +6,9 @@ root = Path(__file__).resolve().parents[1]
 build = root / "tests" / "build"
 
 tests = {
+    "cses-1692": ("1\n", "01\n"),
+    "cses-1691": ("3 3\n1 2\n2 3\n3 1\n", "1 2 3 1 \n"),
+    "cses-1693": ("3 2\n1 2\n2 3\n", "1 2 3 \n"),
     "kattis-shortestpath3": (
         "5 4 3 0\n0 1 999\n1 2 -2\n2 1 1\n0 3 2\n1\n3\n4\n"
         "2 1 1 0\n0 1 -100\n1\n0 0 0 0\n",

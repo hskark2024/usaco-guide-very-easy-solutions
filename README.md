@@ -200,6 +200,9 @@ The official statements remain at their original judge links. These notes intent
 | `kattis-shortestpath3` | Kattis | [Single Source Shortest Path, Negative Weights](problems/kattis-shortestpath3/README.md) | [Bellman-Ford, Negative Cycles, BFS] | [C++](solutions/kattis-shortestpath3.cpp) | [Package](videos/easy/kattis-shortestpath3/README.md) |
 | `cses-1197` | CSES | [Cycle Finding](problems/cses-1197/README.md) | [Bellman-Ford, Negative Cycle Reconstruction] | [C++](solutions/cses-1197.cpp) | [Package](videos/easy/cses-1197/README.md) |
 | `kattis-allpairspath` | Kattis | [All Pairs Shortest Path](problems/kattis-allpairspath/README.md) | [Floyd-Warshall, Negative Cycles, APSP] | [C++](solutions/kattis-allpairspath.cpp) | [Package](videos/easy/kattis-allpairspath/README.md) |
+| `cses-1692` | CSES | [De Bruijn Sequence](problems/cses-1692/README.md) | [Euler Circuit, De Bruijn Graph, Construction] | [C++](solutions/cses-1692.cpp) | [Package](videos/easy/cses-1692/README.md) |
+| `cses-1691` | CSES | [Mail Delivery](problems/cses-1691/README.md) | [Euler Circuit, Hierholzer, Undirected Graphs] | [C++](solutions/cses-1691.cpp) | [Package](videos/easy/cses-1691/README.md) |
+| `cses-1693` | CSES | [Teleporters Path](problems/cses-1693/README.md) | [Euler Path, Hierholzer, Directed Graphs] | [C++](solutions/cses-1693.cpp) | [Package](videos/easy/cses-1693/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

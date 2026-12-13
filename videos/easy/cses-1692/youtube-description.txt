@@ -1,0 +1,10 @@
+Construct a minimum-length binary De Bruijn sequence using an implicit suffix graph and iterative Hierholzer in heavily commented C++17.
+
+Official problem: https://cses.fi/problemset/task/1692
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-1692.cpp
+
+Topics: Euler circuit, Hierholzer, De Bruijn sequence, graph construction, C++17
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Suggested privacy: Private
+Suggested audience: Not made for kids

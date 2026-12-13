@@ -1,0 +1,19 @@
+Today we will build a De Bruijn sequence for the CSES problem. The goal is a shortest bit string containing every possible length n bit pattern as a consecutive window. For n equals two, zero zero one one zero works: its four windows are zero zero, zero one, one one, and one zero.
+
+There are two to the n possible patterns. A string of length L has L minus n plus one windows, so even the best answer needs at least two to the n plus n minus one characters. We need a construction that reaches that exact lower bound.
+
+Here is the graph idea. Make one node for every bit string of length n minus one. A node remembers the recent suffix. From each node, we may append zero or append one. After appending, discard the oldest bit, and the remaining n minus one bits name the next node.
+
+Each directed edge represents one full length n pattern. Its first n minus one bits are the starting node, and its last bit is the edge label. Different patterns give different edges, so using every edge exactly once means using every required window exactly once.
+
+Every node has two outgoing edges, one for zero and one for one. It also has two incoming edges. The graph is connected enough to reach every suffix from the all-zero suffix. Those are exactly the conditions that give us an Euler circuit.
+
+We find that circuit with Hierholzer's algorithm. Keep a stack starting at node zero. Each node has a counter saying whether its zero edge and one edge have been used. If an unused edge remains, take it and push the next suffix. If no edge remains, pop the node and record the bit of the edge that brought us there.
+
+Bits are recorded while backtracking, so they appear backward. Reverse them at the end. Then print n minus one initial zeroes, which spell the starting suffix, followed by the edge labels in Euler order.
+
+For n equals three, think about node zero one. Appending zero makes pattern zero one zero and moves to node one zero. Appending one makes zero one one and moves to one one. When our Euler circuit uses both edges, both patterns appear as windows in the final answer.
+
+The n equals one case also works. There is one empty suffix state and two loop edges labeled zero and one, producing zero one. At the maximum n of fifteen, the output has only thirty-two thousand seven hundred eighty-two characters.
+
+The time and memory are both O of two to the n, which matches the size of the required output. In the code, the graph stays implicit: shifting a node left, masking old bits, and adding the chosen bit computes the destination. Test the answer by checking its length and collecting all length n windows into a set. The set must contain exactly two to the n patterns.
