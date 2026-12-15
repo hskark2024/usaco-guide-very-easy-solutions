@@ -1,0 +1,8 @@
+Tanya and Password	Given n three-character fragments	Rebuild any length n+2 string	Duplicates must be used exactly
+Choose graph states	Each two-character string is a vertex	Fragment xyz is edge xy -> yz	Overlap is built into the edge endpoints
+Euler trail equivalence	Order every fragment exactly once	Consecutive edges share a pair	This is a directed Euler trail
+Degree rules	Middle states: in = out	Start may have out = in + 1	End may have in = out + 1
+Iterative Hierholzer	Push destinations while edges remain	Backtrack stuck states into reverse route	Keep duplicate edges separately
+Catch disconnected edges	Degree checks can still pass	A trail of n edges has n+1 states	Shorter route means NO
+Reconstruct password	Write the first pair	Append each next pair's last character	Route edges equal all length-three windows
+Complexity and testing	Only 62^2 possible states	O(n + 62^2) time and space	Brute force small cases; stress n=200000

@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-13 (the live Guide source, ordering, and selected module data were checked directly)
+- Last listing check: 2026-12-14 (the live Guide source, ordering, and selected module data were checked directly)
 - Listing snapshot: USACO Guide source commit [`960fec0`](https://github.com/cpinitiative/usaco-guide/commit/960fec0b34ea020305742de652108b42ca810a74)
-- Completed Easy solutions: 184
-- Complete video packages: 184
+- Completed Easy solutions: 186
+- Complete video packages: 186
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -195,6 +195,20 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cses-1692` | De Bruijn Sequence | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1691` | Mail Delivery (Undirected) | complete | complete | complete | generated locally; excluded from Git |
 | `cses-1693` | Teleporters (Directed) | complete | complete | complete | generated locally; excluded from Git |
+| `baltic-14-postmen` | 2014 - Postmen | complete | complete | complete | generated locally; excluded from Git |
+| `cf-508D` | Tanya and Password | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-14
+
+- New entries: `baltic-14-postmen` 2014 - Postmen and `cf-508D` Tanya and Password.
+- The live USACO Guide source remains at commit `960fec0`; the unchanged recursive snapshot contains 427 unique Easy IDs, and both entries remain labeled Easy in Eulerian Tours.
+- Postmen builds one undirected Euler circuit and cuts repeated-vertex suffixes into simple edge-disjoint cycles. Tanya and Password models three-character fragments as directed edges between overlapping two-character states and reconstructs a directed Euler trail.
+- All 217 C++ solutions compiled with C++17, optimization, and warnings enabled. All 221 smoke cases and all 183 independent verifier groups passed.
+- Verification checks complete output edge/window multisets, vertex-simple Postmen tours, memoized brute-force fragment ordering, randomized graphs and passwords, disconnected balanced cases, duplicates, mixed character classes, and maximum `n=m=500000` / `n=200000` inputs.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 170.3 seconds (`baltic-14-postmen`) and 170.8 seconds (`cf-508D`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, privacy `Private`, and audience `Not made for kids`.
+- Easy Eulerian Tours is complete. The next module is Biconnected Components, beginning with `ys-TwoEdgeConnectedComponents`, `ceoi-17-OneWayStreets`, and `cses-2177`; overall Easy remains in progress.
 
 ## Batch verification — 2026-12-13
 

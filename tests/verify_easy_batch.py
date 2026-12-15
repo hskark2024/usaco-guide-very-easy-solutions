@@ -8437,6 +8437,151 @@ def verify_teleporters_path() -> None:
     check_case(node_count, edges, expected_exists=True)
 
 
+def verify_postmen() -> None:
+    def check_case(node_count, edges):
+        input_text = (
+            f"{node_count} {len(edges)}\n"
+            + "".join(f"{first} {second}\n" for first, second in edges)
+        )
+        lines = [line for line in run("baltic-14-postmen", input_text).splitlines() if line]
+        assert lines
+
+        covered_edges = Counter()
+        for line in lines:
+            cycle = list(map(int, line.split()))
+            # The graph is simple, so a legal cycle has at least three distinct
+            # junctions.  Its start is implicit after the final printed vertex.
+            assert len(cycle) >= 3
+            assert len(cycle) == len(set(cycle))
+            assert all(1 <= junction <= node_count for junction in cycle)
+            closed_cycle = cycle + [cycle[0]]
+            covered_edges.update(
+                tuple(sorted((first, second)))
+                for first, second in zip(closed_cycle, closed_cycle[1:])
+            )
+
+        expected_edges = Counter(tuple(sorted(edge)) for edge in edges)
+        assert covered_edges == expected_edges
+
+    check_case(3, [(1, 2), (2, 3), (3, 1)])
+    check_case(
+        5,
+        [(1, 2), (2, 3), (3, 1), (1, 4), (4, 5), (5, 1)],
+    )
+    check_case(
+        6,
+        [
+            (1, 2), (2, 3), (3, 1),
+            (1, 4), (4, 5), (5, 1),
+            (2, 5), (5, 6), (6, 2),
+        ],
+    )
+
+    # Start with a random Hamiltonian cycle, then add edge-disjoint random
+    # cycles.  Every addition contributes degree two at its chosen vertices,
+    # so the resulting connected simple graph always satisfies the promise.
+    for _ in range(220):
+        node_count = RNG.randint(3, 9)
+        order = list(range(1, node_count + 1))
+        RNG.shuffle(order)
+        edges = []
+        used_edges = set()
+
+        def add_cycle(cycle):
+            candidate = [
+                tuple(sorted((cycle[index], cycle[(index + 1) % len(cycle)])))
+                for index in range(len(cycle))
+            ]
+            if len(set(candidate)) != len(candidate):
+                return False
+            if any(edge in used_edges for edge in candidate):
+                return False
+            used_edges.update(candidate)
+            edges.extend(candidate)
+            return True
+
+        assert add_cycle(order)
+        for _ in range(20):
+            cycle_length = RNG.randint(3, node_count)
+            candidate = RNG.sample(range(1, node_count + 1), cycle_length)
+            add_cycle(candidate)
+        RNG.shuffle(edges)
+        check_case(node_count, edges)
+
+    # Maximum constraints: one simple cycle through all 500,000 junctions.
+    node_count = 500_000
+    edges = [(node, node + 1) for node in range(1, node_count)]
+    edges.append((node_count, 1))
+    check_case(node_count, edges)
+
+
+def verify_tanya_and_password() -> None:
+    def brute_exists(fragments):
+        all_used = (1 << len(fragments)) - 1
+
+        @lru_cache(maxsize=None)
+        def search(used_mask, required_prefix):
+            if used_mask == all_used:
+                return True
+            for index, fragment in enumerate(fragments):
+                if used_mask & (1 << index):
+                    continue
+                if required_prefix and fragment[:2] != required_prefix:
+                    continue
+                if search(used_mask | (1 << index), fragment[1:]):
+                    return True
+            return False
+
+        return search(0, "")
+
+    def check_case(fragments, expected_exists=None):
+        input_text = str(len(fragments)) + "\n" + "\n".join(fragments) + "\n"
+        tokens = run("cf-508D", input_text).split()
+        exists = brute_exists(fragments) if expected_exists is None else expected_exists
+        assert tokens
+        if tokens == ["NO"]:
+            assert not exists, fragments
+            return
+
+        assert exists, fragments
+        assert len(tokens) == 2 and tokens[0] == "YES"
+        password = tokens[1]
+        assert len(password) == len(fragments) + 2
+        actual_fragments = Counter(
+            password[index : index + 3]
+            for index in range(len(fragments))
+        )
+        assert actual_fragments == Counter(fragments)
+
+    check_case(["aba", "bac", "aca"])
+    check_case(["aaa"] * 7)
+    check_case(["aaa", "bbb"])
+    check_case(["abA", "bA0", "A0z", "0za"])
+
+    alphabet = "ab0A"
+    for _ in range(180):
+        # Shuffled windows from a literal password guarantee a positive case.
+        password = "".join(
+            RNG.choice(alphabet) for _ in range(RNG.randint(3, 10))
+        )
+        fragments = [
+            password[index : index + 3]
+            for index in range(len(password) - 2)
+        ]
+        RNG.shuffle(fragments)
+        check_case(fragments, expected_exists=True)
+
+    all_fragments = ["".join(chars) for chars in product("ab0", repeat=3)]
+    for _ in range(220):
+        fragments = [
+            RNG.choice(all_fragments) for _ in range(RNG.randint(1, 8))
+        ]
+        check_case(fragments)
+
+    # Maximum constraints and maximum duplicate multiplicity.
+    check_case(["aaa"] * 200_000, expected_exists=True)
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -8620,6 +8765,8 @@ if __name__ == "__main__":
         verify_de_bruijn_sequence,
         verify_mail_delivery,
         verify_teleporters_path,
+        verify_postmen,
+        verify_tanya_and_password,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

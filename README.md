@@ -203,6 +203,8 @@ The official statements remain at their original judge links. These notes intent
 | `cses-1692` | CSES | [De Bruijn Sequence](problems/cses-1692/README.md) | [Euler Circuit, De Bruijn Graph, Construction] | [C++](solutions/cses-1692.cpp) | [Package](videos/easy/cses-1692/README.md) |
 | `cses-1691` | CSES | [Mail Delivery](problems/cses-1691/README.md) | [Euler Circuit, Hierholzer, Undirected Graphs] | [C++](solutions/cses-1691.cpp) | [Package](videos/easy/cses-1691/README.md) |
 | `cses-1693` | CSES | [Teleporters Path](problems/cses-1693/README.md) | [Euler Path, Hierholzer, Directed Graphs] | [C++](solutions/cses-1693.cpp) | [Package](videos/easy/cses-1693/README.md) |
+| `baltic-14-postmen` | Baltic OI / OJ.uz | [2014 - Postmen](problems/baltic-14-postmen/README.md) | [Euler Circuit, Cycle Decomposition, Hierholzer] | [C++](solutions/baltic-14-postmen.cpp) | [Package](videos/easy/baltic-14-postmen/README.md) |
+| `cf-508D` | Codeforces | [Tanya and Password](problems/cf-508D/README.md) | [Euler Path, Strings, Hierholzer] | [C++](solutions/cf-508D.cpp) | [Package](videos/easy/cf-508D/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

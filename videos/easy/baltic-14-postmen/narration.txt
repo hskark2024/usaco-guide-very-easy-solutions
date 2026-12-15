@@ -1,0 +1,17 @@
+Today we will solve BOI 2014 Postmen. We have a connected street network. Every street must belong to exactly one closed delivery tour, and one tour may not visit the same junction twice. The input promises that a solution exists.
+
+Start with the Euler clue. Every time a closed tour enters a junction, it also leaves on another street. So its incident streets are paired. Across all tours, every junction has even degree.
+
+That means we can first ignore the no-repeated-junction rule and join every street into one Euler circuit. We use iterative Hierholzer. Store every undirected street twice, once at each endpoint, but give both copies the same edge ID. Starting at junction one, follow unused streets. When the current junction has no unused street, pop it into a reverse answer. Reversing that answer gives a circuit that uses every street exactly once.
+
+But this Euler circuit can revisit a junction, so it is not automatically one senior-compatible tour. The neat second step cuts it into simple cycles.
+
+Scan the circuit from left to right. Keep an active path containing distinct junctions, plus an array telling us where each active junction sits. If the next junction is new, append it. If it already appears at position p, then the path suffix from p to the end, together with the new closing edge, is a cycle. Because every vertex in the active path was distinct, this cycle repeats no junction. Print the suffix, clear the removed vertices from the position array, and keep the repeated junction as the new endpoint.
+
+For example, scan one, two, three, one, four, five, one. The first repeated one closes the tour one, two, three. We shrink back to one. Then four and five are added, and the final one closes one, four, five.
+
+Why are no streets lost? Hierholzer placed each street exactly once in the big circuit. Every time we cut a suffix, we assign those consecutive circuit edges to one printed cycle. Assigned edges never return to the active suffix. At the end, all circuit edges have been cut exactly once.
+
+The total work is linear. Hierholzer touches every adjacency entry a constant number of times, and every vertex occurrence enters and leaves the active path once. Time is O of n plus m, and memory is also O of n plus m.
+
+In C plus plus, avoid recursive depth at the five-hundred-thousand edge limit. Use explicit vectors as stacks, shared edge IDs, and a position array initialized to minus one. Our tests close every printed line implicitly, verify distinct vertices, and compare the complete multiset of output streets with the input. That gives us a fast and fully checked cycle decomposition.

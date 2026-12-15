@@ -1,0 +1,10 @@
+Learn how to turn three-character password fragments into a directed Euler path, verify the exact degree conditions, and reconstruct a valid string with iterative Hierholzer.
+
+Official problem: https://codeforces.com/problemset/problem/508/D
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cf-508D.cpp
+
+Topics: Euler path, de Bruijn graph idea, Hierholzer's algorithm, strings, C++17.
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Suggested privacy: Private until reviewed
+Audience: Not made for kids

@@ -1,0 +1,8 @@
+BOI 2014 Postmen	Cover every street exactly once	Each route is closed	No repeated junction inside one route
+The Euler clue	Arrivals pair with departures	Every junction has even degree	The graph is connected and solvable
+Build one big circuit	Store shared undirected edge IDs	Run iterative Hierholzer	Reverse the backtracking order
+Why one circuit is not enough	An Euler circuit may revisit junctions	Postman tours must be simple cycles	We need to cut at repeats
+Cut on repetition	Active stack contains distinct vertices	position[v] locates active junctions	A repeated vertex closes one suffix cycle
+Example	Circuit: 1-2-3-1-4-5-1	Print: 1 2 3	Then print: 1 4 5
+Proof and complexity	Every cut is a simple closed tour	Every Euler edge is assigned once	O(n+m) time and space
+Implementation checks	No recursion at 500k edges	Validate output edge multiset	Test shared junctions and maximum cycle

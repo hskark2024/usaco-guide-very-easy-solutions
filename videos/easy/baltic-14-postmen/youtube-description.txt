@@ -1,0 +1,10 @@
+Learn how to solve BOI 2014 Senior Postmen with iterative Hierholzer and a linear-time method for splitting one Euler circuit into vertex-simple cycles.
+
+Official problem: https://oj.uz/problem/view/BOI14_postmen
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/baltic-14-postmen.cpp
+
+Topics: Euler circuit, Hierholzer's algorithm, cycle decomposition, graphs, C++17.
+
+Suggested playlist: USACO Guide Easy C++ Solutions
+Suggested privacy: Private until reviewed
+Audience: Not made for kids

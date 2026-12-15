@@ -1,0 +1,17 @@
+Let us solve Codeforces 508 D, Tanya and Password. We receive n three-character fragments. We need to decide whether some string of length n plus two has exactly these fragments as its consecutive windows, including every duplicate.
+
+The key is choosing what should be a graph vertex. If each whole fragment were a vertex, we would be trying to order all vertices, which looks like a much harder Hamiltonian path problem. Instead, make every two-character string a vertex.
+
+A fragment x y z becomes a directed edge from pair x y to pair y z. For example, a b a goes from a b to b a. If the next edge starts at b a, its fragment overlaps correctly. Therefore, arranging all paper fragments is exactly a directed walk that uses every edge once: an Euler trail.
+
+Now check the degree rules. In the middle of a directed trail, every arrival must match a departure, so in-degree equals out-degree. A non-circuit trail has one start with one extra outgoing edge and one end with one extra incoming edge. Every other degree difference must be zero. If this pattern fails, print no.
+
+For a circuit, begin at any state with an outgoing edge. Otherwise begin at the forced start. Run iterative Hierholzer. While the current state owns an unused edge, remove that edge and push its destination. When no edge remains, pop the state into a reverse route. Reverse at the end.
+
+Degree checks are not enough by themselves. Imagine one loop at a a and another disconnected loop at b b. Every state is balanced, but one trail cannot use both. A valid traversal of n edges contains n plus one states. If our route is shorter, some fragment was disconnected, so print no.
+
+To rebuild the password, decode both characters of the first pair. After that, append only the second character of each next pair. Consecutive pair states already overlap by one character, so each traveled edge becomes exactly one length-three window.
+
+There are 62 allowed characters: ten digits, 26 uppercase letters, and 26 lowercase letters. We map them to zero through 61. Pair a comma b becomes a times 62 plus b, so the entire graph has only 3,844 possible vertices. The adjacency lists still keep all n edges, including duplicate fragments as separate parallel edges.
+
+The algorithm takes O of n plus 62 squared time and O of n plus 62 squared memory. It is iterative, so 200,000 repeated fragments are safe. Our verifier brute-forces small fragment orders, tests invalid disconnected pieces and degree patterns, checks mixed character classes, and validates every successful answer by comparing its full multiset of three-character windows with the input.
