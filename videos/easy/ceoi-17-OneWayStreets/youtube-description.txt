@@ -1,0 +1,8 @@
+Turn bridge constraints into a forest, split every reachability request at its LCA, and combine 100,000 paths with tree-difference counters.
+
+Official problem: https://qoj.ac/contest/193/problem/789
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/ceoi-17-OneWayStreets.cpp
+
+Topics: bridges, two-edge-connected components, LCA, tree difference, binary lifting, C++17
+
+Playlist: USACO Guide Easy C++ Solutions

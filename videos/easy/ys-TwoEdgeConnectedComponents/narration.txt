@@ -1,0 +1,19 @@
+Let us solve Library Checker's Two-Edge-Connected Components problem. We receive an undirected graph, and it may have separate pieces, parallel edges, and self-loops. We must divide all vertices into maximal groups that stay connected even if any one edge is removed.
+
+The key object is a bridge. A bridge is an edge whose removal increases the number of connected pieces. Imagine two dense islands joined by one narrow hallway. That hallway is a bridge. Its endpoints cannot belong to the same two-edge-connected component, because deleting the hallway separates them.
+
+This gives us a clean two-phase plan. First find every bridge. Then pretend bridges do not exist and flood-fill the remaining graph. Every flood fill is one answer component.
+
+We find bridges with DFS entry times and low-link values. Entry of v is the time when DFS first visits v. Low of v is the earliest entry time reachable from v's DFS subtree without going back through v's parent edge.
+
+Suppose child was discovered from parent. If low of child is greater than entry of parent, the child's whole subtree has no alternate route back to the parent or above. Their tree edge is a bridge. If low of child is at most entry of parent, some back edge creates an alternate route, so the tree edge is safe.
+
+Edge IDs are extremely important. With two parallel edges between the same vertices, DFS uses one as its tree edge. The child must skip only that exact edge. The second parallel edge is a valid alternate route and proves that neither copy is a bridge. Comparing only endpoint vertices would get this wrong. Self-loops also work naturally and are never bridges.
+
+The constraints allow two hundred thousand vertices and edges. A recursive DFS could overflow the call stack on one long path, so our C plus plus solution uses an explicit stack. Each vertex remembers which adjacency entry it should inspect next. When all its edges are processed, we pop it, send its low value to its parent, and test the bridge condition.
+
+After bridge finding, a second explicit-stack traversal ignores marked bridges. Vertices reached together form one component. We print the number of groups, then each group's size and vertices.
+
+Why is this exact? No valid group can cross a bridge. In the other direction, a connected region remaining after all bridges are removed has no single edge whose deletion separates it. So each remaining region satisfies the definition and is maximal.
+
+The total time is O of N plus M, and memory is also O of N plus M. Our tests compare against a brute-force oracle that deletes each edge in small random multigraphs. They include parallel edges, loops, disconnected graphs, and a maximum-size cycle, while also checking that every vertex appears exactly once.

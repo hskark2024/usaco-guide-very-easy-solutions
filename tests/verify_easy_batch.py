@@ -8582,6 +8582,254 @@ def verify_tanya_and_password() -> None:
     check_case(["aaa"] * 200_000, expected_exists=True)
 
 
+def verify_two_edge_connected_components() -> None:
+    def connected_count(vertex_count, edges, removed_edge=-1):
+        graph = [[] for _ in range(vertex_count)]
+        for edge_id, (first, second) in enumerate(edges):
+            if edge_id == removed_edge:
+                continue
+            graph[first].append(second)
+            graph[second].append(first)
+        seen = [False] * vertex_count
+        count = 0
+        for start in range(vertex_count):
+            if seen[start]:
+                continue
+            count += 1
+            seen[start] = True
+            stack = [start]
+            while stack:
+                vertex = stack.pop()
+                for neighbor in graph[vertex]:
+                    if not seen[neighbor]:
+                        seen[neighbor] = True
+                        stack.append(neighbor)
+        return count
+
+    def expected_partition(vertex_count, edges):
+        baseline = connected_count(vertex_count, edges)
+        bridges = {
+            edge_id
+            for edge_id in range(len(edges))
+            if connected_count(vertex_count, edges, edge_id) > baseline
+        }
+        graph = [[] for _ in range(vertex_count)]
+        for edge_id, (first, second) in enumerate(edges):
+            if edge_id not in bridges:
+                graph[first].append(second)
+                graph[second].append(first)
+        partition = []
+        seen = [False] * vertex_count
+        for start in range(vertex_count):
+            if seen[start]:
+                continue
+            component = []
+            seen[start] = True
+            stack = [start]
+            while stack:
+                vertex = stack.pop()
+                component.append(vertex)
+                for neighbor in graph[vertex]:
+                    if not seen[neighbor]:
+                        seen[neighbor] = True
+                        stack.append(neighbor)
+            partition.append(tuple(sorted(component)))
+        return sorted(partition)
+
+    def check_case(vertex_count, edges):
+        input_text = (
+            f"{vertex_count} {len(edges)}\n"
+            + "".join(f"{first} {second}\n" for first, second in edges)
+        )
+        lines = run("ys-TwoEdgeConnectedComponents", input_text).splitlines()
+        assert lines
+        component_count = int(lines[0])
+        assert len(lines) == component_count + 1
+        actual = []
+        all_vertices = []
+        for line in lines[1:]:
+            values = list(map(int, line.split()))
+            assert values[0] == len(values) - 1
+            actual.append(tuple(sorted(values[1:])))
+            all_vertices.extend(values[1:])
+        assert sorted(all_vertices) == list(range(vertex_count))
+        assert sorted(actual) == expected_partition(vertex_count, edges)
+
+    check_case(1, [(0, 0)])
+    check_case(4, [(0, 1), (0, 1), (1, 2), (2, 3), (3, 1)])
+    check_case(6, [(0, 1), (1, 2), (2, 0), (3, 4)])
+    for _ in range(350):
+        vertex_count = RNG.randint(1, 9)
+        edges = [
+            (RNG.randrange(vertex_count), RNG.randrange(vertex_count))
+            for _ in range(RNG.randint(1, 14))
+        ]
+        check_case(vertex_count, edges)
+
+    # Long cycle checks maximum stack safety and keeps all vertices together.
+    vertex_count = 200_000
+    edges = [(vertex, (vertex + 1) % vertex_count) for vertex in range(vertex_count)]
+    output = run(
+        "ys-TwoEdgeConnectedComponents",
+        f"{vertex_count} {len(edges)}\n"
+        + "".join(f"{first} {second}\n" for first, second in edges),
+    ).split()
+    assert int(output[0]) == 1 and int(output[1]) == vertex_count
+    assert len(output) == vertex_count + 2
+
+
+def verify_one_way_streets() -> None:
+    def reaches(vertex_count, edges, orientation, source, destination):
+        graph = [[] for _ in range(vertex_count)]
+        for edge_id, (first, second) in enumerate(edges):
+            if orientation & (1 << edge_id):
+                graph[first].append(second)
+            else:
+                graph[second].append(first)
+        seen = [False] * vertex_count
+        seen[source] = True
+        stack = [source]
+        while stack:
+            vertex = stack.pop()
+            for neighbor in graph[vertex]:
+                if not seen[neighbor]:
+                    seen[neighbor] = True
+                    stack.append(neighbor)
+        return seen[destination]
+
+    def check_case(vertex_count, edges, requests):
+        input_text = (
+            f"{vertex_count} {len(edges)}\n"
+            + "".join(f"{first + 1} {second + 1}\n" for first, second in edges)
+            + f"{len(requests)}\n"
+            + "".join(f"{source + 1} {destination + 1}\n" for source, destination in requests)
+        )
+        answer = run("ceoi-17-OneWayStreets", input_text).strip()
+        assert len(answer) == len(edges)
+        valid = [
+            mask
+            for mask in range(1 << len(edges))
+            if all(
+                reaches(vertex_count, edges, mask, source, destination)
+                for source, destination in requests
+            )
+        ]
+        assert valid
+        expected = []
+        for edge_id in range(len(edges)):
+            directions = {(mask >> edge_id) & 1 for mask in valid}
+            expected.append("B" if len(directions) == 2 else ("R" if 1 in directions else "L"))
+        assert answer == "".join(expected), (edges, requests, answer, expected)
+
+    sample_edges = [(0, 1), (0, 1), (3, 2), (1, 2), (0, 2), (4, 0)]
+    check_case(5, sample_edges, [(3, 4), (0, 2)])
+    for _ in range(280):
+        vertex_count = RNG.randint(1, 7)
+        edges = [
+            (RNG.randrange(vertex_count), RNG.randrange(vertex_count))
+            for _ in range(RNG.randint(1, 9))
+        ]
+        witness = RNG.randrange(1 << len(edges))
+        reachable_pairs = [
+            (source, destination)
+            for source in range(vertex_count)
+            for destination in range(vertex_count)
+            if reaches(vertex_count, edges, witness, source, destination)
+        ]
+        requests = [RNG.choice(reachable_pairs) for _ in range(RNG.randint(1, 8))]
+        check_case(vertex_count, edges, requests)
+
+    # Maximum counts: one long bridge path, one harmless self-loop, and many
+    # repeated requests forcing every path edge in the input direction.
+    vertex_count = 100_000
+    edges = [(vertex, vertex + 1) for vertex in range(vertex_count - 1)]
+    edges.append((0, 0))
+    request_count = 100_000
+    input_text = (
+        f"{vertex_count} {len(edges)}\n"
+        + "".join(f"{first + 1} {second + 1}\n" for first, second in edges)
+        + f"{request_count}\n"
+        + f"1 {vertex_count}\n" * request_count
+    )
+    answer = run("ceoi-17-OneWayStreets", input_text).strip()
+    assert answer == "R" * (vertex_count - 1) + "B"
+
+
+def verify_strongly_connected_edges() -> None:
+    def connected(vertex_count, edges, removed_edge=-1):
+        graph = [[] for _ in range(vertex_count)]
+        for edge_id, (first, second) in enumerate(edges):
+            if edge_id == removed_edge:
+                continue
+            graph[first].append(second)
+            graph[second].append(first)
+        seen = {0}
+        stack = [0]
+        while stack:
+            vertex = stack.pop()
+            for neighbor in graph[vertex]:
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    stack.append(neighbor)
+        return len(seen) == vertex_count
+
+    def check_case(vertex_count, edges):
+        input_text = (
+            f"{vertex_count} {len(edges)}\n"
+            + "".join(f"{first + 1} {second + 1}\n" for first, second in edges)
+        )
+        output = run("cses-2177", input_text).splitlines()
+        exists = connected(vertex_count, edges) and all(
+            connected(vertex_count, edges, edge_id) for edge_id in range(len(edges))
+        )
+        if output == ["IMPOSSIBLE"]:
+            assert not exists
+            return
+        assert exists and len(output) == len(edges)
+        directed = []
+        for line in output:
+            first, second = (int(value) - 1 for value in line.split())
+            directed.append((first, second))
+        assert Counter(frozenset(edge) for edge in directed) == Counter(
+            frozenset(edge) for edge in edges
+        )
+        for reverse in (False, True):
+            graph = [[] for _ in range(vertex_count)]
+            for first, second in directed:
+                if reverse:
+                    first, second = second, first
+                graph[first].append(second)
+            seen = {0}
+            stack = [0]
+            while stack:
+                vertex = stack.pop()
+                for neighbor in graph[vertex]:
+                    if neighbor not in seen:
+                        seen.add(neighbor)
+                        stack.append(neighbor)
+            assert len(seen) == vertex_count
+
+    check_case(3, [(0, 1), (1, 2), (2, 0)])
+    check_case(4, [(0, 1), (1, 2), (2, 0), (2, 3)])
+    check_case(6, [(0, 1), (1, 2), (2, 0), (3, 4), (4, 5), (5, 3)])
+    for _ in range(350):
+        vertex_count = RNG.randint(2, 9)
+        possible = list(combinations(range(vertex_count), 2))
+        RNG.shuffle(possible)
+        edges = possible[: RNG.randint(1, min(len(possible), 15))]
+        check_case(vertex_count, edges)
+
+    # A large cycle has a valid orientation and exercises iterative DFS depth.
+    vertex_count = 100_000
+    edges = [(vertex, (vertex + 1) % vertex_count) for vertex in range(vertex_count)]
+    output = run(
+        "cses-2177",
+        f"{vertex_count} {len(edges)}\n"
+        + "".join(f"{first + 1} {second + 1}\n" for first, second in edges),
+    ).splitlines()
+    assert len(output) == len(edges) and output != ["IMPOSSIBLE"]
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -8767,6 +9015,9 @@ if __name__ == "__main__":
         verify_teleporters_path,
         verify_postmen,
         verify_tanya_and_password,
+        verify_two_edge_connected_components,
+        verify_one_way_streets,
+        verify_strongly_connected_edges,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

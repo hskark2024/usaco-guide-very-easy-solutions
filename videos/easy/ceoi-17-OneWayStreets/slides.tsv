@@ -1,0 +1,8 @@
+CEOI 2017 One-Way Streets	Preserve every requested source-to-destination trip	Classify each road as R, L, or B	A feasible orientation is guaranteed
+Which roads can be forced?	Cycle edges have alternate routes	Non-bridge regions stay flexible	Only bridges can constrain all solutions
+Compress the graph	Find bridges with low links	Flood-fill without bridges	The compressed graph is a forest
+One request on the tree	Path x to y is unique	Split at L = LCA(x,y)	Source half up, destination half down
+Tree differences	up[x]++, up[L]--	down[y]++, down[L]--	Accumulate child counters into parents
+Classify a bridge	Positive up means child to parent	Positive down means parent to child	No crossing request means B
+Return to input order	First endpoint to second is R	Second endpoint to first is L	All internal non-bridges remain B
+Proof, cost, tests	Every unique bridge path is enforced	O(N+M+P log N)	Exhaustive orientation oracle on small graphs

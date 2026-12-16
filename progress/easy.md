@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-14 (the live Guide source, ordering, and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`960fec0`](https://github.com/cpinitiative/usaco-guide/commit/960fec0b34ea020305742de652108b42ca810a74)
-- Completed Easy solutions: 186
-- Complete video packages: 186
+- Last listing check: 2026-12-15 (the live Guide source, ordering, and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`519749b`](https://github.com/cpinitiative/usaco-guide/commit/519749b5b4fae1c1c1f9e5a877be1b7b2898fb31)
+- Completed Easy solutions: 189
+- Complete video packages: 189
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -197,6 +197,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `cses-1693` | Teleporters (Directed) | complete | complete | complete | generated locally; excluded from Git |
 | `baltic-14-postmen` | 2014 - Postmen | complete | complete | complete | generated locally; excluded from Git |
 | `cf-508D` | Tanya and Password | complete | complete | complete | generated locally; excluded from Git |
+| `ys-TwoEdgeConnectedComponents` | Two-Edge-Connected Components | complete | complete | complete | generated locally; excluded from Git |
+| `ceoi-17-OneWayStreets` | 2017 - One-Way Streets | complete | complete | complete | generated locally; excluded from Git |
+| `cses-2177` | Strongly Connected Edges | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-15
+
+- New entries: `ys-TwoEdgeConnectedComponents`, `ceoi-17-OneWayStreets`, and `cses-2177` Strongly Connected Edges.
+- The live USACO Guide source is at commit `519749b`; a recursive scan still finds 427 unique Easy IDs, and all three entries are labeled Easy in Biconnected Components.
+- The solutions use iterative low-link bridge finding, bridge-free component contraction, binary-lifting LCA with tree differences, and constructive bridgeless-graph orientation.
+- All 220 C++ solutions compiled with C++17, optimization, and warnings enabled. All 224 smoke cases and all 186 independent verifier groups passed.
+- Independent verification brute-forces edge deletion and every orientation on small random multigraphs, checks forward and reverse reachability, and stresses all published maximum bounds.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide contact-sheet visual QA passed. Narration durations: 169.0 seconds, 178.3 seconds, and 182.0 seconds.
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, privacy `Private`, and audience `Not made for kids`.
+- Easy Biconnected Components is complete. The next module is Strongly Connected Components, beginning with `cses-1683`, `cses-1686`, and `poi-18-BikePaths`; overall Easy remains in progress.
 
 ## Batch verification — 2026-12-14
 

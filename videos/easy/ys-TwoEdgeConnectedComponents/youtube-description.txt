@@ -1,0 +1,8 @@
+Learn how Tarjan low-link values find every bridge, why parallel edges require edge IDs, and how one final flood fill produces all two-edge-connected components in O(N+M).
+
+Official problem: https://judge.yosupo.jp/problem/two_edge_connected_components
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/ys-TwoEdgeConnectedComponents.cpp
+
+Topics: graph theory, bridges, low-link values, Tarjan DFS, iterative DFS, C++17
+
+Playlist: USACO Guide Easy C++ Solutions

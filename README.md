@@ -205,6 +205,9 @@ The official statements remain at their original judge links. These notes intent
 | `cses-1693` | CSES | [Teleporters Path](problems/cses-1693/README.md) | [Euler Path, Hierholzer, Directed Graphs] | [C++](solutions/cses-1693.cpp) | [Package](videos/easy/cses-1693/README.md) |
 | `baltic-14-postmen` | Baltic OI / OJ.uz | [2014 - Postmen](problems/baltic-14-postmen/README.md) | [Euler Circuit, Cycle Decomposition, Hierholzer] | [C++](solutions/baltic-14-postmen.cpp) | [Package](videos/easy/baltic-14-postmen/README.md) |
 | `cf-508D` | Codeforces | [Tanya and Password](problems/cf-508D/README.md) | [Euler Path, Strings, Hierholzer] | [C++](solutions/cf-508D.cpp) | [Package](videos/easy/cf-508D/README.md) |
+| `ys-TwoEdgeConnectedComponents` | Library Checker | [Two-Edge-Connected Components](problems/ys-TwoEdgeConnectedComponents/README.md) | [Bridges, Low Links, 2-Edge Connectivity] | [C++](solutions/ys-TwoEdgeConnectedComponents.cpp) | [Package](videos/easy/ys-TwoEdgeConnectedComponents/README.md) |
+| `ceoi-17-OneWayStreets` | CEOI / QOJ | [2017 - One-Way Streets](problems/ceoi-17-OneWayStreets/README.md) | [Bridges, LCA, Tree Difference] | [C++](solutions/ceoi-17-OneWayStreets.cpp) | [Package](videos/easy/ceoi-17-OneWayStreets/README.md) |
+| `cses-2177` | CSES | [Strongly Connected Edges](problems/cses-2177/README.md) | [Graph Orientation, Bridges, Low Links] | [C++](solutions/cses-2177.cpp) | [Package](videos/easy/cses-2177/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

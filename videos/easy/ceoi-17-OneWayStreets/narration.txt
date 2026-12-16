@@ -1,0 +1,17 @@
+Let us solve CEOI 2017 One-Way Streets. We have an undirected road network and important ordered pairs of cities. After every road receives one direction, each requested source must still reach its destination. For every road, we must print R if all valid systems force the input direction, L if all force the reverse, or B if both directions are possible in different valid systems.
+
+The first question is which roads can ever be forced. An edge inside a cycle has another route around it. More generally, every non-bridge edge belongs inside a two-edge-connected region, where roads can be oriented to keep the region strongly connected. Those internal roads remain flexible, so they receive B.
+
+Only bridges can be forced. Use Tarjan low-link values to find every bridge, then flood-fill while ignoring bridges. Each flood fill becomes one compressed component. The bridges between components form a forest. That is the important simplification: between two components in the same tree, there is exactly one path.
+
+Root every tree in this forest. Consider a request from component x to component y, and let L be their lowest common ancestor. On the path from x up to L, every bridge must point upward. On the path from L down to y, every bridge must point downward. Walking each request path edge by edge would be too slow, because there can be one hundred thousand requests.
+
+We use tree differences. Maintain an upward counter and a downward counter for each component. For x to y, add one upward marker at x and subtract one at L. Add one downward marker at y and subtract one at L. After all requests, process components from deepest to shallowest and add each child's counters into its parent.
+
+For the bridge between a child and its parent, a positive upward counter means some request must cross child to parent, so that direction is forced. A positive downward counter forces parent to child. The statement promises a solution, so the two directions never conflict. If both counters are zero, no request crosses this cut and the bridge is also B.
+
+Finally translate a forced component direction back to the original road order. If it goes from the first listed endpoint toward the second, print R. Otherwise print L. Self-loops and parallel roads are naturally non-bridges and stay B.
+
+We answer each LCA in O of log N with binary lifting. Bridge finding, contraction, forest building, and counter accumulation are linear. Total time is O of N plus M plus P log N.
+
+Our independent verifier tries every possible orientation for small random multigraphs. It keeps exactly the orientations satisfying all requests, then checks whether each edge is always right, always left, or mixed. We also test the official sample and a maximum-size bridge path with one hundred thousand repeated requests. The production code uses explicit stacks, so deep graphs do not overflow recursion.

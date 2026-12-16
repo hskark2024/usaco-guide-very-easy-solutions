@@ -1,0 +1,8 @@
+CSES Strongly Connected Edges	Choose one arrow per undirected edge	Every vertex must reach every other	Print IMPOSSIBLE when no orientation works
+Two obstacles	The graph must be connected	A bridge permits only one-way cut crossing	These are the only obstacles
+DFS orientation	Tree edge: parent to child	Back edge: descendant to ancestor	Directed cycles appear around tree paths
+Find bridges simultaneously	entry[v] = discovery time	low[v] = earliest alternate return	Bridge when low[child] > entry[parent]
+Why downward works	The root reaches every vertex	All tree edges point away from root	One half of strong connectivity is immediate
+Why upward works	Every child subtree has a back route	No bridges means no trapped subtree	Every vertex can return to root
+Iterative C++	Shared edge IDs choose one direction	Explicit DFS stack avoids overflow	Print directions in input order
+Verification and cost	Forward and reverse reachability	Random bridge-oracle comparison	O(N+M) time and memory

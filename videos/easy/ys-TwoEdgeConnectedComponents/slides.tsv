@@ -1,0 +1,8 @@
+Two-Edge-Connected Components	Split every vertex into a robust group	One removed edge must not disconnect a group	Multigraph: loops and parallel edges allowed
+The fragile edge	A bridge is the only route across a cut	Its endpoints must be separated	Delete all bridges to reveal the groups
+DFS measurements	entry[v] = first visit time	low[v] = earliest reachable entry	Tree edge is bridge when low[child] > entry[parent]
+Parallel-edge trap	Skip the exact parent edge ID	A second parallel edge is an alternate route	Self-loops are never bridges
+Iterative Tarjan	Store next adjacency position per vertex	Pop only after every edge is processed	Safe at 200,000 vertices
+Build the answer	Ignore marked bridge edges	Flood-fill each remaining island	Print each vertex exactly once
+Correctness and cost	No component may cross a bridge	Every bridge-free island is valid and maximal	O(N+M) time and memory
+Verification	Brute-force delete each edge	Random disconnected multigraphs	Maximum-size cycle without recursion

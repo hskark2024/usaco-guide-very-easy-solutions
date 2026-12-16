@@ -1,0 +1,19 @@
+Let us solve CSES Strongly Connected Edges. We receive a simple undirected graph. We must choose one direction for every edge so that from every vertex, we can follow arrows to every other vertex. If that is impossible, we print IMPOSSIBLE.
+
+Two obstacles are immediate. First, the original graph must be connected. Choosing directions cannot create a road between disconnected pieces. Second, the graph cannot contain a bridge. A bridge is the only edge across some cut. Once that single edge points one way, travel across the cut is impossible in the other direction.
+
+The surprising part is that these are the only obstacles. Robbins' theorem says every connected undirected graph without bridges has a strongly connected orientation. A depth-first search gives us a constructive version.
+
+Root a DFS tree. Whenever an edge discovers a new child, direct that tree edge from parent to child. This makes every vertex reachable from the root by following tree edges downward.
+
+For a non-tree edge between a descendant and an ancestor, direct it upward, from the deeper vertex to the ancestor. These back edges close directed cycles around parts of the DFS tree. Because there are no bridges, every child subtree has some back route reaching its parent or an ancestor. That creates a way to climb upward from every subtree.
+
+We detect bridges while choosing the directions. Entry of v is its DFS discovery time. Low of v is the earliest entry time reachable from v's subtree without using its parent edge. After finishing child, if low of child is greater than entry of parent, their tree edge is a bridge and no answer exists.
+
+The implementation stores each undirected edge twice but gives both copies one edge ID. An edge's direction is assigned only once. A new tree edge is immediately parent to child. A previously undiscovered non-tree edge is claimed from the current endpoint toward its already visited endpoint. In an undirected DFS, the important such claim occurs at the descendant, so it points upward.
+
+We also count DFS roots. More than one root means the graph was disconnected. If we find either disconnection or a bridge, print IMPOSSIBLE. Otherwise print all stored directions in input-edge order.
+
+Why is the result strongly connected? Tree edges give a directed route from the root to every vertex. For the reverse direction, each bridge-free subtree has an upward back edge. Repeatedly combine tree movement inside a subtree with an upward back edge, and every vertex can eventually reach the root. Therefore any vertex can go to the root and then down to any other vertex.
+
+The algorithm is O of N plus M time and memory. We use an explicit stack because a one-hundred-thousand-vertex DFS path is unsafe for recursion. Tests verify the exact edge multiset and run reachability in both the printed graph and its reverse. Random graphs are compared with an independent bridge oracle, plus we test disconnected cycles, bridge tails, and a maximum-size cycle.

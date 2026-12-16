@@ -1,0 +1,8 @@
+Learn the exact connected-and-bridgeless criterion, orient DFS tree edges down and back edges up, and prove the result is strongly connected in O(N+M).
+
+Official problem: https://cses.fi/problemset/task/2177
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-2177.cpp
+
+Topics: graph orientation, bridges, low-link values, Tarjan DFS, Robbins theorem, C++17
+
+Playlist: USACO Guide Easy C++ Solutions
