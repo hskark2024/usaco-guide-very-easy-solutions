@@ -6,6 +6,12 @@ root = Path(__file__).resolve().parents[1]
 build = root / "tests" / "build"
 
 tests = {
+    "cses-1683": ("3 3\n1 2\n2 3\n3 1\n", "1\n1 1 1\n"),
+    "cses-1686": ("4 3\n1 2 3 4\n1 2\n2 3\n1 4\n", "6\n"),
+    "poi-18-BikePaths": (
+        "7 7\n1 4\n1 6\n4 2\n6 2\n2 1\n5 3\n3 7\n",
+        "3\n3\n1\n3\n2\n3\n0\n",
+    ),
     "ys-TwoEdgeConnectedComponents": (
         "3 3\n0 1\n1 2\n2 0\n",
         "1\n3 0 2 1\n",

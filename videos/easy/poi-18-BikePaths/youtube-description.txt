@@ -1,0 +1,8 @@
+Use SCC contraction, the problem's unique-route promise, and reverse topological DP to count reachable intersections in O(N+M).
+
+Official problem: https://szkopul.edu.pl/problemset/problem/aKKSmtjWTtDOEHDqnmQ3-eAA/site/?key=statement
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/poi-18-BikePaths.cpp
+
+Topics: SCC, Kosaraju, condensation DAG, reachability DP, topological sort, C++17
+
+Playlist: USACO Guide Easy C++ Solutions

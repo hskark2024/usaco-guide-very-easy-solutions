@@ -208,6 +208,9 @@ The official statements remain at their original judge links. These notes intent
 | `ys-TwoEdgeConnectedComponents` | Library Checker | [Two-Edge-Connected Components](problems/ys-TwoEdgeConnectedComponents/README.md) | [Bridges, Low Links, 2-Edge Connectivity] | [C++](solutions/ys-TwoEdgeConnectedComponents.cpp) | [Package](videos/easy/ys-TwoEdgeConnectedComponents/README.md) |
 | `ceoi-17-OneWayStreets` | CEOI / QOJ | [2017 - One-Way Streets](problems/ceoi-17-OneWayStreets/README.md) | [Bridges, LCA, Tree Difference] | [C++](solutions/ceoi-17-OneWayStreets.cpp) | [Package](videos/easy/ceoi-17-OneWayStreets/README.md) |
 | `cses-2177` | CSES | [Strongly Connected Edges](problems/cses-2177/README.md) | [Graph Orientation, Bridges, Low Links] | [C++](solutions/cses-2177.cpp) | [Package](videos/easy/cses-2177/README.md) |
+| `cses-1683` | CSES | [Planets and Kingdoms](problems/cses-1683/README.md) | [Strongly Connected Components, Kosaraju] | [C++](solutions/cses-1683.cpp) | [Package](videos/easy/cses-1683/README.md) |
+| `cses-1686` | CSES | [Coin Collector](problems/cses-1686/README.md) | [SCC Condensation, DAG DP] | [C++](solutions/cses-1686.cpp) | [Package](videos/easy/cses-1686/README.md) |
+| `poi-18-BikePaths` | POI / Szkopuł | [2018 - Bike Paths](problems/poi-18-BikePaths/README.md) | [SCC Condensation, Reachability DP] | [C++](solutions/poi-18-BikePaths.cpp) | [Package](videos/easy/poi-18-BikePaths/README.md) |
 
 See [Easy Progress](progress/easy.md) for the source-of-truth check date and completion status.
 

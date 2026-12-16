@@ -1,0 +1,21 @@
+Let us solve the Polish Olympiad problem Bike Paths. We receive a directed network of intersections. For every starting intersection, we must count how many other intersections can be reached.
+
+On a completely general directed graph, computing every reachability count can be expensive. This problem gives us a special fairness promise. In simple words, when travel is not possible in the reverse direction, there can be at most one simple route in the forward direction. That unique-route property is the key.
+
+First, handle directed cycles by finding strongly connected components. Inside one SCC, every intersection reaches every other intersection. All vertices in the component also reach exactly the same components outside it. We can shrink the SCC into one node and give that node a weight equal to the number of original intersections inside.
+
+After contraction, the graph is a DAG. We want the total weight reachable from every component. On a general DAG, we cannot simply add all successor answers. Imagine a diamond: A points to B and C, and both B and C point to D. Adding the answers for B and C would count D twice.
+
+The fairness promise rules out exactly that kind of meeting. Two different routes from A to D would violate the promise because D cannot return to A in a DAG. Therefore, for any component, the sets reachable through its different outgoing neighbors are disjoint.
+
+This makes the dynamic program simple. Start reachable of component c with size of c. Then add reachable of every outgoing neighbor. We must process successors first, so we build a topological order and read it backward, from sinks toward sources.
+
+For example, a directed path with four single-vertex components has totals one, two, three, and four when processed from the sink backward. The problem asks for other intersections, so the printed answers from the path's start are three, two, one, and zero.
+
+Every original vertex in the same SCC uses the same reachable total. It can reach the entire component, including itself, plus every component counted by the DP. We subtract one to exclude only the starting intersection.
+
+The C++ code runs iterative Kosaraju, records each component size, builds the condensation edges, and uses Kahn's indegree queue for a topological order. Then one reverse loop performs the sums. The implementation avoids recursive DFS so a fifty-thousand-intersection path is safe.
+
+Why is the result correct? SCC contraction preserves which groups are reachable and their vertex counts. Fairness makes the successor reachable sets disjoint, so the recurrence counts each reachable component once. Reverse topological order guarantees every successor total is already correct. Mapping the total back and subtracting one gives exactly the requested number.
+
+The running time and memory are O of N plus M. Random tests build fair graphs from directed-cycle components connected as a tree, then compare every answer with literal DFS. We also test the official example, one large cycle, mixed branch directions, and a maximum-size directed path.

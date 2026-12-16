@@ -1,0 +1,8 @@
+Turn cycles into weighted SCCs, build the condensation DAG, and run a longest-path DP to solve CSES Coin Collector in O(N+M).
+
+Official problem: https://cses.fi/problemset/task/1686
+GitHub solution: https://github.com/hskark2024/usaco-guide-very-easy-solutions/blob/main/solutions/cses-1686.cpp
+
+Topics: SCC, Kosaraju, condensation graph, DAG DP, topological sort, C++17
+
+Playlist: USACO Guide Easy C++ Solutions

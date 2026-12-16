@@ -1,0 +1,8 @@
+CSES Coin Collector	Follow directed tunnels	Collect each room once	Maximize the total coins
+Cycles suggest SCCs	Inside one SCC every room is reachable	Collect the whole component	Replace it with one weighted node
+Condensation graph	Shrink every SCC	Cross-component edges remain	The result cannot contain a cycle
+DAG DP state	best[c] = maximum total ending at c	Start anywhere with component_coins[c]	Use 64-bit values
+Topological relaxation	For every edge c to next	Candidate = best[c] + coins[next]	Keep the larger candidate
+Do not add branches	A walk chooses one outgoing route	Meeting paths are alternatives	Max compares complete path totals
+Iterative C++	Kosaraju labels SCCs	Kahn queue orders the DAG	Parallel edges are harmless
+Proof and tests	State-mask walk oracle	Maximum chain and 64-bit sum	O(N+M) time and memory

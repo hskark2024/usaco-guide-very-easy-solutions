@@ -1,0 +1,19 @@
+Let us solve CSES Planets and Kingdoms. We have a directed graph of planets and travel routes. We need to group planets into kingdoms. Two planets belong together exactly when each one can reach the other.
+
+This kind of group is called a strongly connected component, or SCC. Inside an SCC, travel works both ways, possibly through several intermediate planets. Between two different SCCs, at least one direction of travel must be impossible.
+
+We will use Kosaraju's algorithm. It runs depth-first search twice. The first pass uses the original graph. The second pass uses every arrow reversed. The important bridge between the passes is finishing order.
+
+During the first DFS, do not record a planet when we first see it. Record it only after every outgoing route has been explored. Imagine placing the planet on a stack as we leave its DFS call. This produces a list ordered by finishing times.
+
+Why do finish times help? If one component has a one-way route toward another component, the DFS exit order tells us which component can safely be opened first after arrows are reversed. Reading the finish list backward always gives us a starting planet whose reverse search cannot leak into a different, still-unassigned component.
+
+Now reverse every route. Take the next unassigned planet from the backward finish list and run another DFS. Every planet reached by this search gets the same kingdom number. Mutual reachability survives when all arrows reverse, so the whole original SCC is reached. The finish-order rule prevents the search from entering another unassigned SCC.
+
+Repeat this process. Each reverse flood creates one kingdom, and every planet is assigned exactly once. The kingdom numbers themselves are arbitrary. If a sample uses labels two and three where our code uses one and two, both answers are correct as long as equal labels describe exactly the same groups.
+
+The C++ implementation is iterative. For the first pass, each stack frame stores a vertex and the index of its next outgoing edge. That lets us detect the exact moment when the vertex finishes, just like recursive DFS. The second pass only needs a normal stack because it assigns a component immediately.
+
+Correctness comes from two facts. Every reverse flood reaches all vertices in its SCC because all original mutual paths reverse into mutual paths. And decreasing finish time stops that flood from reaching an unassigned different SCC. Therefore planets share a label exactly when they are mutually reachable.
+
+Both DFS passes inspect every vertex and every edge once. The time is O of N plus M, and the memory is also O of N plus M. Our tests compare the labels with literal reachability on many random graphs, then use a one-hundred-thousand-planet cycle to check speed and stack safety.

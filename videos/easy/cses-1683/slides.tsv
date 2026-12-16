@@ -1,0 +1,8 @@
+CSES Planets and Kingdoms	Group mutually reachable planets	Output any valid kingdom labels	This is the SCC problem
+Strong connectivity	u reaches v and v reaches u	Each SCC is one maximal kingdom	One-way travel separates kingdoms
+Kosaraju pass one	DFS the original graph	Record a vertex when it finishes	Save the complete finish order
+Why reverse the order	Finish times expose a safe SCC	Read the list from last to first	Then reverse every graph edge
+Kosaraju pass two	Start at the next unassigned planet	DFS the reversed graph	One flood equals one SCC
+Assign labels	Give the flood one kingdom ID	Repeat until every planet is assigned	Label numbers themselves are arbitrary
+Iterative C++	Stack frame stores vertex and edge index	Exit time matches recursive DFS	No call-stack overflow
+Proof and complexity	Random all-pairs reachability checks	Maximum directed cycle	O(N+M) time and memory

@@ -1,10 +1,10 @@
 # Easy Progress
 
 - Listing: [USACO Guide problems filtered to Easy](https://usaco.guide/problems?difficulty=Easy)
-- Last listing check: 2026-12-15 (the live Guide source, ordering, and selected module data were checked directly)
-- Listing snapshot: USACO Guide source commit [`519749b`](https://github.com/cpinitiative/usaco-guide/commit/519749b5b4fae1c1c1f9e5a877be1b7b2898fb31)
-- Completed Easy solutions: 189
-- Complete video packages: 189
+- Last listing check: 2026-12-16 (the live Guide source, ordering, and selected module data were checked directly)
+- Listing snapshot: USACO Guide source commit [`060cf4d`](https://github.com/cpinitiative/usaco-guide/commit/060cf4d4e903aae6ac46e27d741efa8b8f128d5e)
+- Completed Easy solutions: 192
+- Complete video packages: 192
 - Current status: in progress
 
 The listing is dynamic, so each automation run must recheck it before choosing new work. A row is complete only when its problem notes, C++ solution, smoke test, and video package exist.
@@ -200,6 +200,21 @@ The listing is dynamic, so each automation run must recheck it before choosing n
 | `ys-TwoEdgeConnectedComponents` | Two-Edge-Connected Components | complete | complete | complete | generated locally; excluded from Git |
 | `ceoi-17-OneWayStreets` | 2017 - One-Way Streets | complete | complete | complete | generated locally; excluded from Git |
 | `cses-2177` | Strongly Connected Edges | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1683` | Planets & Kingdoms | complete | complete | complete | generated locally; excluded from Git |
+| `cses-1686` | Coin Collector | complete | complete | complete | generated locally; excluded from Git |
+| `poi-18-BikePaths` | 2018 - Bike Paths | complete | complete | complete | generated locally; excluded from Git |
+
+## Batch verification — 2026-12-16
+
+- New entries: `cses-1683` Planets & Kingdoms, `cses-1686` Coin Collector, and `poi-18-BikePaths` 2018 - Bike Paths.
+- The live USACO Guide source is at commit `060cf4d`; a recursive scan of 147 problem-data files finds 427 unique Easy IDs, and all three entries remain labeled Easy in Strongly Connected Components.
+- The solutions use iterative Kosaraju SCC decomposition, weighted condensation-DAG longest-path DP, and fairness-backed disjoint reachability DP.
+- All 223 C++ solutions compiled with C++17, optimization, and warnings enabled. All 227 smoke cases and all 189 independent verifier groups passed.
+- Independent verification compares SCC labels with literal mutual reachability, Coin Collector with exhaustive `(room, visited-mask)` walks, and Bike Paths with per-vertex DFS on fair random component trees; official maximum bounds are exercised for all three.
+- Complete Daniel narration packages and local 1280×720 H.264/AAC MP4s were generated. Full-stream decode and eight-slide visual QA passed. Narration durations: 173.7 seconds (`cses-1683`), 180.7 seconds (`cses-1686`), and 193.4 seconds (`poi-18-BikePaths`).
+- Source, notes, tests, and text video assets are included in Git; MP4 and AIFF files remain local only.
+- YouTube uploads remain pending action-time confirmation of the signed-in channel, playlist `USACO Guide Easy C++ Solutions`, privacy `Private`, and audience `Not made for kids`.
+- The SCC reachability section is complete. The next Easy entries in the module are `cf-1475F` Unusual Matrix, `cf-776D` The Door Problem, and `cc-HKRMAN` Hackerman in 2-SAT; overall Easy remains in progress.
 
 ## Batch verification — 2026-12-15
 

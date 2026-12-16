@@ -8830,6 +8830,201 @@ def verify_strongly_connected_edges() -> None:
     assert len(output) == len(edges) and output != ["IMPOSSIBLE"]
 
 
+def verify_planets_and_kingdoms() -> None:
+    def check_case(vertex_count, edges):
+        graph = [[] for _ in range(vertex_count)]
+        for first, second in edges:
+            graph[first].append(second)
+
+        # Literal reachability is intentionally independent of an SCC routine.
+        reachability = []
+        for start in range(vertex_count):
+            seen = {start}
+            stack = [start]
+            while stack:
+                vertex = stack.pop()
+                for neighbor in graph[vertex]:
+                    if neighbor not in seen:
+                        seen.add(neighbor)
+                        stack.append(neighbor)
+            reachability.append(seen)
+
+        input_text = (
+            f"{vertex_count} {len(edges)}\n"
+            + "".join(f"{first + 1} {second + 1}\n" for first, second in edges)
+        )
+        values = list(map(int, run("cses-1683", input_text).split()))
+        assert len(values) == vertex_count + 1
+        component_count, labels = values[0], values[1:]
+        assert component_count == len(set(labels))
+        assert all(1 <= label <= component_count for label in labels)
+        for first in range(vertex_count):
+            for second in range(vertex_count):
+                mutually_reachable = (
+                    second in reachability[first]
+                    and first in reachability[second]
+                )
+                assert (labels[first] == labels[second]) == mutually_reachable
+
+    check_case(1, [])
+    check_case(5, [(0, 1), (1, 0), (1, 2), (2, 3), (3, 2)])
+    for _ in range(320):
+        vertex_count = RNG.randint(1, 10)
+        possible = [
+            (first, second)
+            for first in range(vertex_count)
+            for second in range(vertex_count)
+        ]
+        RNG.shuffle(possible)
+        edges = possible[: RNG.randint(0, min(len(possible), 25))]
+        check_case(vertex_count, edges)
+
+    # Every vertex in a maximum-size directed cycle belongs to one component.
+    vertex_count = 100_000
+    edges = "".join(
+        f"{vertex + 1} {(vertex + 1) % vertex_count + 1}\n"
+        for vertex in range(vertex_count)
+    )
+    values = list(map(int, run(
+        "cses-1683", f"{vertex_count} {vertex_count}\n" + edges
+    ).split()))
+    assert values[0] == 1 and len(set(values[1:])) == 1
+
+
+def verify_coin_collector() -> None:
+    def oracle(coins, edges):
+        vertex_count = len(coins)
+        graph = [[] for _ in range(vertex_count)]
+        for first, second in edges:
+            graph[first].append(second)
+
+        # Explore every reachable (current room, collected-room mask) state.
+        # Re-entering a room is allowed, but its coin bit is counted only once.
+        states = set()
+        stack = []
+        for start in range(vertex_count):
+            state = (start, 1 << start)
+            states.add(state)
+            stack.append(state)
+        while stack:
+            vertex, mask = stack.pop()
+            for neighbor in graph[vertex]:
+                following = (neighbor, mask | (1 << neighbor))
+                if following not in states:
+                    states.add(following)
+                    stack.append(following)
+
+        mask_value = [0] * (1 << vertex_count)
+        for mask in range(1, 1 << vertex_count):
+            least_bit = mask & -mask
+            index = least_bit.bit_length() - 1
+            mask_value[mask] = mask_value[mask ^ least_bit] + coins[index]
+        return max(mask_value[mask] for _, mask in states)
+
+    cases = [
+        ([5], []),
+        ([4, 5, 2, 7], [(0, 1), (1, 0), (0, 2), (3, 2)]),
+        ([8, 1, 9], [(0, 1), (0, 2)]),
+    ]
+    for _ in range(220):
+        vertex_count = RNG.randint(1, 8)
+        coins = [RNG.randint(1, 30) for _ in range(vertex_count)]
+        possible = [
+            (first, second)
+            for first in range(vertex_count)
+            for second in range(vertex_count)
+        ]
+        RNG.shuffle(possible)
+        edges = possible[: RNG.randint(0, min(len(possible), 20))]
+        cases.append((coins, edges))
+
+    for coins, edges in cases:
+        input_text = (
+            f"{len(coins)} {len(edges)}\n"
+            + " ".join(map(str, coins))
+            + "\n"
+            + "".join(f"{first + 1} {second + 1}\n" for first, second in edges)
+        )
+        assert int(run("cses-1686", input_text)) == oracle(coins, edges)
+
+    # A maximum directed chain checks 64-bit totals and iterative DFS depth.
+    vertex_count = 100_000
+    edges = "".join(f"{vertex} {vertex + 1}\n" for vertex in range(1, vertex_count))
+    input_text = (
+        f"{vertex_count} {vertex_count - 1}\n"
+        + "1000000000 " * vertex_count
+        + "\n"
+        + edges
+    )
+    assert int(run("cses-1686", input_text)) == 100_000_000_000_000
+
+
+def verify_bike_paths() -> None:
+    def check_case(vertex_count, edges):
+        graph = [[] for _ in range(vertex_count)]
+        for first, second in edges:
+            graph[first].append(second)
+
+        expected = []
+        for start in range(vertex_count):
+            seen = {start}
+            stack = [start]
+            while stack:
+                vertex = stack.pop()
+                for neighbor in graph[vertex]:
+                    if neighbor not in seen:
+                        seen.add(neighbor)
+                        stack.append(neighbor)
+            expected.append(len(seen) - 1)
+
+        input_text = (
+            f"{vertex_count} {len(edges)}\n"
+            + "".join(f"{first + 1} {second + 1}\n" for first, second in edges)
+        )
+        actual = list(map(int, run("poi-18-BikePaths", input_text).split()))
+        assert actual == expected
+
+    sample_edges = [(0, 3), (0, 5), (3, 1), (5, 1), (1, 0), (4, 2), (2, 6)]
+    check_case(7, sample_edges)
+    check_case(4, [(0, 1), (1, 2), (2, 3)])
+
+    for _ in range(300):
+        # A directed cycle is a strongly connected component with a unique
+        # simple directed route between any two distinct vertices. Connecting
+        # the components along an undirected tree preserves the fairness rule.
+        component_count = RNG.randint(2, 7)
+        sizes = [RNG.randint(1, 3) for _ in range(component_count)]
+        starts = []
+        vertex_count = 0
+        edges = []
+        for size in sizes:
+            starts.append(vertex_count)
+            if size > 1:
+                for offset in range(size):
+                    edges.append((
+                        vertex_count + offset,
+                        vertex_count + (offset + 1) % size,
+                    ))
+            vertex_count += size
+
+        for component in range(1, component_count):
+            parent = RNG.randrange(component)
+            first = starts[component] + RNG.randrange(sizes[component])
+            second = starts[parent] + RNG.randrange(sizes[parent])
+            if RNG.random() < 0.5:
+                first, second = second, first
+            edges.append((first, second))
+        check_case(vertex_count, edges)
+
+    # Official maximum N and a path whose answers have an easy closed form.
+    vertex_count = 50_000
+    edges = "".join(f"{vertex} {vertex + 1}\n" for vertex in range(1, vertex_count))
+    actual = list(map(int, run(
+        "poi-18-BikePaths", f"{vertex_count} {vertex_count - 1}\n" + edges
+    ).split()))
+    assert actual == list(range(vertex_count - 1, -1, -1))
+
+
 if __name__ == "__main__":
     for verifier in (
         verify_static_rmq,
@@ -9018,6 +9213,9 @@ if __name__ == "__main__":
         verify_two_edge_connected_components,
         verify_one_way_streets,
         verify_strongly_connected_edges,
+        verify_planets_and_kingdoms,
+        verify_coin_collector,
+        verify_bike_paths,
     ):
         verifier()
         print(f"passed {verifier.__name__}")

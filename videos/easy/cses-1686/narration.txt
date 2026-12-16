@@ -1,0 +1,19 @@
+Let us solve CSES Coin Collector. Every room has coins, and directed tunnels tell us where we may travel. We can start in any room. When we enter a room, we take its coins, but visiting it again does not create more coins. Our goal is the largest possible total.
+
+The hard-looking part is cycles. A walk may go around a cycle and revisit rooms. Instead of tracking every visit, notice what a strongly connected component gives us. Inside one SCC, every room can reach every other room. Once the collector enters that component, the collector can visit every room in it and take all of its coins before choosing an exit.
+
+So we first find all SCCs with Kosaraju's algorithm. Then we shrink each SCC into one super-room. Its value is the sum of every coin value inside the component.
+
+What happens to the graph after shrinking? It cannot contain a directed cycle. If several super-rooms formed a cycle, they would actually be mutually reachable and should have been one SCC. The compressed graph is therefore a directed acyclic graph, or DAG.
+
+Now the problem becomes a longest-path dynamic program on a DAG. Let best of c be the greatest coin total of a path ending at component c. Initialize best of c to the component's own coin sum. This represents starting the trip inside that component.
+
+Process components in topological order. For an edge from current to next, a path ending at current may continue into next. The candidate total is best of current plus the coin sum of next. Keep the larger of this candidate and the value already stored for next.
+
+It is important to maximize, not add all incoming paths. If two routes meet, the collector traveled along only one of them. Likewise, if a component has two outgoing branches, one walk can choose only one branch. The DP naturally compares those complete path totals.
+
+The implementation builds the original and reversed graphs and runs both Kosaraju passes iteratively. Then it sums component coins using long long. We build every cross-component edge, count indegrees, and use Kahn's queue for topological order. Parallel edges are harmless because they repeat the same maximum relaxation and their indegrees are removed the same number of times.
+
+Why is this correct? Any original walk visits a sequence of SCCs without returning to an earlier one, so it maps to a path in the condensation DAG. Inside each visited SCC, all its coins can be collected. In the other direction, every DAG path can be expanded into a valid original walk by traveling inside each SCC to the required exit. Therefore the best weighted DAG path equals the best collection.
+
+The algorithm takes O of N plus M time and memory. We verify it with an independent search over current-room and collected-mask states on small random graphs. A one-hundred-thousand-room chain with billion-coin rooms checks iterative depth, linear performance, and the required 64-bit answer.

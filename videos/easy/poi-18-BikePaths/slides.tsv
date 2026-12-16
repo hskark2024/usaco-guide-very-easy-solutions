@@ -1,0 +1,8 @@
+POI 2018 Bike Paths	Count other reachable intersections	Directed network with a fairness promise	Need one answer per start
+First shrink cycles	Find strongly connected components	All vertices in one SCC share reachability	Weight a component by its size
+The condensation DAG	Every SCC becomes one node	Cycles disappear	We need reachable weight per component
+General DAG warning	Diamond paths meet at one sink	Naive successor sums double-count	Ordinary DAG reachability is harder
+Fairness saves us	At most one forward path when no return exists	Two branches cannot meet later	Successor reachable sets are disjoint
+Backward DP	reachable[c] starts at size[c]	Add reachable[next] for every edge	Process reverse topological order
+Map back to vertices	Use reachable[component[v]]	Subtract the starting vertex	Print one line per intersection
+Proof and tests	Literal DFS oracle	Fair random component trees	O(N+M) time and memory
